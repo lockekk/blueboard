@@ -260,8 +260,12 @@ private fun StatelessKeyboardView(
 
             OutlinedTextField(
                 value = if (directInputMode) state.directText else state.draft,
-                onValueChange = if (directInputMode) onDirectTextChange else { { state.draft = it } },
-                readOnly = !directInputMode && state.isSending,
+                // While streaming, ignore edits instead of using readOnly: readOnly would hide the keyboard.
+                onValueChange = when {
+                    directInputMode -> onDirectTextChange
+                    state.isSending -> { _ -> }
+                    else -> { { state.draft = it } }
+                },
                 minLines = INPUT_MIN_LINES,
                 maxLines = INPUT_MAX_LINES,
                 visualTransformation = transformation,
@@ -464,9 +468,9 @@ private fun KeyboardHistoryPanel(
                         ),
                         text = item.text,
                         icon = if (direct) AppIcons.Input else AppIcons.Send,
-                        containerColor = if (direct) MaterialTheme.colorScheme.secondaryContainer
+                        containerColor = if (direct) MaterialTheme.colorScheme.surfaceVariant
                                          else MaterialTheme.colorScheme.primaryContainer,
-                        contentColor = if (direct) MaterialTheme.colorScheme.onSecondaryContainer
+                        contentColor = if (direct) MaterialTheme.colorScheme.onSurfaceVariant
                                        else MaterialTheme.colorScheme.onPrimaryContainer,
                         onClick = { onPick(item.text) },
                         onRemove = { state.removeFromHistory(item.id) }
