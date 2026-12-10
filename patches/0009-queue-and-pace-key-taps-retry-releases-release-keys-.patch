@@ -1,0 +1,163 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Locke Huang <lockekk@users.noreply.github.com>
+Date: Fri, 11 Dec 2026 07:45:00 +1300
+Subject: [PATCH] queue and pace key taps, retry releases, release keys on
+ close
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+diff --git a/app/src/main/java/com/atharok/btremote/common/utils/Constants.kt b/app/src/main/java/com/atharok/btremote/common/utils/Constants.kt
+index db60274..5b72e42 100644
+--- a/app/src/main/java/com/atharok/btremote/common/utils/Constants.kt
++++ b/app/src/main/java/com/atharok/btremote/common/utils/Constants.kt
+@@ -47,2 +47,5 @@ const val DEFAULT_USE_ENTER_FOR_SELECTION: Boolean = false
+ const val DELAY_BETWEEN_KEY_PRESSES_IN_MILLIS = 25L
++const val KEY_PRESS_ATTEMPTS = 3
++const val KEY_RELEASE_ATTEMPTS = 5
++const val KEY_RELEASE_RETRY_DELAY_IN_MILLIS = 10L
+ 
+diff --git a/app/src/main/java/com/atharok/btremote/data/bluetooth/BluetoothHidCore.kt b/app/src/main/java/com/atharok/btremote/data/bluetooth/BluetoothHidCore.kt
+index ea06737..7e81bbc 100644
+--- a/app/src/main/java/com/atharok/btremote/data/bluetooth/BluetoothHidCore.kt
++++ b/app/src/main/java/com/atharok/btremote/data/bluetooth/BluetoothHidCore.kt
+@@ -11,2 +11,4 @@ import androidx.annotation.RequiresPermission
+ import com.atharok.btremote.common.utils.DELAY_BETWEEN_KEY_PRESSES_IN_MILLIS
++import com.atharok.btremote.common.utils.KEY_RELEASE_ATTEMPTS
++import com.atharok.btremote.common.utils.KEY_RELEASE_RETRY_DELAY_IN_MILLIS
+ import com.atharok.btremote.common.utils.KEYBOARD_REPORT_ID
+@@ -18,2 +20,3 @@ import com.atharok.btremote.domain.entities.remoteInput.RemoteButtonProperties
+ import com.atharok.btremote.domain.entities.remoteInput.keyboard.virtualKeyboard.VirtualKeyboardLayout
++import kotlinx.coroutines.NonCancellable
+ import kotlinx.coroutines.delay
+@@ -21,2 +24,3 @@ import kotlinx.coroutines.flow.MutableStateFlow
+ import kotlinx.coroutines.flow.StateFlow
++import kotlinx.coroutines.withContext
+ import java.util.Locale
+@@ -173,2 +177,15 @@ class BluetoothHidCore(
+ 
++    /**
++     * Sends "all keys up". A lost release leaves the key held on the remote device, which then
++     * repeats it ("ttttt"), so a failed send is retried.
++     */
++    private suspend fun releaseKeys(hidDevice: BluetoothHidDevice, device: BluetoothDevice) {
++        withContext(NonCancellable) {
++            repeat(KEY_RELEASE_ATTEMPTS) {
++                if (sendAndroidReport(hidDevice, device, KEYBOARD_REPORT_ID, REMOTE_INPUT_NONE)) return@withContext
++                delay(KEY_RELEASE_RETRY_DELAY_IN_MILLIS)
++            }
++        }
++    }
++
+     suspend fun sendTextReport(
+@@ -188,4 +205,8 @@ class BluetoothHidCore(
+                         }
+-                        delay(DELAY_BETWEEN_KEY_PRESSES_IN_MILLIS)
+-                        sendAndroidReport(hidDevice, device, KEYBOARD_REPORT_ID, REMOTE_INPUT_NONE)
++                        // The release is sent even if the job is cancelled here, or the key stays held.
++                        try {
++                            delay(DELAY_BETWEEN_KEY_PRESSES_IN_MILLIS)
++                        } finally {
++                            releaseKeys(hidDevice, device)
++                        }
+                         delay(DELAY_BETWEEN_KEY_PRESSES_IN_MILLIS)
+@@ -195,4 +216,7 @@ class BluetoothHidCore(
+                         sendAndroidReport(hidDevice, device, KEYBOARD_REPORT_ID, RemoteButtonProperties.KeyboardEnterButton.input)
+-                        delay(DELAY_BETWEEN_KEY_PRESSES_IN_MILLIS)
+-                        sendAndroidReport(hidDevice, device, KEYBOARD_REPORT_ID, REMOTE_INPUT_NONE)
++                        try {
++                            delay(DELAY_BETWEEN_KEY_PRESSES_IN_MILLIS)
++                        } finally {
++                            releaseKeys(hidDevice, device)
++                        }
+                     }
+diff --git a/app/src/main/java/com/atharok/btremote/presentation/viewmodel/RemoteViewModel.kt b/app/src/main/java/com/atharok/btremote/presentation/viewmodel/RemoteViewModel.kt
+index 504881a..1a97eec 100644
+--- a/app/src/main/java/com/atharok/btremote/presentation/viewmodel/RemoteViewModel.kt
++++ b/app/src/main/java/com/atharok/btremote/presentation/viewmodel/RemoteViewModel.kt
+@@ -4,4 +4,9 @@ import androidx.lifecycle.ViewModel
+ import androidx.lifecycle.viewModelScope
++import com.atharok.btremote.common.utils.DELAY_BETWEEN_KEY_PRESSES_IN_MILLIS
+ import com.atharok.btremote.common.utils.KEYBOARD_REPORT_ID
++import com.atharok.btremote.common.utils.KEY_PRESS_ATTEMPTS
++import com.atharok.btremote.common.utils.KEY_RELEASE_ATTEMPTS
++import com.atharok.btremote.common.utils.KEY_RELEASE_RETRY_DELAY_IN_MILLIS
+ import com.atharok.btremote.common.utils.MOUSE_REPORT_ID
++import com.atharok.btremote.common.utils.REMOTE_INPUT_NONE
+ import com.atharok.btremote.common.utils.REMOTE_REPORT_ID
+@@ -14,2 +19,4 @@ import kotlinx.coroutines.Dispatchers
+ import kotlinx.coroutines.Job
++import kotlinx.coroutines.channels.Channel
++import kotlinx.coroutines.delay
+ import kotlinx.coroutines.flow.Flow
+@@ -50,2 +57,28 @@ class RemoteViewModel(
+ 
++    // A press and its release sent back to back, or a burst of taps, can lose the release. The remote
++    // device then thinks the key is held and repeats it ("ttttt"). So taps are queued and paced, and a
++    // failed send is retried (the release most of all).
++    private val keyTaps = Channel<ByteArray>(Channel.UNLIMITED)
++
++    init {
++        viewModelScope.launch(Dispatchers.Default) {
++            for (report in keyTaps) {
++                sendKeyboardReliably(report, KEY_PRESS_ATTEMPTS)
++                delay(DELAY_BETWEEN_KEY_PRESSES_IN_MILLIS)
++                sendKeyboardReliably(REMOTE_INPUT_NONE, KEY_RELEASE_ATTEMPTS)
++                delay(DELAY_BETWEEN_KEY_PRESSES_IN_MILLIS)
++            }
++        }
++    }
++
++    /** Presses and releases a key. Use it for single taps; held buttons still use [sendKeyboardReport]. */
++    val tapKeyboardKey: (ByteArray) -> Unit = { bytes -> keyTaps.trySend(bytes) }
++
++    private suspend fun sendKeyboardReliably(bytes: ByteArray, attempts: Int) {
++        repeat(attempts) {
++            if (sendReport(KEYBOARD_REPORT_ID, bytes)) return
++            delay(KEY_RELEASE_RETRY_DELAY_IN_MILLIS)
++        }
++    }
++
+     // Text (Keyboard)
+diff --git a/app/src/main/java/com/atharok/btremote/ui/screens/RemoteScreen.kt b/app/src/main/java/com/atharok/btremote/ui/screens/RemoteScreen.kt
+index 14dfcda..719af4c 100644
+--- a/app/src/main/java/com/atharok/btremote/ui/screens/RemoteScreen.kt
++++ b/app/src/main/java/com/atharok/btremote/ui/screens/RemoteScreen.kt
+@@ -185,2 +185,3 @@ fun RemoteScreen(
+                         sendKeyboardKeyReport = remoteViewModel.sendKeyboardReport,
++                        tapKey = remoteViewModel.tapKeyboardKey,
+                         sendTextReport = remoteViewModel.sendTextReport,
+@@ -452,2 +453,3 @@ private fun KeyboardModalBottomSheet(
+     sendKeyboardKeyReport: (ByteArray) -> Unit,
++    tapKey: (ByteArray) -> Unit,
+     sendTextReport: (String, VirtualKeyboardLayout, Boolean, Boolean) -> Unit,
+@@ -473,2 +475,3 @@ private fun KeyboardModalBottomSheet(
+             sendKeyboardKeyReport = sendKeyboardKeyReport,
++            tapKey = tapKey,
+             sendTextReport = { text: String, shouldSendEnter: Boolean ->
+diff --git a/app/src/main/java/com/atharok/btremote/ui/views/keyboard/VirtualKeyboard.kt b/app/src/main/java/com/atharok/btremote/ui/views/keyboard/VirtualKeyboard.kt
+index a99d745..8146d7b 100644
+--- a/app/src/main/java/com/atharok/btremote/ui/views/keyboard/VirtualKeyboard.kt
++++ b/app/src/main/java/com/atharok/btremote/ui/views/keyboard/VirtualKeyboard.kt
+@@ -91,2 +91,3 @@ fun VirtualKeyboardModalBottomSheet(
+     sendKeyboardKeyReport: (ByteArray) -> Unit,
++    tapKey: (ByteArray) -> Unit,
+     sendTextReport: (String, Boolean) -> Unit,
+@@ -112,5 +113,8 @@ fun VirtualKeyboardModalBottomSheet(
+ 
+-        // Closing the sheet ends the direct typing.
++        // Closing the sheet ends the direct typing, and lets go of any key still held.
+         DisposableEffect(Unit) {
+-            onDispose { state.commitDirect() }
++            onDispose {
++                state.commitDirect()
++                sendKeyboardKeyReport(REMOTE_INPUT_NONE)
++            }
+         }
+@@ -128,7 +132,2 @@ fun VirtualKeyboardModalBottomSheet(
+ 
+-        val tapKey: (ByteArray) -> Unit = {
+-            sendKeyboardKeyReport(it)
+-            sendKeyboardKeyReport(REMOTE_INPUT_NONE)
+-        }
+-
+         val endDirectOnEnter = {
