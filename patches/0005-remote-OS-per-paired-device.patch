@@ -1,0 +1,135 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Locke Huang <lockekk@users.noreply.github.com>
+Date: Fri, 11 Dec 2026 07:42:00 +1300
+Subject: [PATCH] remote OS per paired device
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+diff --git a/app/src/main/java/com/atharok/btremote/data/bluetooth/BluetoothHidCore.kt b/app/src/main/java/com/atharok/btremote/data/bluetooth/BluetoothHidCore.kt
+index 4e9f93f..ea06737 100644
+--- a/app/src/main/java/com/atharok/btremote/data/bluetooth/BluetoothHidCore.kt
++++ b/app/src/main/java/com/atharok/btremote/data/bluetooth/BluetoothHidCore.kt
+@@ -91,3 +91,3 @@ class BluetoothHidCore(
+             if (checkBluetoothConnectPermission(context)) {
+-                _deviceHidConnectionState.value = DeviceHidConnectionState(state, device?.name ?: "")
++                _deviceHidConnectionState.value = DeviceHidConnectionState(state, device?.name ?: "", device?.address ?: "")
+             }
+diff --git a/app/src/main/java/com/atharok/btremote/data/dataStore/SettingsDataStore.kt b/app/src/main/java/com/atharok/btremote/data/dataStore/SettingsDataStore.kt
+index 477db74..25c0274 100644
+--- a/app/src/main/java/com/atharok/btremote/data/dataStore/SettingsDataStore.kt
++++ b/app/src/main/java/com/atharok/btremote/data/dataStore/SettingsDataStore.kt
+@@ -57,2 +57,3 @@ class SettingsDataStore(private val context: Context) {
+         private const val REMOTE_OS_TYPE_KEY = "remote_os_type_key"
++        private const val REMOTE_OS_TYPE_DEVICE_PREFIX = "remote_os_type_device_"
+         private const val DIRECT_INPUT_COMMIT_TRIGGERS_KEY = "direct_input_commit_triggers_key"
+@@ -175,2 +176,11 @@ class SettingsDataStore(private val context: Context) {
+                 },
++                remoteOsTypeByDevice = buildMap {
++                    preferences.asMap().forEach { (key, value) ->
++                        if (key.name.startsWith(REMOTE_OS_TYPE_DEVICE_PREFIX) && value is String) {
++                            RemoteOsType.entries.find { it.name == value }?.let {
++                                put(key.name.removePrefix(REMOTE_OS_TYPE_DEVICE_PREFIX), it)
++                            }
++                        }
++                    }
++                },
+                 directInputCommitTriggers = preferences[directInputCommitTriggersKey]
+@@ -242,2 +252,8 @@ class SettingsDataStore(private val context: Context) {
+ 
++    suspend fun saveRemoteOsTypeForDevice(deviceAddress: String, remoteOsType: RemoteOsType) {
++        context.dataStore.edit {
++            it[stringPreferencesKey(REMOTE_OS_TYPE_DEVICE_PREFIX + deviceAddress)] = remoteOsType.name
++        }
++    }
++
+     suspend fun saveDirectInputCommitTriggers(triggers: Set<DirectInputCommitTrigger>) {
+diff --git a/app/src/main/java/com/atharok/btremote/data/repositories/DataStoreRepositoryImpl.kt b/app/src/main/java/com/atharok/btremote/data/repositories/DataStoreRepositoryImpl.kt
+index 28aaf9e..5524a8e 100644
+--- a/app/src/main/java/com/atharok/btremote/data/repositories/DataStoreRepositoryImpl.kt
++++ b/app/src/main/java/com/atharok/btremote/data/repositories/DataStoreRepositoryImpl.kt
+@@ -68,2 +68,6 @@ class DataStoreRepositoryImpl(
+ 
++    override suspend fun saveRemoteOsTypeForDevice(deviceAddress: String, remoteOsType: RemoteOsType) {
++        settingsDataStore.saveRemoteOsTypeForDevice(deviceAddress, remoteOsType)
++    }
++
+     override suspend fun saveDirectInputCommitTriggers(triggers: Set<DirectInputCommitTrigger>) {
+diff --git a/app/src/main/java/com/atharok/btremote/domain/entities/DeviceHidConnectionState.kt b/app/src/main/java/com/atharok/btremote/domain/entities/DeviceHidConnectionState.kt
+index 598e7a7..4d50404 100644
+--- a/app/src/main/java/com/atharok/btremote/domain/entities/DeviceHidConnectionState.kt
++++ b/app/src/main/java/com/atharok/btremote/domain/entities/DeviceHidConnectionState.kt
+@@ -6,3 +6,4 @@ data class DeviceHidConnectionState(
+     val state: Int = BluetoothHidDevice.STATE_DISCONNECTED,
+-    val deviceName: String = ""
++    val deviceName: String = "",
++    val deviceAddress: String = ""
+ )
+\ No newline at end of file
+diff --git a/app/src/main/java/com/atharok/btremote/domain/entities/settings/RemoteSettings.kt b/app/src/main/java/com/atharok/btremote/domain/entities/settings/RemoteSettings.kt
+index ada763d..444260c 100644
+--- a/app/src/main/java/com/atharok/btremote/domain/entities/settings/RemoteSettings.kt
++++ b/app/src/main/java/com/atharok/btremote/domain/entities/settings/RemoteSettings.kt
+@@ -35,2 +35,3 @@ data class RemoteSettings(
+     val remoteOsType: RemoteOsType = DEFAULT_REMOTE_OS_TYPE,
++    val remoteOsTypeByDevice: Map<String, RemoteOsType> = emptyMap(),
+     val directInputCommitTriggers: Set<DirectInputCommitTrigger> = DEFAULT_DIRECT_INPUT_COMMIT_TRIGGERS,
+diff --git a/app/src/main/java/com/atharok/btremote/domain/repositories/DataStoreRepository.kt b/app/src/main/java/com/atharok/btremote/domain/repositories/DataStoreRepository.kt
+index 211a52b..01dae43 100644
+--- a/app/src/main/java/com/atharok/btremote/domain/repositories/DataStoreRepository.kt
++++ b/app/src/main/java/com/atharok/btremote/domain/repositories/DataStoreRepository.kt
+@@ -44,2 +44,4 @@ interface DataStoreRepository {
+ 
++    suspend fun saveRemoteOsTypeForDevice(deviceAddress: String, remoteOsType: RemoteOsType)
++
+     suspend fun saveDirectInputCommitTriggers(triggers: Set<DirectInputCommitTrigger>)
+diff --git a/app/src/main/java/com/atharok/btremote/domain/usecases/RemoteUseCase.kt b/app/src/main/java/com/atharok/btremote/domain/usecases/RemoteUseCase.kt
+index 1186e2a..1e122ab 100644
+--- a/app/src/main/java/com/atharok/btremote/domain/usecases/RemoteUseCase.kt
++++ b/app/src/main/java/com/atharok/btremote/domain/usecases/RemoteUseCase.kt
+@@ -22,2 +22,6 @@ class RemoteUseCase(
+ 
++    suspend fun saveRemoteOsTypeForDevice(deviceAddress: String, remoteOsType: RemoteOsType) {
++        dataStoreRepository.saveRemoteOsTypeForDevice(deviceAddress, remoteOsType)
++    }
++
+     // ---- Connection ----
+diff --git a/app/src/main/java/com/atharok/btremote/presentation/viewmodel/RemoteViewModel.kt b/app/src/main/java/com/atharok/btremote/presentation/viewmodel/RemoteViewModel.kt
+index 9560a6d..504881a 100644
+--- a/app/src/main/java/com/atharok/btremote/presentation/viewmodel/RemoteViewModel.kt
++++ b/app/src/main/java/com/atharok/btremote/presentation/viewmodel/RemoteViewModel.kt
+@@ -71,4 +71,8 @@ class RemoteViewModel(
+     // Shortcuts
+-    fun saveRemoteOsType(remoteOsType: RemoteOsType) {
+-        viewModelScope.launch { useCase.saveRemoteOsType(remoteOsType) }
++    /** Saves the OS of the connected device. Without a known address it changes the default. */
++    fun saveRemoteOsType(deviceAddress: String, remoteOsType: RemoteOsType) {
++        viewModelScope.launch {
++            if (deviceAddress.isNotEmpty()) useCase.saveRemoteOsTypeForDevice(deviceAddress, remoteOsType)
++            else useCase.saveRemoteOsType(remoteOsType)
++        }
+     }
+diff --git a/app/src/main/java/com/atharok/btremote/ui/screens/RemoteScreen.kt b/app/src/main/java/com/atharok/btremote/ui/screens/RemoteScreen.kt
+index 73aacd0..14dfcda 100644
+--- a/app/src/main/java/com/atharok/btremote/ui/screens/RemoteScreen.kt
++++ b/app/src/main/java/com/atharok/btremote/ui/screens/RemoteScreen.kt
+@@ -178,4 +178,7 @@ fun RemoteScreen(
+                         keyboardInput = remoteViewModel.keyboardInput,
+-                        remoteOsType = remoteSettings.remoteOsType,
+-                        onRemoteOsTypeChange = remoteViewModel::saveRemoteOsType,
++                        remoteOsType = remoteSettings.remoteOsTypeByDevice[bluetoothDeviceHidConnectionState.deviceAddress]
++                            ?: remoteSettings.remoteOsType,
++                        onRemoteOsTypeChange = {
++                            remoteViewModel.saveRemoteOsType(bluetoothDeviceHidConnectionState.deviceAddress, it)
++                        },
+                         directInputCommitTriggers = remoteSettings.directInputCommitTriggers,
+diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
+index 6aed751..c5c047b 100644
+--- a/app/src/main/res/values/strings.xml
++++ b/app/src/main/res/values/strings.xml
+@@ -175,4 +175,4 @@
+     <string name="keyboard_history_remove">Remove</string>
+-    <string name="remote_os_type">Remote device OS</string>
+-    <string name="remote_os_type_info">Keyboard shortcuts such as Copy, Home and End use the keys of this OS: Ctrl on Windows, Linux and Android, Cmd on macOS and iPadOS.</string>
++    <string name="remote_os_type">Default remote device OS</string>
++    <string name="remote_os_type_info">Keyboard shortcuts such as Copy, Home and End use the keys of the remote OS: Ctrl on Windows, Linux and Android, Cmd on macOS and iPadOS. This is the default for devices you have not set yet. While connected, the OS chip above the keyboard sets it for that device only and the app remembers it.</string>
+     <string name="os_windows">Windows</string>
