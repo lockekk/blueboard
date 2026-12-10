@@ -20,6 +20,10 @@ class RemoteUseCase(
         dataStoreRepository.saveRemoteOsType(remoteOsType)
     }
 
+    suspend fun saveRemoteOsTypeForDevice(deviceAddress: String, remoteOsType: RemoteOsType) {
+        dataStoreRepository.saveRemoteOsTypeForDevice(deviceAddress, remoteOsType)
+    }
+
     // ---- Connection ----
 
     fun disconnectDevice(): Boolean {

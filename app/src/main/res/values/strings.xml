@@ -173,8 +173,8 @@
     <string name="keyboard_history_sent">Sent</string>
     <string name="keyboard_history_direct">Typed directly</string>
     <string name="keyboard_history_remove">Remove</string>
-    <string name="remote_os_type">Remote device OS</string>
-    <string name="remote_os_type_info">Keyboard shortcuts such as Copy, Home and End use the keys of this OS: Ctrl on Windows, Linux and Android, Cmd on macOS and iPadOS.</string>
+    <string name="remote_os_type">Default remote device OS</string>
+    <string name="remote_os_type_info">Keyboard shortcuts such as Copy, Home and End use the keys of the remote OS: Ctrl on Windows, Linux and Android, Cmd on macOS and iPadOS. This is the default for devices you have not set yet. While connected, the OS chip above the keyboard sets it for that device only and the app remembers it.</string>
     <string name="os_windows">Windows</string>
     <string name="os_linux">Linux</string>
     <string name="os_android">Android</string>

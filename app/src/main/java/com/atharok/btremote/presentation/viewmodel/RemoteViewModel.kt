@@ -69,7 +69,11 @@ class RemoteViewModel(
     }
 
     // Shortcuts
-    fun saveRemoteOsType(remoteOsType: RemoteOsType) {
-        viewModelScope.launch { useCase.saveRemoteOsType(remoteOsType) }
+    /** Saves the OS of the connected device. Without a known address it changes the default. */
+    fun saveRemoteOsType(deviceAddress: String, remoteOsType: RemoteOsType) {
+        viewModelScope.launch {
+            if (deviceAddress.isNotEmpty()) useCase.saveRemoteOsTypeForDevice(deviceAddress, remoteOsType)
+            else useCase.saveRemoteOsType(remoteOsType)
+        }
     }
 }

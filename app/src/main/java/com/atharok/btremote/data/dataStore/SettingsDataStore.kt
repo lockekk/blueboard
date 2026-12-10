@@ -55,6 +55,7 @@ class SettingsDataStore(private val context: Context) {
         private const val USE_GYROSCOPE_KEY = "use_gyroscope_key"
         private const val KEYBOARD_LANGUAGE = "keyboard_language"
         private const val REMOTE_OS_TYPE_KEY = "remote_os_type_key"
+        private const val REMOTE_OS_TYPE_DEVICE_PREFIX = "remote_os_type_device_"
         private const val DIRECT_INPUT_COMMIT_TRIGGERS_KEY = "direct_input_commit_triggers_key"
         private const val MUST_CLEAR_INPUT_FIELD_KEY = "must_clear_input_field_key"
         private const val USE_ADVANCED_KEYBOARD_KEY = "use_advanced_keyboard_key"
@@ -173,6 +174,15 @@ class SettingsDataStore(private val context: Context) {
                 } catch (_: IllegalArgumentException) {
                     DEFAULT_REMOTE_OS_TYPE
                 },
+                remoteOsTypeByDevice = buildMap {
+                    preferences.asMap().forEach { (key, value) ->
+                        if (key.name.startsWith(REMOTE_OS_TYPE_DEVICE_PREFIX) && value is String) {
+                            RemoteOsType.entries.find { it.name == value }?.let {
+                                put(key.name.removePrefix(REMOTE_OS_TYPE_DEVICE_PREFIX), it)
+                            }
+                        }
+                    }
+                },
                 directInputCommitTriggers = preferences[directInputCommitTriggersKey]
                     ?.mapNotNull { name -> DirectInputCommitTrigger.entries.find { it.name == name } }
                     ?.toSet()
@@ -237,6 +247,12 @@ class SettingsDataStore(private val context: Context) {
     suspend fun saveRemoteOsType(remoteOsType: RemoteOsType) {
         context.dataStore.edit {
             it[remoteOsTypeKey] = remoteOsType.name
+        }
+    }
+
+    suspend fun saveRemoteOsTypeForDevice(deviceAddress: String, remoteOsType: RemoteOsType) {
+        context.dataStore.edit {
+            it[stringPreferencesKey(REMOTE_OS_TYPE_DEVICE_PREFIX + deviceAddress)] = remoteOsType.name
         }
     }
 

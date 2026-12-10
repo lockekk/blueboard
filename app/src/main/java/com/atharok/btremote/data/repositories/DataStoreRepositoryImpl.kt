@@ -66,6 +66,10 @@ class DataStoreRepositoryImpl(
         settingsDataStore.saveRemoteOsType(remoteOsType)
     }
 
+    override suspend fun saveRemoteOsTypeForDevice(deviceAddress: String, remoteOsType: RemoteOsType) {
+        settingsDataStore.saveRemoteOsTypeForDevice(deviceAddress, remoteOsType)
+    }
+
     override suspend fun saveDirectInputCommitTriggers(triggers: Set<DirectInputCommitTrigger>) {
         settingsDataStore.saveDirectInputCommitTriggers(triggers)
     }

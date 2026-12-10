@@ -176,8 +176,11 @@ fun RemoteScreen(
                         keyboardLanguage = remoteSettings.keyboardLanguage,
                         mustClearInputField = remoteSettings.mustClearInputField,
                         keyboardInput = remoteViewModel.keyboardInput,
-                        remoteOsType = remoteSettings.remoteOsType,
-                        onRemoteOsTypeChange = remoteViewModel::saveRemoteOsType,
+                        remoteOsType = remoteSettings.remoteOsTypeByDevice[bluetoothDeviceHidConnectionState.deviceAddress]
+                            ?: remoteSettings.remoteOsType,
+                        onRemoteOsTypeChange = {
+                            remoteViewModel.saveRemoteOsType(bluetoothDeviceHidConnectionState.deviceAddress, it)
+                        },
                         directInputCommitTriggers = remoteSettings.directInputCommitTriggers,
                         sendKeyboardKeyReport = remoteViewModel.sendKeyboardReport,
                         sendTextReport = remoteViewModel.sendTextReport,
