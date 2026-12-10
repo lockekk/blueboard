@@ -1,0 +1,31 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Locke Huang <lockekk@users.noreply.github.com>
+Date: Fri, 11 Dec 2026 07:43:00 +1300
+Subject: [PATCH] keep keyboard open while streaming, distinct colour for
+ direct history
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+diff --git a/app/src/main/java/com/atharok/btremote/ui/views/keyboard/VirtualKeyboard.kt b/app/src/main/java/com/atharok/btremote/ui/views/keyboard/VirtualKeyboard.kt
+index ef13727..7dd1e41 100644
+--- a/app/src/main/java/com/atharok/btremote/ui/views/keyboard/VirtualKeyboard.kt
++++ b/app/src/main/java/com/atharok/btremote/ui/views/keyboard/VirtualKeyboard.kt
+@@ -262,4 +262,8 @@ private fun StatelessKeyboardView(
+                 value = if (directInputMode) state.directText else state.draft,
+-                onValueChange = if (directInputMode) onDirectTextChange else { { state.draft = it } },
+-                readOnly = !directInputMode && state.isSending,
++                // While streaming, ignore edits instead of using readOnly: readOnly would hide the keyboard.
++                onValueChange = when {
++                    directInputMode -> onDirectTextChange
++                    state.isSending -> { _ -> }
++                    else -> { { state.draft = it } }
++                },
+                 minLines = INPUT_MIN_LINES,
+@@ -466,5 +470,5 @@ private fun KeyboardHistoryPanel(
+                         icon = if (direct) AppIcons.Input else AppIcons.Send,
+-                        containerColor = if (direct) MaterialTheme.colorScheme.secondaryContainer
++                        containerColor = if (direct) MaterialTheme.colorScheme.surfaceVariant
+                                          else MaterialTheme.colorScheme.primaryContainer,
+-                        contentColor = if (direct) MaterialTheme.colorScheme.onSecondaryContainer
++                        contentColor = if (direct) MaterialTheme.colorScheme.onSurfaceVariant
+                                        else MaterialTheme.colorScheme.onPrimaryContainer,
