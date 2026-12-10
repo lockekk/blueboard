@@ -1,55 +1,100 @@
 package com.atharok.btremote.ui.views.keyboard
 
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.AssistChip
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.isAltPressed
+import androidx.compose.ui.input.key.isCtrlPressed
+import androidx.compose.ui.input.key.isMetaPressed
+import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.key.utf16CodePoint
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.OffsetMapping
+import androidx.compose.ui.text.input.TransformedText
+import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
 import com.atharok.btremote.R
 import com.atharok.btremote.common.utils.AppIcons
+import com.atharok.btremote.common.utils.DIRECT_INPUT_IDLE_TIMEOUT_IN_MILLIS
 import com.atharok.btremote.common.utils.REMOTE_INPUT_NONE
 import com.atharok.btremote.domain.entities.remoteInput.RemoteButtonProperties
+import com.atharok.btremote.domain.entities.remoteInput.keyboard.DirectInputCommitTrigger
+import com.atharok.btremote.domain.entities.remoteInput.keyboard.KeyboardShortcut
+import com.atharok.btremote.domain.entities.remoteInput.keyboard.RemoteOsType
 import com.atharok.btremote.domain.entities.remoteInput.keyboard.virtualKeyboard.VirtualKeyboardLayout
+import com.atharok.btremote.presentation.viewmodel.KeyboardInputState
 import com.atharok.btremote.ui.components.customButtons.RemoteIconSurfaceButton
 import com.atharok.btremote.ui.theme.surfaceElevationHigh
+import kotlinx.coroutines.delay
+import kotlin.math.min
+
+private const val INPUT_MIN_LINES = 3
+private const val INPUT_MAX_LINES = 8
 
 @Composable
 fun VirtualKeyboardModalBottomSheet(
-    mustClearInputField: Boolean,
+    state: KeyboardInputState,
     sendKeyboardKeyReport: (ByteArray) -> Unit,
     sendTextReport: (String, Boolean) -> Unit,
     onShowKeyboardBottomSheetChanged: (Boolean) -> Unit,
     virtualKeyboardLayout: VirtualKeyboardLayout,
+    remoteOsType: RemoteOsType,
+    onRemoteOsTypeChange: (RemoteOsType) -> Unit,
+    directInputCommitTriggers: Set<DirectInputCommitTrigger>,
     modifier: Modifier = Modifier
 ) {
     KeyboardModalBottomSheet(
@@ -58,25 +103,73 @@ fun VirtualKeyboardModalBottomSheet(
         modifier = modifier
     ) {
         val focusRequester = remember { FocusRequester() }
-        val textState = remember { mutableStateOf("") }
-        val directInputState = remember { mutableStateOf(false) }
+        var directInputMode by remember { mutableStateOf(false) }
+        var showHistory by remember { mutableStateOf(false) }
 
         LaunchedEffect(Unit) {
             focusRequester.requestFocus()
         }
 
+        // Closing the sheet ends the direct typing.
+        DisposableEffect(Unit) {
+            onDispose { state.commitDirect() }
+        }
+
+        // Idle timeout: every direct input event restarts the wait.
+        LaunchedEffect(state.directActivity, directInputMode, directInputCommitTriggers) {
+            if (directInputMode
+                && DirectInputCommitTrigger.IDLE_TIMEOUT in directInputCommitTriggers
+                && state.directText.isNotEmpty()
+            ) {
+                delay(DIRECT_INPUT_IDLE_TIMEOUT_IN_MILLIS)
+                state.commitDirect()
+            }
+        }
+
+        val tapKey: (ByteArray) -> Unit = {
+            sendKeyboardKeyReport(it)
+            sendKeyboardKeyReport(REMOTE_INPUT_NONE)
+        }
+
+        val endDirectOnEnter = {
+            if (DirectInputCommitTrigger.ENTER in directInputCommitTriggers) state.commitDirect()
+        }
+
         StatelessKeyboardView(
-            mustClearInputField = mustClearInputField,
+            state = state,
             focusRequester = focusRequester,
-            text = textState.value,
-            onTextChange = {
-                textState.value = it
-            },
             sendKeyboardKeyReport = sendKeyboardKeyReport,
             sendTextReport = sendTextReport,
-            directInputMode = directInputState.value,
-            onDirectInputModeChange = { directInputState.value = it },
-            virtualKeyboardLayout = virtualKeyboardLayout,
+            directInputMode = directInputMode,
+            onDirectInputModeChange = {
+                if (!it) state.commitDirect()
+                directInputMode = it
+            },
+            showHistory = showHistory,
+            onShowHistoryChange = { showHistory = it },
+            onDirectTextChange = { newText ->
+                // The remote cursor is always at the end, so send the diff against what is already out.
+                val old = state.directText
+                val common = min(old.length, newText.length).let { max ->
+                    var i = 0
+                    while (i < max && old[i] == newText[i]) i++
+                    i
+                }
+                repeat(old.length - common) { tapKey(RemoteButtonProperties.KeyboardBackspaceButton.input) }
+                for (i in common until newText.length) tapKey(virtualKeyboardLayout.getKeyboardKey(newText[i]))
+                state.onDirectInput(newText)
+            },
+            onDirectEnter = {
+                tapKey(RemoteButtonProperties.KeyboardEnterButton.input)
+                endDirectOnEnter()
+            },
+            onDirectEnterKeySent = endDirectOnEnter,
+            onDirectFocusLost = {
+                if (DirectInputCommitTrigger.FOCUS_LOST in directInputCommitTriggers) state.commitDirect()
+            },
+            tapKey = tapKey,
+            remoteOsType = remoteOsType,
+            onRemoteOsTypeChange = onRemoteOsTypeChange,
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(dimensionResource(id = R.dimen.padding_medium))
@@ -85,23 +178,68 @@ fun VirtualKeyboardModalBottomSheet(
     }
 }
 
+/** Greys out the first [count] characters: they are already sent. */
+private class SentTextTransformation(
+    private val count: Int,
+    private val style: SpanStyle
+) : VisualTransformation {
+    override fun filter(text: AnnotatedString): TransformedText {
+        val styled = buildAnnotatedString {
+            append(text)
+            val end = min(count, text.length)
+            if (end > 0) addStyle(style, 0, end)
+        }
+        return TransformedText(styled, OffsetMapping.Identity)
+    }
+}
+
 @Composable
 private fun StatelessKeyboardView(
-    mustClearInputField: Boolean,
+    state: KeyboardInputState,
     focusRequester: FocusRequester,
-    text: String,
-    onTextChange: (String) -> Unit,
     sendKeyboardKeyReport: (ByteArray) -> Unit,
     sendTextReport: (String, Boolean) -> Unit,
     directInputMode: Boolean,
     onDirectInputModeChange: (Boolean) -> Unit,
-    virtualKeyboardLayout: VirtualKeyboardLayout,
+    showHistory: Boolean,
+    onShowHistoryChange: (Boolean) -> Unit,
+    onDirectTextChange: (String) -> Unit,
+    onDirectEnter: () -> Unit,
+    onDirectEnterKeySent: () -> Unit,
+    onDirectFocusLost: () -> Unit,
+    tapKey: (ByteArray) -> Unit,
+    remoteOsType: RemoteOsType,
+    onRemoteOsTypeChange: (RemoteOsType) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    // In direct mode everything in the box is already out; in batch mode only the streamed part is.
+    val sentCount = when {
+        directInputMode -> Int.MAX_VALUE
+        state.isSending -> state.sentCount
+        else -> 0
+    }
+    val sentColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+    val transformation = remember(sentCount, sentColor) {
+        SentTextTransformation(sentCount, SpanStyle(color = sentColor))
+    }
+
     Column(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_medium))
     ) {
+        if (showHistory) {
+            KeyboardHistoryPanel(
+                state = state,
+                onPick = {
+                    // Copy it back to the input box (batch mode), so leave direct mode first.
+                    if (directInputMode) onDirectInputModeChange(false)
+                    state.draft = it
+                    onShowHistoryChange(false)
+                },
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
+
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -121,24 +259,39 @@ private fun StatelessKeyboardView(
             }
 
             OutlinedTextField(
-                value = if (directInputMode) "" else text,
-                onValueChange = if (directInputMode) {
-                    { newText ->
-                        if (newText.isNotEmpty()) {
-                            sendKeyboardKeyReport(virtualKeyboardLayout.getKeyboardKey(newText.last()))
-                            sendKeyboardKeyReport(REMOTE_INPUT_NONE)
-                        }
+                value = if (directInputMode) state.directText else state.draft,
+                onValueChange = if (directInputMode) onDirectTextChange else { { state.draft = it } },
+                readOnly = !directInputMode && state.isSending,
+                minLines = INPUT_MIN_LINES,
+                maxLines = INPUT_MAX_LINES,
+                visualTransformation = transformation,
+                trailingIcon = {
+                    IconButton(onClick = { onShowHistoryChange(!showHistory) }) {
+                        Icon(
+                            imageVector = AppIcons.History,
+                            contentDescription = stringResource(id = R.string.keyboard_history),
+                            tint = if (showHistory) MaterialTheme.colorScheme.primary else LocalContentColor.current
+                        )
                     }
-                } else onTextChange,
+                },
                 modifier = Modifier
                     .weight(4f)
                     .focusRequester(focusRequester)
+                    .onFocusChanged { if (!it.isFocused && directInputMode) onDirectFocusLost() }
                     .onPreviewKeyEvent { keyEvent ->
                         if (directInputMode && keyEvent.type == KeyEventType.KeyDown) {
                             val mappedKey = AndroidKeyMapper.getKeyboardReport(keyEvent)
                             if (mappedKey != null) {
-                                sendKeyboardKeyReport(mappedKey)
-                                sendKeyboardKeyReport(REMOTE_INPUT_NONE)
+                                tapKey(mappedKey)
+                                // Mirror the key in the box, so it shows what was sent.
+                                val plain = !keyEvent.isCtrlPressed && !keyEvent.isAltPressed && !keyEvent.isMetaPressed
+                                when {
+                                    keyEvent.key == Key.Enter -> onDirectEnterKeySent()
+                                    keyEvent.key == Key.Backspace ->
+                                        state.onDirectInput(state.directText.dropLast(1))
+                                    plain && keyEvent.utf16CodePoint >= 32 ->
+                                        state.onDirectInput(state.directText + keyEvent.utf16CodePoint.toChar())
+                                }
                                 true
                             } else false
                         } else false
@@ -148,11 +301,10 @@ private fun StatelessKeyboardView(
                 ),
                 keyboardActions = KeyboardActions(
                     onDone = {
-                        if(!directInputMode) {
-                            sendTextReport(text, true)
-                            if(mustClearInputField) {
-                                onTextChange("")
-                            }
+                        if (directInputMode) {
+                            onDirectEnter()
+                        } else if (!state.isSending) {
+                            sendTextReport(state.draft, true)
                         }
                     }
                 )
@@ -160,14 +312,11 @@ private fun StatelessKeyboardView(
 
             IconButton(
                 onClick = {
-                    if(!directInputMode) {
-                        sendTextReport(text, false)
-                        if(mustClearInputField) {
-                            onTextChange("")
-                        }
+                    if (!directInputMode && !state.isSending) {
+                        sendTextReport(state.draft, false)
                     }
                 },
-                enabled = !directInputMode,
+                enabled = !directInputMode && !state.isSending && state.draft.isNotEmpty(),
                 modifier = Modifier.weight(1f).fillMaxWidth(),
                 shape = CircleShape
             ) {
@@ -178,6 +327,13 @@ private fun StatelessKeyboardView(
             }
         }
 
+        ShortcutsRow(
+            remoteOsType = remoteOsType,
+            onRemoteOsTypeChange = onRemoteOsTypeChange,
+            tapKey = tapKey,
+            modifier = Modifier.fillMaxWidth()
+        )
+
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
             AdditionalKeyboardKeysLayout(
                 sendKeyboardKeyReport = sendKeyboardKeyReport,
@@ -185,6 +341,182 @@ private fun StatelessKeyboardView(
                     .fillMaxWidth()
                     .wrapContentHeight(unbounded = true)
             )
+        }
+    }
+}
+
+@Composable
+private fun ShortcutsRow(
+    remoteOsType: RemoteOsType,
+    onRemoteOsTypeChange: (RemoteOsType) -> Unit,
+    tapKey: (ByteArray) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    var showOsMenu by remember { mutableStateOf(false) }
+
+    Row(
+        modifier = modifier.horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_small)),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        // The remote OS decides the keys: Ctrl on Windows/Linux/Android, Cmd on macOS/iPadOS.
+        Column {
+            AssistChip(
+                onClick = { showOsMenu = true },
+                label = { Text(stringResource(id = remoteOsType.label)) },
+                trailingIcon = {
+                    Icon(
+                        imageVector = AppIcons.ExpandMore,
+                        contentDescription = stringResource(id = R.string.remote_os_type),
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
+            )
+            DropdownMenu(expanded = showOsMenu, onDismissRequest = { showOsMenu = false }) {
+                RemoteOsType.entries.forEach { os ->
+                    DropdownMenuItem(
+                        text = { Text(stringResource(id = os.label)) },
+                        onClick = {
+                            onRemoteOsTypeChange(os)
+                            showOsMenu = false
+                        }
+                    )
+                }
+            }
+        }
+
+        KeyboardShortcut.entries.forEach { shortcut ->
+            AssistChip(
+                onClick = { tapKey(shortcut.report(remoteOsType)) },
+                label = { Text(stringResource(id = shortcut.label)) }
+            )
+        }
+    }
+}
+
+@Composable
+private fun KeyboardHistoryPanel(
+    state: KeyboardInputState,
+    onPick: (String) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val draft = state.draft
+    val items = state.history
+
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_small))
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = stringResource(id = R.string.keyboard_history),
+                style = MaterialTheme.typography.titleSmall
+            )
+            if (draft.isNotEmpty() || items.isNotEmpty()) {
+                TextButton(onClick = { state.clearHistory() }) {
+                    Icon(
+                        imageVector = AppIcons.DeleteSweep,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Text(
+                        text = stringResource(id = R.string.keyboard_history_clear_all),
+                        modifier = Modifier.padding(start = 4.dp)
+                    )
+                }
+            }
+        }
+
+        if (draft.isEmpty() && items.isEmpty()) {
+            Text(
+                text = stringResource(id = R.string.keyboard_history_empty),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        } else {
+            LazyColumn(
+                modifier = Modifier.heightIn(max = 200.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                // The input box content is always here, in its own colour, even when not sent.
+                if (draft.isNotEmpty()) {
+                    item(key = "draft") {
+                        HistoryRow(
+                            label = stringResource(id = R.string.keyboard_history_draft),
+                            text = draft,
+                            icon = AppIcons.Edit,
+                            containerColor = MaterialTheme.colorScheme.tertiaryContainer,
+                            contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
+                            onClick = { onPick(draft) },
+                            onRemove = { state.draft = "" }
+                        )
+                    }
+                }
+                items(items.asReversed(), key = { it.id }) { item ->
+                    val direct = item.kind == KeyboardInputState.Kind.DIRECT
+                    HistoryRow(
+                        label = stringResource(
+                            id = if (direct) R.string.keyboard_history_direct else R.string.keyboard_history_sent
+                        ),
+                        text = item.text,
+                        icon = if (direct) AppIcons.Input else AppIcons.Send,
+                        containerColor = if (direct) MaterialTheme.colorScheme.secondaryContainer
+                                         else MaterialTheme.colorScheme.primaryContainer,
+                        contentColor = if (direct) MaterialTheme.colorScheme.onSecondaryContainer
+                                       else MaterialTheme.colorScheme.onPrimaryContainer,
+                        onClick = { onPick(item.text) },
+                        onRemove = { state.removeFromHistory(item.id) }
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun HistoryRow(
+    label: String,
+    text: String,
+    icon: ImageVector,
+    containerColor: Color,
+    contentColor: Color,
+    onClick: () -> Unit,
+    onRemove: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Surface(
+        onClick = onClick,
+        shape = RoundedCornerShape(12.dp),
+        color = containerColor,
+        contentColor = contentColor,
+        modifier = modifier.fillMaxWidth()
+    ) {
+        Row(
+            modifier = Modifier.padding(start = 12.dp, top = 4.dp, bottom = 4.dp, end = 4.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(18.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(text = label, style = MaterialTheme.typography.labelSmall)
+                Text(
+                    text = text,
+                    style = MaterialTheme.typography.bodyMedium,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+            IconButton(onClick = onRemove, modifier = Modifier.size(36.dp)) {
+                Icon(
+                    imageVector = AppIcons.Close,
+                    contentDescription = stringResource(id = R.string.keyboard_history_remove),
+                    modifier = Modifier.size(18.dp)
+                )
+            }
         }
     }
 }

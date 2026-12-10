@@ -7,8 +7,11 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import com.atharok.btremote.common.extensions.dataStore
+import com.atharok.btremote.common.utils.DEFAULT_DIRECT_INPUT_COMMIT_TRIGGERS
 import com.atharok.btremote.common.utils.DEFAULT_KEYBOARD_LANGUAGE
+import com.atharok.btremote.common.utils.DEFAULT_REMOTE_OS_TYPE
 import com.atharok.btremote.common.utils.DEFAULT_MOUSE_SCROLL_SPEED
 import com.atharok.btremote.common.utils.DEFAULT_MOUSE_SPEED
 import com.atharok.btremote.common.utils.DEFAULT_MUST_CLEAR_INPUT_FIELD
@@ -26,7 +29,9 @@ import com.atharok.btremote.common.utils.USE_MOUSE_NAVIGATION_BY_DEFAULT
 import com.atharok.btremote.common.utils.isDynamicColorsAvailable
 import com.atharok.btremote.domain.entities.RemoteNavigationEntity
 import com.atharok.btremote.domain.entities.remoteInput.PhysicalVolumeButtonAction
+import com.atharok.btremote.domain.entities.remoteInput.keyboard.DirectInputCommitTrigger
 import com.atharok.btremote.domain.entities.remoteInput.keyboard.KeyboardLanguage
+import com.atharok.btremote.domain.entities.remoteInput.keyboard.RemoteOsType
 import com.atharok.btremote.domain.entities.settings.AppearanceSettings
 import com.atharok.btremote.domain.entities.settings.RemoteSettings
 import com.atharok.btremote.domain.entities.settings.ThemeEntity
@@ -49,6 +54,8 @@ class SettingsDataStore(private val context: Context) {
         private const val INVERT_MOUSE_SCROLLING_DIRECTION_KEY = "invert_mouse_scrolling_direction_key"
         private const val USE_GYROSCOPE_KEY = "use_gyroscope_key"
         private const val KEYBOARD_LANGUAGE = "keyboard_language"
+        private const val REMOTE_OS_TYPE_KEY = "remote_os_type_key"
+        private const val DIRECT_INPUT_COMMIT_TRIGGERS_KEY = "direct_input_commit_triggers_key"
         private const val MUST_CLEAR_INPUT_FIELD_KEY = "must_clear_input_field_key"
         private const val USE_ADVANCED_KEYBOARD_KEY = "use_advanced_keyboard_key"
         private const val USE_ADVANCED_KEYBOARD_INTEGRATED_KEY = "use_advanced_keyboard_integrated_key"
@@ -74,6 +81,8 @@ class SettingsDataStore(private val context: Context) {
     private val invertMouseScrollingDirectionKey = booleanPreferencesKey(INVERT_MOUSE_SCROLLING_DIRECTION_KEY)
     private val useGyroscopeKey = booleanPreferencesKey(USE_GYROSCOPE_KEY)
     private val keyboardLanguageKey = stringPreferencesKey(KEYBOARD_LANGUAGE)
+    private val remoteOsTypeKey = stringPreferencesKey(REMOTE_OS_TYPE_KEY)
+    private val directInputCommitTriggersKey = stringSetPreferencesKey(DIRECT_INPUT_COMMIT_TRIGGERS_KEY)
     private val mustClearInputFieldKey = booleanPreferencesKey(MUST_CLEAR_INPUT_FIELD_KEY)
     private val useAdvancedKeyboardKey = booleanPreferencesKey(USE_ADVANCED_KEYBOARD_KEY)
     private val useAdvancedKeyboardIntegratedKey  = booleanPreferencesKey(USE_ADVANCED_KEYBOARD_INTEGRATED_KEY)
@@ -159,6 +168,15 @@ class SettingsDataStore(private val context: Context) {
                 mustClearInputField = preferences[mustClearInputFieldKey] ?: DEFAULT_MUST_CLEAR_INPUT_FIELD,
                 useAdvancedKeyboard = preferences[useAdvancedKeyboardKey] ?: DEFAULT_USE_ADVANCED_KEYBOARD,
                 useAdvancedKeyboardIntegrated = preferences[useAdvancedKeyboardIntegratedKey] ?: DEFAULT_USE_ADVANCED_KEYBOARD_INTEGRATED,
+                remoteOsType = try {
+                    RemoteOsType.valueOf(preferences[remoteOsTypeKey] ?: DEFAULT_REMOTE_OS_TYPE.name)
+                } catch (_: IllegalArgumentException) {
+                    DEFAULT_REMOTE_OS_TYPE
+                },
+                directInputCommitTriggers = preferences[directInputCommitTriggersKey]
+                    ?.mapNotNull { name -> DirectInputCommitTrigger.entries.find { it.name == name } }
+                    ?.toSet()
+                    ?: DEFAULT_DIRECT_INPUT_COMMIT_TRIGGERS,
 
                 // ---- Remote ----
                 remoteNavigationEntity = try {
@@ -213,6 +231,18 @@ class SettingsDataStore(private val context: Context) {
     suspend fun saveKeyboardLanguage(language: KeyboardLanguage) {
         context.dataStore.edit {
             it[keyboardLanguageKey] = language.name
+        }
+    }
+
+    suspend fun saveRemoteOsType(remoteOsType: RemoteOsType) {
+        context.dataStore.edit {
+            it[remoteOsTypeKey] = remoteOsType.name
+        }
+    }
+
+    suspend fun saveDirectInputCommitTriggers(triggers: Set<DirectInputCommitTrigger>) {
+        context.dataStore.edit {
+            it[directInputCommitTriggersKey] = triggers.map { trigger -> trigger.name }.toSet()
         }
     }
 

@@ -1,10 +1,12 @@
 package com.atharok.btremote.domain.entities.settings
 
+import com.atharok.btremote.common.utils.DEFAULT_DIRECT_INPUT_COMMIT_TRIGGERS
 import com.atharok.btremote.common.utils.DEFAULT_KEYBOARD_LANGUAGE
 import com.atharok.btremote.common.utils.DEFAULT_MOUSE_SCROLL_SPEED
 import com.atharok.btremote.common.utils.DEFAULT_MOUSE_SPEED
 import com.atharok.btremote.common.utils.DEFAULT_MUST_CLEAR_INPUT_FIELD
 import com.atharok.btremote.common.utils.DEFAULT_REMOTE_NAVIGATION
+import com.atharok.btremote.common.utils.DEFAULT_REMOTE_OS_TYPE
 import com.atharok.btremote.common.utils.DEFAULT_SHOULD_INVERT_MOUSE_SCROLLING_DIRECTION
 import com.atharok.btremote.common.utils.DEFAULT_USE_ADVANCED_KEYBOARD
 import com.atharok.btremote.common.utils.DEFAULT_USE_ADVANCED_KEYBOARD_INTEGRATED
@@ -14,7 +16,9 @@ import com.atharok.btremote.common.utils.DEFAULT_USE_MINIMALIST_REMOTE
 import com.atharok.btremote.common.utils.USE_MOUSE_NAVIGATION_BY_DEFAULT
 import com.atharok.btremote.domain.entities.RemoteNavigationEntity
 import com.atharok.btremote.domain.entities.remoteInput.PhysicalVolumeButtonAction
+import com.atharok.btremote.domain.entities.remoteInput.keyboard.DirectInputCommitTrigger
 import com.atharok.btremote.domain.entities.remoteInput.keyboard.KeyboardLanguage
+import com.atharok.btremote.domain.entities.remoteInput.keyboard.RemoteOsType
 
 data class RemoteSettings(
     // ---- Mouse ----
@@ -28,6 +32,8 @@ data class RemoteSettings(
     val mustClearInputField: Boolean = DEFAULT_MUST_CLEAR_INPUT_FIELD,
     val useAdvancedKeyboard: Boolean = DEFAULT_USE_ADVANCED_KEYBOARD,
     val useAdvancedKeyboardIntegrated: Boolean = DEFAULT_USE_ADVANCED_KEYBOARD_INTEGRATED,
+    val remoteOsType: RemoteOsType = DEFAULT_REMOTE_OS_TYPE,
+    val directInputCommitTriggers: Set<DirectInputCommitTrigger> = DEFAULT_DIRECT_INPUT_COMMIT_TRIGGERS,
 
     // ---- Remote ----
     val remoteNavigationEntity: RemoteNavigationEntity = DEFAULT_REMOTE_NAVIGATION,

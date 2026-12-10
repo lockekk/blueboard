@@ -1,6 +1,8 @@
 package com.atharok.btremote.common.utils
 
 import com.atharok.btremote.domain.entities.RemoteNavigationEntity
+import com.atharok.btremote.domain.entities.remoteInput.keyboard.DirectInputCommitTrigger
+import com.atharok.btremote.domain.entities.remoteInput.keyboard.RemoteOsType
 import com.atharok.btremote.domain.entities.remoteInput.keyboard.KeyboardLanguage
 import com.atharok.btremote.domain.entities.settings.ThemeEntity
 
@@ -32,6 +34,10 @@ val DEFAULT_KEYBOARD_LANGUAGE: KeyboardLanguage = KeyboardLanguage.ENGLISH_US
 const val DEFAULT_MUST_CLEAR_INPUT_FIELD: Boolean = true
 const val DEFAULT_USE_ADVANCED_KEYBOARD: Boolean = false
 const val DEFAULT_USE_ADVANCED_KEYBOARD_INTEGRATED: Boolean = false
+val DEFAULT_REMOTE_OS_TYPE: RemoteOsType = RemoteOsType.WINDOWS
+val DEFAULT_DIRECT_INPUT_COMMIT_TRIGGERS: Set<DirectInputCommitTrigger> = DirectInputCommitTrigger.entries.toSet()
+const val DIRECT_INPUT_IDLE_TIMEOUT_IN_MILLIS = 10_000L
+const val KEYBOARD_HISTORY_MAX_ITEMS = 100
 
 // ---- Remote ----
 val DEFAULT_REMOTE_NAVIGATION: RemoteNavigationEntity = RemoteNavigationEntity.D_PAD

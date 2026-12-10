@@ -4,7 +4,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.atharok.btremote.domain.entities.RemoteNavigationEntity
 import com.atharok.btremote.domain.entities.remoteInput.PhysicalVolumeButtonAction
+import com.atharok.btremote.domain.entities.remoteInput.keyboard.DirectInputCommitTrigger
 import com.atharok.btremote.domain.entities.remoteInput.keyboard.KeyboardLanguage
+import com.atharok.btremote.domain.entities.remoteInput.keyboard.RemoteOsType
 import com.atharok.btremote.domain.entities.settings.AppearanceSettings
 import com.atharok.btremote.domain.entities.settings.RemoteSettings
 import com.atharok.btremote.domain.entities.settings.ThemeEntity
@@ -58,6 +60,14 @@ class SettingsViewModel(
 
     fun changeKeyboardLanguage(language: KeyboardLanguage) = viewModelScope.launch {
         useCase.saveKeyboardLanguage(language)
+    }
+
+    fun saveRemoteOsType(remoteOsType: RemoteOsType) = viewModelScope.launch {
+        useCase.saveRemoteOsType(remoteOsType)
+    }
+
+    fun saveDirectInputCommitTriggers(triggers: Set<DirectInputCommitTrigger>) = viewModelScope.launch {
+        useCase.saveDirectInputCommitTriggers(triggers)
     }
 
     fun saveMustClearInputField(mustClearInputField: Boolean) = viewModelScope.launch {

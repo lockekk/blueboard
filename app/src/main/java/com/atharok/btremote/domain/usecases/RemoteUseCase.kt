@@ -1,5 +1,6 @@
 package com.atharok.btremote.domain.usecases
 
+import com.atharok.btremote.domain.entities.remoteInput.keyboard.RemoteOsType
 import com.atharok.btremote.domain.entities.remoteInput.keyboard.virtualKeyboard.VirtualKeyboardLayout
 import com.atharok.btremote.domain.entities.settings.RemoteSettings
 import com.atharok.btremote.domain.repositories.BluetoothRepository
@@ -14,6 +15,10 @@ class RemoteUseCase(
     // ---- Settings ----
 
     val remoteSettingsFlow: Flow<RemoteSettings> get() = dataStoreRepository.remoteSettingsFlow
+
+    suspend fun saveRemoteOsType(remoteOsType: RemoteOsType) {
+        dataStoreRepository.saveRemoteOsType(remoteOsType)
+    }
 
     // ---- Connection ----
 
@@ -30,8 +35,9 @@ class RemoteUseCase(
     suspend fun sendTextReport(
         text: String,
         virtualKeyboardLayout: VirtualKeyboardLayout,
-        shouldSendEnter: Boolean
+        shouldSendEnter: Boolean,
+        onProgress: (Int) -> Unit = {}
     ): Boolean {
-        return bluetoothRepository.sendTextReport(text, virtualKeyboardLayout, shouldSendEnter)
+        return bluetoothRepository.sendTextReport(text, virtualKeyboardLayout, shouldSendEnter, onProgress)
     }
 }

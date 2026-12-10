@@ -28,7 +28,12 @@ import androidx.compose.material.icons.rounded.Circle
 import androidx.compose.material.icons.rounded.ClosedCaption
 import androidx.compose.material.icons.rounded.Computer
 import androidx.compose.material.icons.rounded.ControlCamera
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.DeleteSweep
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.ExpandMore
+import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.DeviceUnknown
 import androidx.compose.material.icons.rounded.Dialpad
 import androidx.compose.material.icons.rounded.FastForward
@@ -167,6 +172,11 @@ object AppIcons {
 
     val Send get() = Icons.AutoMirrored.Rounded.Send
     val Input get() = Icons.AutoMirrored.Rounded.Input
+    val History get() = Icons.Rounded.History
+    val Close get() = Icons.Rounded.Close
+    val DeleteSweep get() = Icons.Rounded.DeleteSweep
+    val Edit get() = Icons.Rounded.Edit
+    val ExpandMore get() = Icons.Rounded.ExpandMore
 
     // ---- Mouse ----
 

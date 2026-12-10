@@ -75,7 +75,9 @@ enum class KeyboardKey(val byte: Byte) {
     KEY_LEFT_ARROW(0x50),
     KEY_DOWN_ARROW(0x51),
     KEY_UP_ARROW(0x52),
+    KEY_HOME(0x4A),
     KEY_PAGE_UP(0x4B),
+    KEY_END(0x4D),
     KEY_PAGE_DOWN(0x4E),
 
     // Modifier keys

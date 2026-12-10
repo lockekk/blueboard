@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
@@ -19,7 +20,10 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.surfaceColorAtElevation
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
@@ -148,6 +152,71 @@ fun ListDialog(
         onConfirmation = {
             onConfirmation(selected.intValue)
         },
+        dismissButtonText = dismissButtonText,
+        onDismissRequest = onDismissRequest
+    )
+}
+
+/** Like [ListDialog], but several items can be ticked. */
+@Composable
+fun MultiChoiceDialog(
+    confirmButtonText: String?,
+    dismissButtonText: String?,
+    onConfirmation: (selectedIndexes: Set<Int>) -> Unit,
+    onDismissRequest: () -> Unit,
+    dialogTitle: String,
+    dialogMessage: String? = null,
+    items: List<String>,
+    defaultSelectedIndexes: Set<Int> = emptySet()
+) {
+    var selected by remember { mutableStateOf(defaultSelectedIndexes) }
+    fun toggle(index: Int) {
+        selected = if (index in selected) selected - index else selected + index
+    }
+    TemplateDialog(
+        title = {
+            Column(modifier = Modifier.fillMaxWidth()) {
+                TextLarge(
+                    text = dialogTitle,
+                    maxLines = 2
+                )
+                dialogMessage?.let {
+                    TextNormal(
+                        text = it,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(top = dimensionResource(id = R.dimen.padding_max))
+                    )
+                }
+            }
+        },
+        content = {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState()),
+                horizontalAlignment = Alignment.Start
+            ) {
+                items.forEachIndexed { index, item ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.Start,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Checkbox(
+                            checked = index in selected,
+                            onCheckedChange = { toggle(index) }
+                        )
+                        TextNormal(
+                            text = item,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.clickable { toggle(index) }
+                        )
+                    }
+                }
+            }
+        },
+        confirmButtonText = confirmButtonText,
+        onConfirmation = { onConfirmation(selected) },
         dismissButtonText = dismissButtonText,
         onDismissRequest = onDismissRequest
     )

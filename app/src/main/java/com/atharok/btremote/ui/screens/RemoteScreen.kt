@@ -58,6 +58,9 @@ import com.atharok.btremote.ui.components.PhysicalVolumeButtonsHandler
 import com.atharok.btremote.ui.theme.surfaceElevationMedium
 import com.atharok.btremote.ui.views.RemoteScreenHelpModalBottomSheet
 import com.atharok.btremote.ui.views.keyboard.AdvancedKeyboard
+import com.atharok.btremote.domain.entities.remoteInput.keyboard.DirectInputCommitTrigger
+import com.atharok.btremote.domain.entities.remoteInput.keyboard.RemoteOsType
+import com.atharok.btremote.presentation.viewmodel.KeyboardInputState
 import com.atharok.btremote.ui.views.keyboard.AdvancedKeyboardModalBottomSheet
 import com.atharok.btremote.ui.views.keyboard.VirtualKeyboardModalBottomSheet
 import com.atharok.btremote.ui.views.mouse.MousePadLayout
@@ -172,6 +175,10 @@ fun RemoteScreen(
                         useAdvancedKeyboard = remoteSettings.useAdvancedKeyboard,
                         keyboardLanguage = remoteSettings.keyboardLanguage,
                         mustClearInputField = remoteSettings.mustClearInputField,
+                        keyboardInput = remoteViewModel.keyboardInput,
+                        remoteOsType = remoteSettings.remoteOsType,
+                        onRemoteOsTypeChange = remoteViewModel::saveRemoteOsType,
+                        directInputCommitTriggers = remoteSettings.directInputCommitTriggers,
                         sendKeyboardKeyReport = remoteViewModel.sendKeyboardReport,
                         sendTextReport = remoteViewModel.sendTextReport,
                         onShowKeyboardChanged = { isKeyboardVisible = it }
@@ -435,8 +442,12 @@ private fun KeyboardModalBottomSheet(
     useAdvancedKeyboard: Boolean,
     keyboardLanguage: KeyboardLanguage,
     mustClearInputField: Boolean,
+    keyboardInput: KeyboardInputState,
+    remoteOsType: RemoteOsType,
+    onRemoteOsTypeChange: (RemoteOsType) -> Unit,
+    directInputCommitTriggers: Set<DirectInputCommitTrigger>,
     sendKeyboardKeyReport: (ByteArray) -> Unit,
-    sendTextReport: (String, VirtualKeyboardLayout, Boolean) -> Unit,
+    sendTextReport: (String, VirtualKeyboardLayout, Boolean, Boolean) -> Unit,
     onShowKeyboardChanged: (Boolean) -> Unit,
 ) {
     if (useAdvancedKeyboard) {
@@ -455,13 +466,16 @@ private fun KeyboardModalBottomSheet(
         }
 
         VirtualKeyboardModalBottomSheet(
-            mustClearInputField = mustClearInputField,
+            state = keyboardInput,
             sendKeyboardKeyReport = sendKeyboardKeyReport,
             sendTextReport = { text: String, shouldSendEnter: Boolean ->
-                sendTextReport(text, virtualKeyboardLayout, shouldSendEnter)
+                sendTextReport(text, virtualKeyboardLayout, shouldSendEnter, mustClearInputField)
             },
             onShowKeyboardBottomSheetChanged = onShowKeyboardChanged,
-            virtualKeyboardLayout = virtualKeyboardLayout
+            virtualKeyboardLayout = virtualKeyboardLayout,
+            remoteOsType = remoteOsType,
+            onRemoteOsTypeChange = onRemoteOsTypeChange,
+            directInputCommitTriggers = directInputCommitTriggers
         )
     }
 }

@@ -2,7 +2,9 @@ package com.atharok.btremote.domain.repositories
 
 import com.atharok.btremote.domain.entities.RemoteNavigationEntity
 import com.atharok.btremote.domain.entities.remoteInput.PhysicalVolumeButtonAction
+import com.atharok.btremote.domain.entities.remoteInput.keyboard.DirectInputCommitTrigger
 import com.atharok.btremote.domain.entities.remoteInput.keyboard.KeyboardLanguage
+import com.atharok.btremote.domain.entities.remoteInput.keyboard.RemoteOsType
 import com.atharok.btremote.domain.entities.settings.AppearanceSettings
 import com.atharok.btremote.domain.entities.settings.RemoteSettings
 import com.atharok.btremote.domain.entities.settings.ThemeEntity
@@ -37,6 +39,10 @@ interface DataStoreRepository {
     suspend fun saveKeyboardLanguage(language: KeyboardLanguage)
 
     suspend fun saveMustClearInputField(mustClearInputField: Boolean)
+
+    suspend fun saveRemoteOsType(remoteOsType: RemoteOsType)
+
+    suspend fun saveDirectInputCommitTriggers(triggers: Set<DirectInputCommitTrigger>)
 
     suspend fun saveUseAdvancedKeyboard(useAdvancedKeyboard: Boolean)
 

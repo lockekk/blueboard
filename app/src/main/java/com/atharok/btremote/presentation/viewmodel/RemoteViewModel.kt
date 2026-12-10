@@ -6,6 +6,7 @@ import com.atharok.btremote.common.utils.KEYBOARD_REPORT_ID
 import com.atharok.btremote.common.utils.MOUSE_REPORT_ID
 import com.atharok.btremote.common.utils.REMOTE_REPORT_ID
 import com.atharok.btremote.domain.entities.remoteInput.MouseAction
+import com.atharok.btremote.domain.entities.remoteInput.keyboard.RemoteOsType
 import com.atharok.btremote.domain.entities.remoteInput.keyboard.virtualKeyboard.VirtualKeyboardLayout
 import com.atharok.btremote.domain.entities.settings.RemoteSettings
 import com.atharok.btremote.domain.usecases.RemoteUseCase
@@ -48,12 +49,27 @@ class RemoteViewModel(
     val sendKeyboardReport: (ByteArray) -> Unit = { bytes -> sendReport(KEYBOARD_REPORT_ID, bytes) }
 
     // Text (Keyboard)
+    val keyboardInput = KeyboardInputState()
+
     private var sendTextJob: Job? = null
-    val sendTextReport: (String, VirtualKeyboardLayout, Boolean) -> Unit = { text, virtualKeyboardLayout, shouldSendEnter ->
+    val sendTextReport: (String, VirtualKeyboardLayout, Boolean, Boolean) -> Unit = { text, virtualKeyboardLayout, shouldSendEnter, clearInput ->
         if(sendTextJob?.isActive != true) {
+            keyboardInput.beginSending(text)
             sendTextJob = viewModelScope.launch(Dispatchers.Default) {
-                useCase.sendTextReport(text, virtualKeyboardLayout, shouldSendEnter)
+                var success = false
+                try {
+                    success = useCase.sendTextReport(text, virtualKeyboardLayout, shouldSendEnter) {
+                        keyboardInput.sentCount = it
+                    }
+                } finally {
+                    keyboardInput.finishSending(text, success, clearInput)
+                }
             }
         }
+    }
+
+    // Shortcuts
+    fun saveRemoteOsType(remoteOsType: RemoteOsType) {
+        viewModelScope.launch { useCase.saveRemoteOsType(remoteOsType) }
     }
 }

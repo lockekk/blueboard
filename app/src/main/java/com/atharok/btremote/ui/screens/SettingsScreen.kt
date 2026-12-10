@@ -50,7 +50,9 @@ import com.atharok.btremote.common.utils.WEB_SITE_LINK
 import com.atharok.btremote.common.utils.isDynamicColorsAvailable
 import com.atharok.btremote.domain.entities.RemoteNavigationEntity
 import com.atharok.btremote.domain.entities.remoteInput.PhysicalVolumeButtonAction
+import com.atharok.btremote.domain.entities.remoteInput.keyboard.DirectInputCommitTrigger
 import com.atharok.btremote.domain.entities.remoteInput.keyboard.KeyboardLanguage
+import com.atharok.btremote.domain.entities.remoteInput.keyboard.RemoteOsType
 import com.atharok.btremote.domain.entities.settings.AppearanceSettings
 import com.atharok.btremote.domain.entities.settings.RemoteSettings
 import com.atharok.btremote.domain.entities.settings.ThemeEntity
@@ -58,6 +60,7 @@ import com.atharok.btremote.presentation.viewmodel.SettingsViewModel
 import com.atharok.btremote.ui.components.AppScaffold
 import com.atharok.btremote.ui.components.FadeAnimatedContent
 import com.atharok.btremote.ui.components.ListDialog
+import com.atharok.btremote.ui.components.MultiChoiceDialog
 import com.atharok.btremote.ui.components.NavigateUpIconButton
 import com.atharok.btremote.ui.components.TextNormal
 import com.atharok.btremote.ui.components.TextNormalSecondary
@@ -418,6 +421,36 @@ fun SettingsScreen(
                 }
             }
 
+            SettingsListDialog(
+                title = R.string.remote_os_type,
+                dialogMessage = stringResource(id = R.string.remote_os_type_info),
+                value = remoteSettings.remoteOsType,
+                onValueChange = { settingsViewModel.saveRemoteOsType(it) },
+                items = RemoteOsType.entries,
+                convertValueToString = { context.getString(it.label) },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(
+                        horizontal = horizontalPadding,
+                        vertical = verticalPadding
+                    )
+            )
+
+            SettingsMultiChoiceDialog(
+                title = R.string.direct_input_commit_title,
+                dialogMessage = stringResource(id = R.string.direct_input_commit_info),
+                values = remoteSettings.directInputCommitTriggers,
+                onValuesChange = { settingsViewModel.saveDirectInputCommitTriggers(it) },
+                items = DirectInputCommitTrigger.entries,
+                convertValueToString = { context.getString(it.label) },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(
+                        horizontal = horizontalPadding,
+                        vertical = verticalPadding
+                    )
+            )
+
             HorizontalDivider(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -606,6 +639,48 @@ private fun SettingsRemoteNavigationSelector(
 }
 
 // --- Reusable components ----
+
+@Composable
+private fun <T> SettingsMultiChoiceDialog(
+    @StringRes title: Int,
+    dialogMessage: String?,
+    values: Set<T>,
+    onValuesChange: (Set<T>) -> Unit,
+    items: List<T>,
+    convertValueToString: (T) -> String,
+    modifier: Modifier = Modifier
+) {
+    var isShowingDialog by remember { mutableStateOf(false) }
+
+    if (isShowingDialog) {
+        MultiChoiceDialog(
+            confirmButtonText = stringResource(android.R.string.ok),
+            dismissButtonText = stringResource(android.R.string.cancel),
+            onConfirmation = { indexes ->
+                onValuesChange(items.filterIndexed { index, _ -> index in indexes }.toSet())
+                isShowingDialog = false
+            },
+            onDismissRequest = { isShowingDialog = false },
+            dialogTitle = stringResource(title),
+            dialogMessage = dialogMessage,
+            items = items.map { convertValueToString(it) },
+            defaultSelectedIndexes = items.indices.filter { items[it] in values }.toSet()
+        )
+    }
+
+    Column(
+        modifier = Modifier
+            .clickable { isShowingDialog = true }
+            .then(modifier),
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_min))
+    ) {
+        TextNormal(text = stringResource(id = title))
+        TextNormalSecondary(
+            text = items.filter { it in values }.joinToString(", ") { convertValueToString(it) }
+                .ifEmpty { stringResource(id = R.string.direct_input_commit_none) }
+        )
+    }
+}
 
 @Composable
 private fun <T> SettingsListDialog(

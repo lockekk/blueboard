@@ -49,6 +49,7 @@ interface BluetoothRepository {
     suspend fun sendTextReport(
         text: String,
         virtualKeyboardLayout: VirtualKeyboardLayout,
-        shouldSendEnter: Boolean
+        shouldSendEnter: Boolean,
+        onProgress: (Int) -> Unit = {}
     ): Boolean
 }
