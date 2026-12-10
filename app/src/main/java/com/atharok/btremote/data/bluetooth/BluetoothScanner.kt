@@ -27,14 +27,22 @@ class BluetoothScanner(
                 BluetoothDevice.ACTION_FOUND -> {
                     intent.parcelable(BluetoothDevice.EXTRA_DEVICE, BluetoothDevice::class.java)?.let { device: BluetoothDevice ->
                         if(checkBluetoothConnectPermission(this@BluetoothScanner.context)) {
-                            if(!scannedDevices.any { it.macAddress == device.address }) {
-                                scannedDevices.add(
-                                    DeviceEntity(
-                                        name = device.name ?: "null",
-                                        macAddress = device.address ?: "null",
-                                        category = device.bluetoothClass.majorDeviceClass
-                                    )
-                                )
+                            val rssi = intent.getShortExtra(BluetoothDevice.EXTRA_RSSI, Short.MIN_VALUE)
+                                .toInt()
+                                .takeIf { it != Short.MIN_VALUE.toInt() }
+                            val entity = DeviceEntity(
+                                name = device.name ?: "null",
+                                macAddress = device.address ?: "null",
+                                category = device.bluetoothClass.majorDeviceClass,
+                                rssi = rssi,
+                                isNameKnown = device.name != null
+                            )
+                            val index = scannedDevices.indexOfFirst { it.macAddress == device.address }
+                            if (index < 0) {
+                                scannedDevices.add(entity)
+                            } else if (scannedDevices[index] != entity) {
+                                // Seen again: keep the latest signal, and the name if it is known now.
+                                scannedDevices[index] = entity
                             }
                         }
                     }

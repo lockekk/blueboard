@@ -32,6 +32,8 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.DeleteSweep
 import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.FilterList
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.DeviceUnknown
@@ -176,6 +178,8 @@ object AppIcons {
     val Close get() = Icons.Rounded.Close
     val DeleteSweep get() = Icons.Rounded.DeleteSweep
     val Edit get() = Icons.Rounded.Edit
+    val FilterList get() = Icons.Rounded.FilterList
+    val Search get() = Icons.Rounded.Search
     val ExpandMore get() = Icons.Rounded.ExpandMore
 
     // ---- Mouse ----

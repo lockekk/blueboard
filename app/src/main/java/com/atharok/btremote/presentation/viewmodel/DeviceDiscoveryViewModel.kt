@@ -1,9 +1,13 @@
 package com.atharok.btremote.presentation.viewmodel
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.atharok.btremote.domain.entities.DeviceEntity
+import com.atharok.btremote.domain.entities.DeviceFilter
 import com.atharok.btremote.domain.usecases.DeviceDiscoveryUseCase
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -24,6 +28,9 @@ class DeviceDiscoveryViewModel(
     // ---- Discover Devices ----
 
     val scannedDevices: SnapshotStateList<DeviceEntity> get() = useCase.getScannedDevices()
+
+    /** The filter on the found devices. */
+    var deviceFilter by mutableStateOf(DeviceFilter())
 
     fun registerBluetoothScannerReceiver() {
         useCase.registerBluetoothScannerReceiver()

@@ -14,12 +14,22 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Slider
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -31,6 +41,7 @@ import com.atharok.btremote.R
 import com.atharok.btremote.common.utils.AppIcons
 import com.atharok.btremote.common.utils.arePermissionsGranted
 import com.atharok.btremote.domain.entities.DeviceEntity
+import com.atharok.btremote.domain.entities.DeviceFilter
 import com.atharok.btremote.domain.entities.DeviceHidConnectionState
 import com.atharok.btremote.presentation.viewmodel.DeviceDiscoveryViewModel
 import com.atharok.btremote.ui.components.AppScaffold
@@ -43,6 +54,7 @@ import com.atharok.btremote.ui.components.TextNormalSecondary
 import com.atharok.btremote.ui.views.BluetoothScanningScreenHelpModalBottomSheet
 import com.atharok.btremote.ui.views.DeviceItemView
 import org.koin.compose.viewmodel.koinViewModel
+import kotlin.math.roundToInt
 
 @Composable
 fun DeviceDiscoveryScreen(
@@ -94,6 +106,7 @@ private fun DeviceDiscoveryScreen(
     val scannedDevices = deviceDiscoveryViewModel.scannedDevices
     val isDiscovering: Boolean by deviceDiscoveryViewModel.isDiscoveringFlow.collectAsStateWithLifecycle()
     var showHelpBottomSheet: Boolean by remember { mutableStateOf(false) }
+    var showFilters: Boolean by rememberSaveable { mutableStateOf(false) }
 
     DisposableEffect(Unit) {
         deviceDiscoveryViewModel.registerBluetoothScannerReceiver()
@@ -134,6 +147,10 @@ private fun DeviceDiscoveryScreen(
         },
         showHelpBottomSheet = showHelpBottomSheet,
         onShowHelpBottomSheetChanged = { showHelpBottomSheet = it },
+        deviceFilter = deviceDiscoveryViewModel.deviceFilter,
+        onDeviceFilterChange = { deviceDiscoveryViewModel.deviceFilter = it },
+        showFilters = showFilters,
+        onShowFiltersChange = { showFilters = it },
         modifier = modifier
     )
 }
@@ -150,6 +167,10 @@ private fun StatelessBluetoothScanningScreen(
     disconnectDevice: () -> Unit,
     showHelpBottomSheet: Boolean,
     onShowHelpBottomSheetChanged: (Boolean) -> Unit,
+    deviceFilter: DeviceFilter,
+    onDeviceFilterChange: (DeviceFilter) -> Unit,
+    showFilters: Boolean,
+    onShowFiltersChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier
 ) {
     AppScaffold(
@@ -164,6 +185,14 @@ private fun StatelessBluetoothScanningScreen(
                 icon = AppIcons.Refresh,
                 contentDescription = stringResource(id = R.string.refresh)
             )
+            IconButton(onClick = { onShowFiltersChange(!showFilters) }) {
+                Icon(
+                    imageVector = AppIcons.FilterList,
+                    contentDescription = stringResource(id = R.string.device_filter),
+                    // Coloured while a filter is hiding devices, even with the panel closed.
+                    tint = if (deviceFilter.isActive) MaterialTheme.colorScheme.primary else LocalContentColor.current
+                )
+            }
             HelpIconButton(onClick = { onShowHelpBottomSheetChanged(!showHelpBottomSheet) })
             SettingsIconButton(navigateToSettings)
         }
@@ -173,6 +202,9 @@ private fun StatelessBluetoothScanningScreen(
             isDiscovering = isDiscovering,
             devices = devices,
             connectToDevice = connectToDevice,
+            deviceFilter = deviceFilter,
+            onDeviceFilterChange = onDeviceFilterChange,
+            showFilters = showFilters,
             modifier = Modifier,
             contentPadding = innerPadding
         )
@@ -205,9 +237,14 @@ private fun DiscoveredDevicesListView(
     isDiscovering: Boolean,
     devices: List<DeviceEntity>,
     connectToDevice: (String) -> Unit,
+    deviceFilter: DeviceFilter,
+    onDeviceFilterChange: (DeviceFilter) -> Unit,
+    showFilters: Boolean,
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues = PaddingValues(0.dp)
 ) {
+    val visibleDevices = devices.filter { deviceFilter.matches(it) }
+
     LazyColumn(
         modifier = modifier,
         contentPadding = contentPadding
@@ -245,16 +282,113 @@ private fun DiscoveredDevicesListView(
                 }
             }
         }
-        items(devices) { device ->
+        if (showFilters) {
+            item {
+                DeviceFilterPanel(
+                    filter = deviceFilter,
+                    onFilterChange = onDeviceFilterChange,
+                    shown = visibleDevices.size,
+                    total = devices.size,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(
+                            horizontal = dimensionResource(id = R.dimen.padding_max),
+                            vertical = dimensionResource(id = R.dimen.padding_normal)
+                        )
+                )
+            }
+        }
+        if (visibleDevices.isEmpty() && devices.isNotEmpty()) {
+            item {
+                TextNormalSecondary(
+                    text = stringResource(id = R.string.device_filter_no_match),
+                    modifier = Modifier.padding(dimensionResource(id = R.dimen.padding_max))
+                )
+            }
+        }
+        items(visibleDevices, key = { it.macAddress }) { device ->
             DeviceItemView(
                 name = device.name,
                 macAddress = device.macAddress,
                 icon = device.imageVector,
+                rssi = device.rssi,
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable { connectToDevice(device.macAddress) }
                     .padding(dimensionResource(id = R.dimen.padding_max))
             )
+        }
+    }
+}
+
+@Composable
+private fun DeviceFilterPanel(
+    filter: DeviceFilter,
+    onFilterChange: (DeviceFilter) -> Unit,
+    shown: Int,
+    total: Int,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_small))
+    ) {
+        OutlinedTextField(
+            value = filter.name,
+            onValueChange = { onFilterChange(filter.copy(name = it)) },
+            modifier = Modifier.fillMaxWidth(),
+            singleLine = true,
+            label = { Text(stringResource(id = R.string.device_filter_name)) },
+            leadingIcon = { Icon(imageVector = AppIcons.Search, contentDescription = null) },
+            trailingIcon = {
+                if (filter.name.isNotEmpty()) {
+                    IconButton(onClick = { onFilterChange(filter.copy(name = "")) }) {
+                        Icon(imageVector = AppIcons.Close, contentDescription = null)
+                    }
+                }
+            }
+        )
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable { onFilterChange(filter.copy(hideUnnamed = !filter.hideUnnamed)) },
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = stringResource(id = R.string.device_filter_hide_unnamed),
+                style = MaterialTheme.typography.bodyLarge
+            )
+            Switch(checked = filter.hideUnnamed, onCheckedChange = null)
+        }
+
+        Column {
+            Text(
+                text = if (filter.minRssi > DeviceFilter.RSSI_ANY)
+                    stringResource(id = R.string.device_filter_signal_min, filter.minRssi)
+                else stringResource(id = R.string.device_filter_signal_any),
+                style = MaterialTheme.typography.bodyLarge
+            )
+            Slider(
+                value = filter.minRssi.toFloat(),
+                onValueChange = { onFilterChange(filter.copy(minRssi = it.roundToInt())) },
+                valueRange = DeviceFilter.RSSI_ANY.toFloat()..DeviceFilter.RSSI_STRONGEST.toFloat(),
+                steps = (DeviceFilter.RSSI_STRONGEST - DeviceFilter.RSSI_ANY) / 5 - 1
+            )
+        }
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            TextNormalSecondary(text = stringResource(id = R.string.device_filter_count, shown, total))
+            if (filter.isActive) {
+                TextButton(onClick = { onFilterChange(DeviceFilter()) }) {
+                    Text(stringResource(id = R.string.device_filter_reset))
+                }
+            }
         }
     }
 }

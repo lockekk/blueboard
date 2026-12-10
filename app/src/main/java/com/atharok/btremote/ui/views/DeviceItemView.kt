@@ -32,7 +32,8 @@ fun DeviceItemView(
     name: String,
     macAddress: String,
     icon: ImageVector,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    rssi: Int? = null
 ) {
     Row(
         modifier = modifier,
@@ -58,7 +59,7 @@ fun DeviceItemView(
                 maxLines = 1
             )
             TextNormalSecondary(
-                text = macAddress,
+                text = if (rssi != null) "$macAddress  \u2022  $rssi dBm" else macAddress,
                 maxLines = 1
             )
         }

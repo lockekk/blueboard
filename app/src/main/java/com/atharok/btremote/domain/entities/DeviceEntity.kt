@@ -7,7 +7,11 @@ import com.atharok.btremote.common.utils.AppIcons
 data class DeviceEntity(
     val name: String,
     val macAddress: String,
-    private val category: Int
+    private val category: Int,
+    /** Signal strength in dBm from the last discovery result, or null when unknown. */
+    val rssi: Int? = null,
+    /** False when the device did not report a name (the name is then the placeholder "null"). */
+    val isNameKnown: Boolean = true
 ) {
     val imageVector: ImageVector = when(category) {
         Device.Major.COMPUTER -> AppIcons.Computer

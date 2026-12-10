@@ -166,6 +166,14 @@
     <string name="keyboard_persian">Persian</string>
     <string name="keyboard_arabic">Arabic</string>
     <string name="direct_input">Direct Input</string>
+    <string name="device_filter">Filter devices</string>
+    <string name="device_filter_name">Name contains</string>
+    <string name="device_filter_hide_unnamed">Hide unnamed devices</string>
+    <string name="device_filter_signal_any">Signal: any</string>
+    <string name="device_filter_signal_min">Signal: %1$d dBm or stronger</string>
+    <string name="device_filter_count">Showing %1$d of %2$d</string>
+    <string name="device_filter_reset">Reset</string>
+    <string name="device_filter_no_match">No device matches the filter.</string>
     <string name="keyboard_history">History</string>
     <string name="keyboard_history_clear_all">Clear all</string>
     <string name="keyboard_history_empty">Nothing here yet. Text you send or type directly shows up here.</string>
