@@ -176,7 +176,6 @@
     <string name="device_filter_no_match">No device matches the filter.</string>
     <string name="keyboard_history">History</string>
     <string name="keyboard_history_clear_all">Clear all</string>
-    <string name="keyboard_history_empty">Nothing here yet. Text you send or type directly shows up here.</string>
     <string name="keyboard_history_draft">Draft (not sent)</string>
     <string name="keyboard_history_sent">Sent</string>
     <string name="keyboard_history_direct">Typed directly</string>

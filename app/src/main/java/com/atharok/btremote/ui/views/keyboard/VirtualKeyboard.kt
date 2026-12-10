@@ -435,13 +435,7 @@ private fun KeyboardHistoryPanel(
             }
         }
 
-        if (draft.isEmpty() && items.isEmpty()) {
-            Text(
-                text = stringResource(id = R.string.keyboard_history_empty),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        } else {
+        if (draft.isNotEmpty() || items.isNotEmpty()) {
             LazyColumn(
                 modifier = Modifier.heightIn(max = 200.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp)
