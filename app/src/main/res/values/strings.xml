@@ -374,4 +374,5 @@
     <string name="kotlin_serialization_id" translatable="false">org.jetbrains.kotlinx:kotlinx-serialization-json</string>
     <string name="kotlin_serialization_url" translatable="false">https://github.com/Kotlin/kotlinx.serialization</string>
 
+    <string name="toggle_ipad_keyboard">Show/hide iPad keyboard</string>
 </resources>

@@ -117,6 +117,7 @@ fun RemoteScreen(
         topBarActions = {
             TopBarActions(
                 navigateToSettings = navigateToSettings,
+                toggleIPadKeyboard = remoteViewModel::toggleIPadKeyboard,
                 disconnectDevice = {
                     remoteViewModel.disconnectDevice()
                 },
@@ -485,6 +486,7 @@ private fun KeyboardModalBottomSheet(
 
 @Composable
 private fun TopBarActions(
+    toggleIPadKeyboard: () -> Unit,
     navigateToSettings: () -> Unit,
     disconnectDevice: () -> Unit,
     navigationToggle: NavigationToggle,
@@ -561,6 +563,15 @@ private fun TopBarActions(
             onClick = {
                 closeDropdownMenu()
                 onMoreButtonsVisibleChanged(!isMoreButtonsVisible)
+            }
+        )
+
+        BasicDropdownMenuItem(
+            text = stringResource(R.string.toggle_ipad_keyboard),
+            icon = AppIcons.Keyboard,
+            onClick = {
+                closeDropdownMenu()
+                toggleIPadKeyboard()
             }
         )
 

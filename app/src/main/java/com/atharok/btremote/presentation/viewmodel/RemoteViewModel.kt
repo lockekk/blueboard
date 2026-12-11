@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.atharok.btremote.common.utils.KEYBOARD_REPORT_ID
 import com.atharok.btremote.common.utils.MOUSE_REPORT_ID
+import com.atharok.btremote.common.utils.REMOTE_INPUT_NONE
 import com.atharok.btremote.common.utils.REMOTE_REPORT_ID
 import com.atharok.btremote.domain.entities.remoteInput.MouseAction
 import com.atharok.btremote.domain.entities.remoteInput.keyboard.RemoteOsType
@@ -36,6 +37,12 @@ class RemoteViewModel(
 
     // Remote
     val sendRemoteReport: (ByteArray) -> Unit = { bytes -> sendReport(REMOTE_REPORT_ID, bytes) }
+
+    fun toggleIPadKeyboard() {
+        // Apple maps Consumer AL Keyboard Layout (0x01AE) to the onscreen keyboard.
+        sendRemoteReport(byteArrayOf(0xAE.toByte(), 0x01))
+        sendRemoteReport(REMOTE_INPUT_NONE)
+    }
 
     // Mouse
     val sendMouseReport: (MouseAction, Float, Float, Float) -> Unit = { input, x, y, wheel ->
