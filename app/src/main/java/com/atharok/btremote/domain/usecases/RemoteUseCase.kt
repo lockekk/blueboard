@@ -20,6 +20,10 @@ class RemoteUseCase(
         dataStoreRepository.saveRemoteOsType(remoteOsType)
     }
 
+    suspend fun saveDirectMode(deviceAddress: String, enabled: Boolean) {
+        dataStoreRepository.saveDirectMode(deviceAddress, enabled)
+    }
+
     suspend fun saveRemoteOsTypeForDevice(deviceAddress: String, remoteOsType: RemoteOsType) {
         dataStoreRepository.saveRemoteOsTypeForDevice(deviceAddress, remoteOsType)
     }

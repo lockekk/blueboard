@@ -83,6 +83,7 @@ class SettingsDataStore(private val context: Context) {
     private val useGyroscopeKey = booleanPreferencesKey(USE_GYROSCOPE_KEY)
     private val keyboardLanguageKey = stringPreferencesKey(KEYBOARD_LANGUAGE)
     private val remoteOsTypeKey = stringPreferencesKey(REMOTE_OS_TYPE_KEY)
+    private val directModeDevicesKey = stringSetPreferencesKey("direct_mode_devices")
     private val directInputCommitTriggersKey = stringSetPreferencesKey(DIRECT_INPUT_COMMIT_TRIGGERS_KEY)
     private val mustClearInputFieldKey = booleanPreferencesKey(MUST_CLEAR_INPUT_FIELD_KEY)
     private val useAdvancedKeyboardKey = booleanPreferencesKey(USE_ADVANCED_KEYBOARD_KEY)
@@ -183,6 +184,7 @@ class SettingsDataStore(private val context: Context) {
                         }
                     }
                 },
+                directModeDevices = preferences[directModeDevicesKey].orEmpty(),
                 directInputCommitTriggers = preferences[directInputCommitTriggersKey]
                     ?.mapNotNull { name -> DirectInputCommitTrigger.entries.find { it.name == name } }
                     ?.toSet()
@@ -253,6 +255,13 @@ class SettingsDataStore(private val context: Context) {
     suspend fun saveRemoteOsTypeForDevice(deviceAddress: String, remoteOsType: RemoteOsType) {
         context.dataStore.edit {
             it[stringPreferencesKey(REMOTE_OS_TYPE_DEVICE_PREFIX + deviceAddress)] = remoteOsType.name
+        }
+    }
+
+    suspend fun saveDirectMode(deviceAddress: String, enabled: Boolean) {
+        context.dataStore.edit { preferences ->
+            val devices = preferences[directModeDevicesKey].orEmpty()
+            preferences[directModeDevicesKey] = if (enabled) devices + deviceAddress else devices - deviceAddress
         }
     }
 

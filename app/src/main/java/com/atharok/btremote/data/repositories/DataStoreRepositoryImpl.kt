@@ -66,6 +66,10 @@ class DataStoreRepositoryImpl(
         settingsDataStore.saveRemoteOsType(remoteOsType)
     }
 
+    override suspend fun saveDirectMode(deviceAddress: String, enabled: Boolean) {
+        settingsDataStore.saveDirectMode(deviceAddress, enabled)
+    }
+
     override suspend fun saveRemoteOsTypeForDevice(deviceAddress: String, remoteOsType: RemoteOsType) {
         settingsDataStore.saveRemoteOsTypeForDevice(deviceAddress, remoteOsType)
     }

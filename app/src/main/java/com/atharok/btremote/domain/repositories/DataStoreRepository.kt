@@ -42,6 +42,7 @@ interface DataStoreRepository {
 
     suspend fun saveRemoteOsType(remoteOsType: RemoteOsType)
 
+    suspend fun saveDirectMode(deviceAddress: String, enabled: Boolean)
     suspend fun saveRemoteOsTypeForDevice(deviceAddress: String, remoteOsType: RemoteOsType)
 
     suspend fun saveDirectInputCommitTriggers(triggers: Set<DirectInputCommitTrigger>)

@@ -75,6 +75,10 @@ class RemoteViewModel(
         }
     }
 
+    fun saveDirectMode(deviceAddress: String, enabled: Boolean) {
+        viewModelScope.launch { useCase.saveDirectMode(deviceAddress, enabled) }
+    }
+
     // Shortcuts
     /** Saves the OS of the connected device. Without a known address it changes the default. */
     fun saveRemoteOsType(deviceAddress: String, remoteOsType: RemoteOsType) {

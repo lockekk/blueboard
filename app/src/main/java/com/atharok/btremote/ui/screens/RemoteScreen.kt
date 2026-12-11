@@ -183,6 +183,8 @@ fun RemoteScreen(
                         mustClearInputField = remoteSettings.mustClearInputField,
                         keyboardInput = remoteViewModel.keyboardInput,
                         remoteOsType = remoteOsType,
+                        directInputMode = deviceAddress in remoteSettings.directModeDevices,
+                        onDirectInputModeChange = { remoteViewModel.saveDirectMode(deviceAddress, it) },
                         toggleIPadKeyboard = remoteViewModel::toggleIPadKeyboard,
                         directInputCommitTriggers = remoteSettings.directInputCommitTriggers,
                         sendKeyboardKeyReport = remoteViewModel.sendKeyboardReport,
@@ -450,6 +452,8 @@ private fun KeyboardModalBottomSheet(
     mustClearInputField: Boolean,
     keyboardInput: KeyboardInputState,
     remoteOsType: RemoteOsType,
+    directInputMode: Boolean,
+    onDirectInputModeChange: (Boolean) -> Unit,
     toggleIPadKeyboard: () -> Unit,
     directInputCommitTriggers: Set<DirectInputCommitTrigger>,
     sendKeyboardKeyReport: (ByteArray) -> Unit,
@@ -480,6 +484,8 @@ private fun KeyboardModalBottomSheet(
             onShowKeyboardBottomSheetChanged = onShowKeyboardChanged,
             virtualKeyboardLayout = virtualKeyboardLayout,
             remoteOsType = remoteOsType,
+            directInputMode = directInputMode,
+            onDirectInputModeChange = onDirectInputModeChange,
             toggleIPadKeyboard = toggleIPadKeyboard,
             directInputCommitTriggers = directInputCommitTriggers
         )

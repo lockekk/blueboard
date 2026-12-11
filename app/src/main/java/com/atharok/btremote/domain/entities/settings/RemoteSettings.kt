@@ -33,6 +33,7 @@ data class RemoteSettings(
     val useAdvancedKeyboard: Boolean = DEFAULT_USE_ADVANCED_KEYBOARD,
     val useAdvancedKeyboardIntegrated: Boolean = DEFAULT_USE_ADVANCED_KEYBOARD_INTEGRATED,
     val remoteOsType: RemoteOsType = DEFAULT_REMOTE_OS_TYPE,
+    val directModeDevices: Set<String> = emptySet(),
     val remoteOsTypeByDevice: Map<String, RemoteOsType> = emptyMap(),
     val directInputCommitTriggers: Set<DirectInputCommitTrigger> = DEFAULT_DIRECT_INPUT_COMMIT_TRIGGERS,
 

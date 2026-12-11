@@ -88,6 +88,8 @@ fun VirtualKeyboardModalBottomSheet(
     state: KeyboardInputState,
     sendKeyboardKeyReport: (ByteArray) -> Unit,
     sendTextReport: (String, Boolean) -> Unit,
+    directInputMode: Boolean,
+    onDirectInputModeChange: (Boolean) -> Unit,
     onShowKeyboardBottomSheetChanged: (Boolean) -> Unit,
     virtualKeyboardLayout: VirtualKeyboardLayout,
     remoteOsType: RemoteOsType,
@@ -101,7 +103,6 @@ fun VirtualKeyboardModalBottomSheet(
         modifier = modifier
     ) {
         val focusRequester = remember { FocusRequester() }
-        var directInputMode by remember { mutableStateOf(false) }
         var showHistory by remember { mutableStateOf(false) }
 
         LaunchedEffect(Unit) {
@@ -141,7 +142,7 @@ fun VirtualKeyboardModalBottomSheet(
             directInputMode = directInputMode,
             onDirectInputModeChange = {
                 if (!it) state.commitDirect()
-                directInputMode = it
+                onDirectInputModeChange(it)
             },
             showHistory = showHistory,
             onShowHistoryChange = { showHistory = it },
