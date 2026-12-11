@@ -97,7 +97,7 @@ private val androidModule: Module = module {
             androidContext().getString(R.string.app_name),
             "Bluetooth HID Device",
             "Atharok",
-            BluetoothHidDevice.SUBCLASS2_UNCATEGORIZED,
+            BluetoothHidDevice.SUBCLASS1_COMBO,
             bluetoothHidDescriptor
         )
     }
