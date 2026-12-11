@@ -1,0 +1,77 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Locke Huang <lockekk@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 07:45:00 +1300
+Subject: [PATCH] Add a remote action to toggle the iPad onscreen keyboard
+
+
+diff --git a/app/src/main/java/com/atharok/btremote/presentation/viewmodel/RemoteViewModel.kt b/app/src/main/java/com/atharok/btremote/presentation/viewmodel/RemoteViewModel.kt
+index 504881a..67320bf 100644
+--- a/app/src/main/java/com/atharok/btremote/presentation/viewmodel/RemoteViewModel.kt
++++ b/app/src/main/java/com/atharok/btremote/presentation/viewmodel/RemoteViewModel.kt
+@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
+ import androidx.lifecycle.viewModelScope
+ import com.atharok.btremote.common.utils.KEYBOARD_REPORT_ID
+ import com.atharok.btremote.common.utils.MOUSE_REPORT_ID
++import com.atharok.btremote.common.utils.REMOTE_INPUT_NONE
+ import com.atharok.btremote.common.utils.REMOTE_REPORT_ID
+ import com.atharok.btremote.domain.entities.remoteInput.MouseAction
+ import com.atharok.btremote.domain.entities.remoteInput.keyboard.RemoteOsType
+@@ -37,6 +38,12 @@ class RemoteViewModel(
+     // Remote
+     val sendRemoteReport: (ByteArray) -> Unit = { bytes -> sendReport(REMOTE_REPORT_ID, bytes) }
+ 
++    fun toggleIPadKeyboard() {
++        // Apple maps Consumer AL Keyboard Layout (0x01AE) to the onscreen keyboard.
++        sendRemoteReport(byteArrayOf(0xAE.toByte(), 0x01))
++        sendRemoteReport(REMOTE_INPUT_NONE)
++    }
++
+     // Mouse
+     val sendMouseReport: (MouseAction, Float, Float, Float) -> Unit = { input, x, y, wheel ->
+         val xInt = x.roundToInt().coerceIn(-127, 127)
+diff --git a/app/src/main/java/com/atharok/btremote/ui/screens/RemoteScreen.kt b/app/src/main/java/com/atharok/btremote/ui/screens/RemoteScreen.kt
+index 14dfcda..2e321b3 100644
+--- a/app/src/main/java/com/atharok/btremote/ui/screens/RemoteScreen.kt
++++ b/app/src/main/java/com/atharok/btremote/ui/screens/RemoteScreen.kt
+@@ -117,6 +117,7 @@ fun RemoteScreen(
+         topBarActions = {
+             TopBarActions(
+                 navigateToSettings = navigateToSettings,
++                toggleIPadKeyboard = remoteViewModel::toggleIPadKeyboard,
+                 disconnectDevice = {
+                     remoteViewModel.disconnectDevice()
+                 },
+@@ -485,6 +486,7 @@ private fun KeyboardModalBottomSheet(
+ 
+ @Composable
+ private fun TopBarActions(
++    toggleIPadKeyboard: () -> Unit,
+     navigateToSettings: () -> Unit,
+     disconnectDevice: () -> Unit,
+     navigationToggle: NavigationToggle,
+@@ -564,6 +566,15 @@ private fun TopBarActions(
+             }
+         )
+ 
++        BasicDropdownMenuItem(
++            text = stringResource(R.string.toggle_ipad_keyboard),
++            icon = AppIcons.Keyboard,
++            onClick = {
++                closeDropdownMenu()
++                toggleIPadKeyboard()
++            }
++        )
++
+         // Disconnect
+         BasicDropdownMenuItem(
+             text = stringResource(id = R.string.disconnect),
+diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
+index ec81a08..c496e27 100644
+--- a/app/src/main/res/values/strings.xml
++++ b/app/src/main/res/values/strings.xml
+@@ -374,4 +374,5 @@
+     <string name="kotlin_serialization_id" translatable="false">org.jetbrains.kotlinx:kotlinx-serialization-json</string>
+     <string name="kotlin_serialization_url" translatable="false">https://github.com/Kotlin/kotlinx.serialization</string>
+ 
++    <string name="toggle_ipad_keyboard">Show/hide iPad keyboard</string>
+ </resources>

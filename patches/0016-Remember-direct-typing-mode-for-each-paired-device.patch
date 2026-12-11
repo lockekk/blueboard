@@ -1,0 +1,170 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Locke Huang <lockekk@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 07:45:00 +1300
+Subject: [PATCH] Remember direct typing mode for each paired device
+
+
+diff --git a/app/src/main/java/com/atharok/btremote/data/dataStore/SettingsDataStore.kt b/app/src/main/java/com/atharok/btremote/data/dataStore/SettingsDataStore.kt
+index 25c0274..6efb85c 100644
+--- a/app/src/main/java/com/atharok/btremote/data/dataStore/SettingsDataStore.kt
++++ b/app/src/main/java/com/atharok/btremote/data/dataStore/SettingsDataStore.kt
+@@ -83,6 +83,7 @@ class SettingsDataStore(private val context: Context) {
+     private val useGyroscopeKey = booleanPreferencesKey(USE_GYROSCOPE_KEY)
+     private val keyboardLanguageKey = stringPreferencesKey(KEYBOARD_LANGUAGE)
+     private val remoteOsTypeKey = stringPreferencesKey(REMOTE_OS_TYPE_KEY)
++    private val directModeDevicesKey = stringSetPreferencesKey("direct_mode_devices")
+     private val directInputCommitTriggersKey = stringSetPreferencesKey(DIRECT_INPUT_COMMIT_TRIGGERS_KEY)
+     private val mustClearInputFieldKey = booleanPreferencesKey(MUST_CLEAR_INPUT_FIELD_KEY)
+     private val useAdvancedKeyboardKey = booleanPreferencesKey(USE_ADVANCED_KEYBOARD_KEY)
+@@ -183,6 +184,7 @@ class SettingsDataStore(private val context: Context) {
+                         }
+                     }
+                 },
++                directModeDevices = preferences[directModeDevicesKey].orEmpty(),
+                 directInputCommitTriggers = preferences[directInputCommitTriggersKey]
+                     ?.mapNotNull { name -> DirectInputCommitTrigger.entries.find { it.name == name } }
+                     ?.toSet()
+@@ -256,6 +258,13 @@ class SettingsDataStore(private val context: Context) {
+         }
+     }
+ 
++    suspend fun saveDirectMode(deviceAddress: String, enabled: Boolean) {
++        context.dataStore.edit { preferences ->
++            val devices = preferences[directModeDevicesKey].orEmpty()
++            preferences[directModeDevicesKey] = if (enabled) devices + deviceAddress else devices - deviceAddress
++        }
++    }
++
+     suspend fun saveDirectInputCommitTriggers(triggers: Set<DirectInputCommitTrigger>) {
+         context.dataStore.edit {
+             it[directInputCommitTriggersKey] = triggers.map { trigger -> trigger.name }.toSet()
+diff --git a/app/src/main/java/com/atharok/btremote/data/repositories/DataStoreRepositoryImpl.kt b/app/src/main/java/com/atharok/btremote/data/repositories/DataStoreRepositoryImpl.kt
+index 5524a8e..662cd69 100644
+--- a/app/src/main/java/com/atharok/btremote/data/repositories/DataStoreRepositoryImpl.kt
++++ b/app/src/main/java/com/atharok/btremote/data/repositories/DataStoreRepositoryImpl.kt
+@@ -66,6 +66,10 @@ class DataStoreRepositoryImpl(
+         settingsDataStore.saveRemoteOsType(remoteOsType)
+     }
+ 
++    override suspend fun saveDirectMode(deviceAddress: String, enabled: Boolean) {
++        settingsDataStore.saveDirectMode(deviceAddress, enabled)
++    }
++
+     override suspend fun saveRemoteOsTypeForDevice(deviceAddress: String, remoteOsType: RemoteOsType) {
+         settingsDataStore.saveRemoteOsTypeForDevice(deviceAddress, remoteOsType)
+     }
+diff --git a/app/src/main/java/com/atharok/btremote/domain/entities/settings/RemoteSettings.kt b/app/src/main/java/com/atharok/btremote/domain/entities/settings/RemoteSettings.kt
+index 444260c..ff3dde3 100644
+--- a/app/src/main/java/com/atharok/btremote/domain/entities/settings/RemoteSettings.kt
++++ b/app/src/main/java/com/atharok/btremote/domain/entities/settings/RemoteSettings.kt
+@@ -33,6 +33,7 @@ data class RemoteSettings(
+     val useAdvancedKeyboard: Boolean = DEFAULT_USE_ADVANCED_KEYBOARD,
+     val useAdvancedKeyboardIntegrated: Boolean = DEFAULT_USE_ADVANCED_KEYBOARD_INTEGRATED,
+     val remoteOsType: RemoteOsType = DEFAULT_REMOTE_OS_TYPE,
++    val directModeDevices: Set<String> = emptySet(),
+     val remoteOsTypeByDevice: Map<String, RemoteOsType> = emptyMap(),
+     val directInputCommitTriggers: Set<DirectInputCommitTrigger> = DEFAULT_DIRECT_INPUT_COMMIT_TRIGGERS,
+ 
+diff --git a/app/src/main/java/com/atharok/btremote/domain/repositories/DataStoreRepository.kt b/app/src/main/java/com/atharok/btremote/domain/repositories/DataStoreRepository.kt
+index 01dae43..205d009 100644
+--- a/app/src/main/java/com/atharok/btremote/domain/repositories/DataStoreRepository.kt
++++ b/app/src/main/java/com/atharok/btremote/domain/repositories/DataStoreRepository.kt
+@@ -42,6 +42,7 @@ interface DataStoreRepository {
+ 
+     suspend fun saveRemoteOsType(remoteOsType: RemoteOsType)
+ 
++    suspend fun saveDirectMode(deviceAddress: String, enabled: Boolean)
+     suspend fun saveRemoteOsTypeForDevice(deviceAddress: String, remoteOsType: RemoteOsType)
+ 
+     suspend fun saveDirectInputCommitTriggers(triggers: Set<DirectInputCommitTrigger>)
+diff --git a/app/src/main/java/com/atharok/btremote/domain/usecases/RemoteUseCase.kt b/app/src/main/java/com/atharok/btremote/domain/usecases/RemoteUseCase.kt
+index 1e122ab..2db16d3 100644
+--- a/app/src/main/java/com/atharok/btremote/domain/usecases/RemoteUseCase.kt
++++ b/app/src/main/java/com/atharok/btremote/domain/usecases/RemoteUseCase.kt
+@@ -20,6 +20,10 @@ class RemoteUseCase(
+         dataStoreRepository.saveRemoteOsType(remoteOsType)
+     }
+ 
++    suspend fun saveDirectMode(deviceAddress: String, enabled: Boolean) {
++        dataStoreRepository.saveDirectMode(deviceAddress, enabled)
++    }
++
+     suspend fun saveRemoteOsTypeForDevice(deviceAddress: String, remoteOsType: RemoteOsType) {
+         dataStoreRepository.saveRemoteOsTypeForDevice(deviceAddress, remoteOsType)
+     }
+diff --git a/app/src/main/java/com/atharok/btremote/presentation/viewmodel/RemoteViewModel.kt b/app/src/main/java/com/atharok/btremote/presentation/viewmodel/RemoteViewModel.kt
+index 67320bf..7a3fd50 100644
+--- a/app/src/main/java/com/atharok/btremote/presentation/viewmodel/RemoteViewModel.kt
++++ b/app/src/main/java/com/atharok/btremote/presentation/viewmodel/RemoteViewModel.kt
+@@ -75,6 +75,10 @@ class RemoteViewModel(
+         }
+     }
+ 
++    fun saveDirectMode(deviceAddress: String, enabled: Boolean) {
++        viewModelScope.launch { useCase.saveDirectMode(deviceAddress, enabled) }
++    }
++
+     // Shortcuts
+     /** Saves the OS of the connected device. Without a known address it changes the default. */
+     fun saveRemoteOsType(deviceAddress: String, remoteOsType: RemoteOsType) {
+diff --git a/app/src/main/java/com/atharok/btremote/ui/screens/RemoteScreen.kt b/app/src/main/java/com/atharok/btremote/ui/screens/RemoteScreen.kt
+index 1a69569..5f3eaf1 100644
+--- a/app/src/main/java/com/atharok/btremote/ui/screens/RemoteScreen.kt
++++ b/app/src/main/java/com/atharok/btremote/ui/screens/RemoteScreen.kt
+@@ -183,6 +183,8 @@ fun RemoteScreen(
+                         mustClearInputField = remoteSettings.mustClearInputField,
+                         keyboardInput = remoteViewModel.keyboardInput,
+                         remoteOsType = remoteOsType,
++                        directInputMode = deviceAddress in remoteSettings.directModeDevices,
++                        onDirectInputModeChange = { remoteViewModel.saveDirectMode(deviceAddress, it) },
+                         toggleIPadKeyboard = remoteViewModel::toggleIPadKeyboard,
+                         directInputCommitTriggers = remoteSettings.directInputCommitTriggers,
+                         sendKeyboardKeyReport = remoteViewModel.sendKeyboardReport,
+@@ -450,6 +452,8 @@ private fun KeyboardModalBottomSheet(
+     mustClearInputField: Boolean,
+     keyboardInput: KeyboardInputState,
+     remoteOsType: RemoteOsType,
++    directInputMode: Boolean,
++    onDirectInputModeChange: (Boolean) -> Unit,
+     toggleIPadKeyboard: () -> Unit,
+     directInputCommitTriggers: Set<DirectInputCommitTrigger>,
+     sendKeyboardKeyReport: (ByteArray) -> Unit,
+@@ -480,6 +484,8 @@ private fun KeyboardModalBottomSheet(
+             onShowKeyboardBottomSheetChanged = onShowKeyboardChanged,
+             virtualKeyboardLayout = virtualKeyboardLayout,
+             remoteOsType = remoteOsType,
++            directInputMode = directInputMode,
++            onDirectInputModeChange = onDirectInputModeChange,
+             toggleIPadKeyboard = toggleIPadKeyboard,
+             directInputCommitTriggers = directInputCommitTriggers
+         )
+diff --git a/app/src/main/java/com/atharok/btremote/ui/views/keyboard/VirtualKeyboard.kt b/app/src/main/java/com/atharok/btremote/ui/views/keyboard/VirtualKeyboard.kt
+index 3339006..effbc14 100644
+--- a/app/src/main/java/com/atharok/btremote/ui/views/keyboard/VirtualKeyboard.kt
++++ b/app/src/main/java/com/atharok/btremote/ui/views/keyboard/VirtualKeyboard.kt
+@@ -88,6 +88,8 @@ fun VirtualKeyboardModalBottomSheet(
+     state: KeyboardInputState,
+     sendKeyboardKeyReport: (ByteArray) -> Unit,
+     sendTextReport: (String, Boolean) -> Unit,
++    directInputMode: Boolean,
++    onDirectInputModeChange: (Boolean) -> Unit,
+     onShowKeyboardBottomSheetChanged: (Boolean) -> Unit,
+     virtualKeyboardLayout: VirtualKeyboardLayout,
+     remoteOsType: RemoteOsType,
+@@ -101,7 +103,6 @@ fun VirtualKeyboardModalBottomSheet(
+         modifier = modifier
+     ) {
+         val focusRequester = remember { FocusRequester() }
+-        var directInputMode by remember { mutableStateOf(false) }
+         var showHistory by remember { mutableStateOf(false) }
+ 
+         LaunchedEffect(Unit) {
+@@ -141,7 +142,7 @@ fun VirtualKeyboardModalBottomSheet(
+             directInputMode = directInputMode,
+             onDirectInputModeChange = {
+                 if (!it) state.commitDirect()
+-                directInputMode = it
++                onDirectInputModeChange(it)
+             },
+             showHistory = showHistory,
+             onShowHistoryChange = { showHistory = it },
