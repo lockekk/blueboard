@@ -361,7 +361,7 @@ private fun ShortcutsRow(
     ) {
         IconButton(onClick = toggleIPadKeyboard) {
             Icon(
-                imageVector = AppIcons.Keyboard,
+                imageVector = AppIcons.IPadKeyboardToggle,
                 contentDescription = stringResource(R.string.toggle_ipad_keyboard)
             )
         }

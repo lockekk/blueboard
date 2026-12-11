@@ -68,6 +68,7 @@ import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material.icons.rounded.Repeat
 import androidx.compose.material.icons.rounded.Router
 import androidx.compose.material.icons.rounded.ScreenshotMonitor
+import androidx.compose.material.icons.rounded.TabletMac
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.SettingsRemote
 import androidx.compose.material.icons.rounded.SkipNext
@@ -160,6 +161,7 @@ object AppIcons {
     // ---- Keyboard ----
 
     val Keyboard get() = Icons.Rounded.Keyboard
+    val IPadKeyboardToggle get() = Icons.Rounded.TabletMac
     val KeyboardTab get() = Icons.AutoMirrored.Rounded.KeyboardTab
     val KeyboardScreenshot get() = Icons.Rounded.ScreenshotMonitor
     val KeyboardBackspace get() = Icons.AutoMirrored.Rounded.Backspace
