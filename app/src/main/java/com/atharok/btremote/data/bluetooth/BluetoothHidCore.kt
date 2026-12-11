@@ -156,7 +156,14 @@ class BluetoothHidCore(
         id: Int,
         bytes: ByteArray
     ): Boolean {
-        return hidDevice.sendReport(device, id, bytes)
+        if (id != KEYBOARD_REPORT_ID) return hidDevice.sendReport(device, id, bytes)
+
+        // Layouts and shortcut buttons supply one modifier byte and one keycode.
+        if (bytes.size != 2) return false
+        val report = ByteArray(8)
+        report[0] = bytes[0]
+        report[2] = bytes[1]
+        return hidDevice.sendReport(device, id, report)
     }
 
     fun sendReport(id: Int, bytes: ByteArray): Boolean {
