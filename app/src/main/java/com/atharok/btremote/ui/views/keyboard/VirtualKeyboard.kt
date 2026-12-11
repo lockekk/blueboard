@@ -359,10 +359,12 @@ private fun ShortcutsRow(
         horizontalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_small)),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        AssistChip(
-            onClick = toggleIPadKeyboard,
-            label = { Text(stringResource(R.string.toggle_ipad_keyboard)) }
-        )
+        IconButton(onClick = toggleIPadKeyboard) {
+            Icon(
+                imageVector = AppIcons.Keyboard,
+                contentDescription = stringResource(R.string.toggle_ipad_keyboard)
+            )
+        }
 
         KeyboardShortcut.entries.forEach { shortcut ->
             AssistChip(
