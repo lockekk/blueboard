@@ -181,7 +181,7 @@
     <string name="keyboard_history_direct">Typed directly</string>
     <string name="keyboard_history_remove">Remove</string>
     <string name="remote_os_type">Default remote device OS</string>
-    <string name="remote_os_type_info">Keyboard shortcuts such as Copy, Home and End use the keys of the remote OS: Ctrl on Windows, Linux and Android, Cmd on macOS and iPadOS. This is the default for devices you have not set yet. While connected, the OS chip above the keyboard sets it for that device only and the app remembers it.</string>
+    <string name="remote_os_type_info">Keyboard shortcuts such as Copy, Home and End use the keys of the remote OS: Ctrl on Windows, Linux and Android, Cmd on macOS and iPadOS. This is the default for devices you have not set yet. While connected, Remote device OS in the overflow menu sets it for that device only and the app remembers it.</string>
     <string name="os_windows">Windows</string>
     <string name="os_linux">Linux</string>
     <string name="os_android">Android</string>
@@ -375,4 +375,5 @@
     <string name="kotlin_serialization_url" translatable="false">https://github.com/Kotlin/kotlinx.serialization</string>
 
     <string name="toggle_ipad_keyboard">Show/hide iPad keyboard</string>
+    <string name="connected_device_os">Remote device OS</string>
 </resources>

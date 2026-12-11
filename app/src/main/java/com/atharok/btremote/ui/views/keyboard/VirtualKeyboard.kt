@@ -19,8 +19,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AssistChip
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
@@ -93,7 +91,7 @@ fun VirtualKeyboardModalBottomSheet(
     onShowKeyboardBottomSheetChanged: (Boolean) -> Unit,
     virtualKeyboardLayout: VirtualKeyboardLayout,
     remoteOsType: RemoteOsType,
-    onRemoteOsTypeChange: (RemoteOsType) -> Unit,
+    toggleIPadKeyboard: () -> Unit,
     directInputCommitTriggers: Set<DirectInputCommitTrigger>,
     modifier: Modifier = Modifier
 ) {
@@ -169,7 +167,7 @@ fun VirtualKeyboardModalBottomSheet(
             },
             tapKey = tapKey,
             remoteOsType = remoteOsType,
-            onRemoteOsTypeChange = onRemoteOsTypeChange,
+            toggleIPadKeyboard = toggleIPadKeyboard,
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(dimensionResource(id = R.dimen.padding_medium))
@@ -209,7 +207,7 @@ private fun StatelessKeyboardView(
     onDirectFocusLost: () -> Unit,
     tapKey: (ByteArray) -> Unit,
     remoteOsType: RemoteOsType,
-    onRemoteOsTypeChange: (RemoteOsType) -> Unit,
+    toggleIPadKeyboard: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     // In direct mode everything in the box is already out; in batch mode only the streamed part is.
@@ -333,7 +331,7 @@ private fun StatelessKeyboardView(
 
         ShortcutsRow(
             remoteOsType = remoteOsType,
-            onRemoteOsTypeChange = onRemoteOsTypeChange,
+            toggleIPadKeyboard = toggleIPadKeyboard,
             tapKey = tapKey,
             modifier = Modifier.fillMaxWidth()
         )
@@ -352,42 +350,19 @@ private fun StatelessKeyboardView(
 @Composable
 private fun ShortcutsRow(
     remoteOsType: RemoteOsType,
-    onRemoteOsTypeChange: (RemoteOsType) -> Unit,
+    toggleIPadKeyboard: () -> Unit,
     tapKey: (ByteArray) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    var showOsMenu by remember { mutableStateOf(false) }
-
     Row(
         modifier = modifier.horizontalScroll(rememberScrollState()),
         horizontalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_small)),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // The remote OS decides the keys: Ctrl on Windows/Linux/Android, Cmd on macOS/iPadOS.
-        Column {
-            AssistChip(
-                onClick = { showOsMenu = true },
-                label = { Text(stringResource(id = remoteOsType.label)) },
-                trailingIcon = {
-                    Icon(
-                        imageVector = AppIcons.ExpandMore,
-                        contentDescription = stringResource(id = R.string.remote_os_type),
-                        modifier = Modifier.size(18.dp)
-                    )
-                }
-            )
-            DropdownMenu(expanded = showOsMenu, onDismissRequest = { showOsMenu = false }) {
-                RemoteOsType.entries.forEach { os ->
-                    DropdownMenuItem(
-                        text = { Text(stringResource(id = os.label)) },
-                        onClick = {
-                            onRemoteOsTypeChange(os)
-                            showOsMenu = false
-                        }
-                    )
-                }
-            }
-        }
+        AssistChip(
+            onClick = toggleIPadKeyboard,
+            label = { Text(stringResource(R.string.toggle_ipad_keyboard)) }
+        )
 
         KeyboardShortcut.entries.forEach { shortcut ->
             AssistChip(

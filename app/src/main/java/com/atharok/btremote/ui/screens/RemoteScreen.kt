@@ -52,6 +52,7 @@ import com.atharok.btremote.ui.components.AppScaffold
 import com.atharok.btremote.ui.components.BasicDropdownMenuItem
 import com.atharok.btremote.ui.components.BasicIconButton
 import com.atharok.btremote.ui.components.FadeAnimatedContent
+import com.atharok.btremote.ui.components.ListDialog
 import com.atharok.btremote.ui.components.LoadingDialog
 import com.atharok.btremote.ui.components.MoreOverflowMenu
 import com.atharok.btremote.ui.components.PhysicalVolumeButtonsHandler
@@ -91,6 +92,9 @@ fun RemoteScreen(
     val remoteSettings by remoteViewModel
         .remoteSettingsFlow.collectAsStateWithLifecycle(RemoteSettings())
 
+    val deviceAddress = bluetoothDeviceHidConnectionState.deviceAddress
+    val remoteOsType = remoteSettings.remoteOsTypeByDevice[deviceAddress] ?: remoteSettings.remoteOsType
+
     // Remote
     var navigationToggle by rememberSaveable(remoteSettings.useMouseNavigationByDefault) { mutableStateOf(if(remoteSettings.useMouseNavigationByDefault) NavigationToggle.MOUSE else NavigationToggle.DIRECTION) }
 
@@ -117,7 +121,8 @@ fun RemoteScreen(
         topBarActions = {
             TopBarActions(
                 navigateToSettings = navigateToSettings,
-                toggleIPadKeyboard = remoteViewModel::toggleIPadKeyboard,
+                remoteOsType = remoteOsType,
+                onRemoteOsTypeChange = { remoteViewModel.saveRemoteOsType(deviceAddress, it) },
                 disconnectDevice = {
                     remoteViewModel.disconnectDevice()
                 },
@@ -177,11 +182,8 @@ fun RemoteScreen(
                         keyboardLanguage = remoteSettings.keyboardLanguage,
                         mustClearInputField = remoteSettings.mustClearInputField,
                         keyboardInput = remoteViewModel.keyboardInput,
-                        remoteOsType = remoteSettings.remoteOsTypeByDevice[bluetoothDeviceHidConnectionState.deviceAddress]
-                            ?: remoteSettings.remoteOsType,
-                        onRemoteOsTypeChange = {
-                            remoteViewModel.saveRemoteOsType(bluetoothDeviceHidConnectionState.deviceAddress, it)
-                        },
+                        remoteOsType = remoteOsType,
+                        toggleIPadKeyboard = remoteViewModel::toggleIPadKeyboard,
                         directInputCommitTriggers = remoteSettings.directInputCommitTriggers,
                         sendKeyboardKeyReport = remoteViewModel.sendKeyboardReport,
                         sendTextReport = remoteViewModel.sendTextReport,
@@ -448,7 +450,7 @@ private fun KeyboardModalBottomSheet(
     mustClearInputField: Boolean,
     keyboardInput: KeyboardInputState,
     remoteOsType: RemoteOsType,
-    onRemoteOsTypeChange: (RemoteOsType) -> Unit,
+    toggleIPadKeyboard: () -> Unit,
     directInputCommitTriggers: Set<DirectInputCommitTrigger>,
     sendKeyboardKeyReport: (ByteArray) -> Unit,
     sendTextReport: (String, VirtualKeyboardLayout, Boolean, Boolean) -> Unit,
@@ -478,7 +480,7 @@ private fun KeyboardModalBottomSheet(
             onShowKeyboardBottomSheetChanged = onShowKeyboardChanged,
             virtualKeyboardLayout = virtualKeyboardLayout,
             remoteOsType = remoteOsType,
-            onRemoteOsTypeChange = onRemoteOsTypeChange,
+            toggleIPadKeyboard = toggleIPadKeyboard,
             directInputCommitTriggers = directInputCommitTriggers
         )
     }
@@ -486,7 +488,8 @@ private fun KeyboardModalBottomSheet(
 
 @Composable
 private fun TopBarActions(
-    toggleIPadKeyboard: () -> Unit,
+    remoteOsType: RemoteOsType,
+    onRemoteOsTypeChange: (RemoteOsType) -> Unit,
     navigateToSettings: () -> Unit,
     disconnectDevice: () -> Unit,
     navigationToggle: NavigationToggle,
@@ -554,6 +557,22 @@ private fun TopBarActions(
         )
     }
 
+    var showOsPicker by rememberSaveable { mutableStateOf(false) }
+    if (showOsPicker) {
+        ListDialog(
+            dialogTitle = stringResource(R.string.connected_device_os),
+            items = RemoteOsType.entries.map { stringResource(it.label) },
+            defaultItemIndex = RemoteOsType.entries.indexOf(remoteOsType),
+            confirmButtonText = stringResource(android.R.string.ok),
+            dismissButtonText = stringResource(android.R.string.cancel),
+            onConfirmation = { index ->
+                onRemoteOsTypeChange(RemoteOsType.entries[index])
+                showOsPicker = false
+            },
+            onDismissRequest = { showOsPicker = false }
+        )
+    }
+
     MoreOverflowMenu { closeDropdownMenu: () -> Unit ->
 
         // More Buttons
@@ -567,11 +586,11 @@ private fun TopBarActions(
         )
 
         BasicDropdownMenuItem(
-            text = stringResource(R.string.toggle_ipad_keyboard),
+            text = stringResource(R.string.connected_device_os),
             icon = AppIcons.Keyboard,
             onClick = {
                 closeDropdownMenu()
-                toggleIPadKeyboard()
+                showOsPicker = true
             }
         )
 
