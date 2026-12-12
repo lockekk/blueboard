@@ -154,7 +154,7 @@
     <string name="shortcut_page_down">Page down</string>
     <string name="shortcut_top">Top</string>
     <string name="shortcut_bottom">Bottom</string>
-    <string name="batch_unsupported_characters">Nothing was sent: some characters can\'t be typed with the keyboard layout you chose. Remove them and send again.</string>
+    <string name="batch_unsupported_characters">Not sent: remove the characters your keyboard layout can\'t type.</string>
     <string name="direct_input_unsupported_characters">Some characters can\'t be typed with the keyboard layout you chose.</string>
     <string name="keyboard_more_keys">More keys</string>
     <string name="control_home">Home</string>
