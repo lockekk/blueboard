@@ -38,12 +38,33 @@ An iPad on a stand, a Mac on the other side of the room, a laptop you are presen
 
 ## Install
 
-Blueboard is not on an app store yet. Until a release APK is published here, build it yourself (see [Building](#building)).
+<a href="https://github.com/lockekk/blueboard/releases/latest"><img src="https://img.shields.io/badge/Download-latest%20release-2EA44F?style=for-the-badge&logo=github&logoColor=white" alt="Download the latest release"></a>
+
+1. On your phone, open the [latest release](https://github.com/lockekk/blueboard/releases/latest) and download the `.apk` file.
+2. Open it. Android asks once to let your browser or file manager install apps; allow that, then tap **Install**.
+3. Open **Blueboard** and follow [How to use](#how-to-use).
 
 You need:
 
 - an Android phone with **Android 9 or later** and the Bluetooth **HID Device** profile. Most Pixel phones have it; some other makers disable it.
 - the other device: anything that accepts a generic Bluetooth keyboard and mouse. Blueboard is built and tested with an iPad; Macs, Windows and Linux computers, Chromebooks and other Android devices should work the same way but are untested.
+
+<details>
+<summary>Check the download</summary>
+
+Every release is built by GitHub from the tagged source and signed with the same key. You can check the signature with the Android SDK's `apksigner`:
+
+```shell
+apksigner verify --print-certs Blueboard.apk
+```
+
+The signer should be `CN=Blueboard, O=lockekk` with this SHA-256 fingerprint:
+
+```
+e6:ed:05:3c:91:e9:4e:05:62:25:90:66:4b:7e:f2:a8:02:b3:8b:19:95:f0:b9:78:c2:e2:91:c5:89:f7:55:ae
+```
+
+</details>
 
 ## How to use
 
