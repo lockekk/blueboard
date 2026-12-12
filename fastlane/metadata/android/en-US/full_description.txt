@@ -1,12 +1,14 @@
-Blueboard turns any Android device into a Bluetooth (Classic) HID keyboard, mouse, and trackpad for all platforms that accept generic Bluetooth input. 
-The following platforms are supported:
-- Android 4 and later
-- Android TV, Google TV, and Fire OS
-- ChromeOS
-- iOS 13 (iPadOS 13) and later
-- iOS 4 and later (keyboard only)
-- tvOS 9.2 and later
-- Mac OS X 10.3 and later
-- Linux kernel 2.6 and later
-- SteamOS
-- Windows XP Service Pack 2 and later
+Blueboard turns your Android phone into a Bluetooth keyboard, trackpad and media remote for a tablet or computer that has no keyboard of its own, such as an iPad.
+
+Pair the phone once, connect, and:
+- Move the pointer, click and scroll with a full-size trackpad.
+- Type on the phone's keyboard, either in one batch or live, key by key. A history keeps what you sent.
+- Use the edit shortcuts (copy, cut, paste, select all, undo, redo, start and end of line) and arrow keys. They use Cmd or Ctrl to match the other device.
+- Control volume, brightness, play and pause, jump to the home screen or switch apps, and show or hide the iPad's on-screen keyboard.
+- Pin a device so the app connects to it as soon as you open it.
+
+There is nothing to install on the other device. The phone presents itself as an ordinary Bluetooth keyboard and mouse, so it works with iPadOS, macOS, Windows, Linux, ChromeOS and Android.
+
+Requires Android 9 or later and a phone that supports the Bluetooth HID Device profile.
+
+Blueboard is free software under the GPL v3. It began as a fork of BtRemote by Atharok and is now developed separately.

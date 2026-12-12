@@ -1,0 +1,8 @@
+# Renders a "Sponsor" button on the repository header and on every
+# release page.
+#
+# github: requires GitHub Sponsors to be enabled first, so it stays
+# commented out until then.
+
+# github: [lockekk]
+ko_fi: lockekk
