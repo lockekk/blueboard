@@ -111,6 +111,7 @@ fun VirtualKeyboardModalBottomSheet(
     virtualKeyboardLayout: VirtualKeyboardLayout,
     remoteOsType: RemoteOsType,
     directInputCommitTriggers: Set<DirectInputCommitTrigger>,
+    toggleIPadKeyboard: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     KeyboardModalBottomSheet(
@@ -240,6 +241,7 @@ fun VirtualKeyboardModalBottomSheet(
             tapKey = tapKey,
             shortcutTap = shortcutTap,
             remoteOsType = remoteOsType,
+            toggleIPadKeyboard = toggleIPadKeyboard,
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(dimensionResource(id = R.dimen.padding_medium))
@@ -284,6 +286,7 @@ private fun StatelessKeyboardView(
     tapKey: (ByteArray) -> Unit,
     shortcutTap: (ByteArray) -> Unit,
     remoteOsType: RemoteOsType,
+    toggleIPadKeyboard: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     // In direct mode everything in the box is already out; in batch mode only the streamed part is.
@@ -364,6 +367,14 @@ private fun StatelessKeyboardView(
             onExpandedChange = { state.showKeys = it },
             modifier = Modifier.fillMaxWidth()
         ) {
+            // Show or hide the iPad's own on-screen keyboard without closing this sheet
+            IconButton(onClick = toggleIPadKeyboard) {
+                Icon(
+                    imageVector = ControlIcons.Tablet,
+                    contentDescription = stringResource(id = R.string.toggle_ipad_keyboard)
+                )
+            }
+
             IconButton(
                 onClick = { onDirectInputModeChange(!directInputMode) }
             ) {

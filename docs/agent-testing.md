@@ -41,7 +41,7 @@ This file is public. Do not add device names, Bluetooth addresses, serial number
 
 ## Things that will trip you
 
-- **Direct input is remembered per device.** When it is on, every character typed in the box goes to the iPad at once, and the box empties after a short idle time. Check the mode before a batch test; the first icon in the typing sheet's toolbar switches it.
+- **Direct input is remembered per device.** When it is on, every character typed in the box goes to the iPad at once, and the box empties after a short idle time. Check the mode before a batch test; the second icon in the typing sheet's toolbar (after the tablet icon, which shows or hides the iPad's own keyboard) switches it.
 - **adb taps bypass TalkBack.** With TalkBack on, an injected tap still acts as a real finger touch, not as TalkBack's select and double-tap. You cannot test the accessibility click path from `adb`; ask the owner to do the double-tap by hand. If you turn TalkBack on to look, save the two settings first and restore them exactly:
   `adb shell settings get secure enabled_accessibility_services` and `adb shell settings get secure accessibility_enabled`. Afterwards, `adb shell settings delete secure enabled_accessibility_services` if it was `null` (otherwise `settings put` the saved value), put back the saved `accessibility_enabled`, and confirm `adb shell dumpsys accessibility` shows `Enabled services:{}` or the original list. Turning TalkBack on opens its tutorial; tap Finish.
 - **Quick taps are the hard case.** A real quick tap and an `adb` tap can deliver the click before the press reaches the button's interaction collector. Any change to button input must be checked with single taps for exactly one keypress, as well as holds.

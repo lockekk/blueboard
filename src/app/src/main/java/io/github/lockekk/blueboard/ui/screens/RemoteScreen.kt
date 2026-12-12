@@ -140,7 +140,8 @@ fun RemoteScreen(
                         directInputCommitTriggers = remoteSettings.directInputCommitTriggers,
                         sendKeyboardKeyReport = remoteViewModel.sendKeyboardReport,
                         sendTextReport = remoteViewModel.sendTextReport,
-                        onShowKeyboardChanged = { isKeyboardVisible = it }
+                        onShowKeyboardChanged = { isKeyboardVisible = it },
+                        toggleIPadKeyboard = remoteViewModel::toggleIPadKeyboard
                     )
                 }
             }
@@ -223,6 +224,7 @@ private fun KeyboardModalBottomSheet(
     sendKeyboardKeyReport: (ByteArray) -> Unit,
     sendTextReport: (String, VirtualKeyboardLayout, Boolean, Boolean) -> Unit,
     onShowKeyboardChanged: (Boolean) -> Unit,
+    toggleIPadKeyboard: () -> Unit,
 ) {
     var virtualKeyboardLayout: VirtualKeyboardLayout by remember {
         mutableStateOf(getKeyboardLayout(keyboardLanguage))
@@ -243,7 +245,8 @@ private fun KeyboardModalBottomSheet(
         remoteOsType = remoteOsType,
         directInputMode = directInputMode,
         onDirectInputModeChange = onDirectInputModeChange,
-        directInputCommitTriggers = directInputCommitTriggers
+        directInputCommitTriggers = directInputCommitTriggers,
+        toggleIPadKeyboard = toggleIPadKeyboard
     )
 }
 
