@@ -8,11 +8,13 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.setValue
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -30,7 +32,7 @@ import io.github.lockekk.blueboard.ui.theme.surfaceElevationShadow
 private fun StatefulCustomButton(
     touchDown: () -> Unit,
     touchUp: () -> Unit,
-    content: @Composable (interactionSource: MutableInteractionSource, onClick: () -> Unit) -> Unit
+    content: @Composable (clickModifier: Modifier) -> Unit
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val haptic = LocalHapticFeedback.current
@@ -40,38 +42,52 @@ private fun StatefulCustomButton(
     val currentTouchDown by rememberUpdatedState(touchDown)
     val currentTouchUp by rememberUpdatedState(touchUp)
 
-    // True while a real touch press has been seen and its click is still to come.
-    var pressSeen by remember { mutableStateOf(false) }
+    // Set the moment a finger touches the button, before its click arrives. The
+    // press interaction cannot be used for this: on a quick tap it can reach the
+    // collector after the click. Plain storage, so setting it never recomposes.
+    val touched = remember { booleanArrayOf(false) }
 
     LaunchedEffect(interactionSource) {
         interactionSource.interactions.collect { interaction ->
             when (interaction) {
                 is PressInteraction.Press -> {
-                    pressSeen = true
                     haptic.performHapticFeedback(HapticFeedbackType.VirtualKey)
                     currentTouchDown()
                 }
                 is PressInteraction.Release -> currentTouchUp()
                 is PressInteraction.Cancel -> {
-                    pressSeen = false
+                    touched[0] = false
                     currentTouchUp()
                 }
             }
         }
     }
 
-    // A touch gives a press first and the click after it, and its keypress is already sent.
-    // An accessibility click (TalkBack) gives no press, so send a whole keypress here.
+    // A touch already sent its keypress through the press and release above.
+    // An accessibility click (TalkBack) has no touch, so send a whole keypress here.
     val onClick: () -> Unit = {
-        if (pressSeen) {
-            pressSeen = false
+        if (touched[0]) {
+            touched[0] = false
         } else {
             currentTouchDown()
             currentTouchUp()
         }
     }
 
-    content(interactionSource, onClick)
+    val clickModifier = Modifier
+        .pointerInput(Unit) {
+            awaitEachGesture {
+                awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                touched[0] = true
+            }
+        }
+        .clickable(
+            interactionSource = interactionSource,
+            indication = LocalIndication.current,
+            onClick = onClick
+        )
+
+    content(clickModifier)
 }
 
 @Composable
@@ -84,17 +100,13 @@ private fun CustomButton(
     StatefulCustomButton(
         touchDown = touchDown,
         touchUp = touchUp
-    ) { interactionSource, onClick ->
+    ) { clickModifier ->
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 .clip(shape)
                 .clipToBounds()
-                .clickable(
-                    interactionSource = interactionSource,
-                    indication = LocalIndication.current,
-                    onClick = onClick
-                ),
+                .then(clickModifier),
             contentAlignment = Alignment.Center
         ) {
             content()
