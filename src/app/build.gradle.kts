@@ -44,6 +44,7 @@ android {
             versionNameSuffix = "-debug"
         }
         release {
+            signingConfig = signingConfigs.getByName("release")
             isDebuggable = false
             isShrinkResources = true
             isMinifyEnabled = true
@@ -58,7 +59,6 @@ android {
     productFlavors {
         create("default") {
             dimension = "version"
-            signingConfig = signingConfigs.getByName("release")
         }
         create("gplay") {
             dimension = "version"

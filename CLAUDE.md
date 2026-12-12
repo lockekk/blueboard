@@ -8,7 +8,7 @@ A fork of the Bluetooth HID remote app for Android (BtRemote). The full app sour
 
 - `src/`: the app. Edit it directly. The application id, app name, links and version are already set in `src/app/build.gradle.kts`, `strings.xml` and `Constants.kt`. Bump `versionCode` and `versionName` in `src/app/build.gradle.kts` for a release.
 - `fastlane/metadata/`: store listing text and images.
-- `.github/workflows/apk.yml`: CI build.
+- `.github/workflows/release.yml`: builds the signed release APK from GitHub secrets, by hand or on a `v*` tag.
 
 ## Decisions (do not undo without asking the owner)
 
@@ -21,9 +21,9 @@ A fork of the Bluetooth HID remote app for Android (BtRemote). The full app sour
 
 ## Working rules
 
-- Debug builds (`assembleDefaultDebug`, app id `…blueboard.debug`) are for agent testing only. The README, the store text and any user-facing docs mention the release build only. The owner makes the signed release APK and has an agent install it on the phone; do not create signing keys or sign releases on your own.
+- Debug builds (`assembleDefaultDebug`, app id `…blueboard.debug`, signed with the Android debug key) are for agent testing only. The README, the store text and any user-facing docs mention the release build only. The owner makes the signed release APK, locally or with the release workflow, and has an agent install it on the phone; do not create signing keys or sign releases on your own.
 
-- Build: `cd src && ./gradlew assembleDefaultDebug`.
+- Build: `cd src && ./gradlew assembleDefaultDebug` for testing, `assembleDefaultRelease` for a signed release (needs `src/local.properties`).
 - Keep commits small and focused, one concern per commit.
 - Signing keys, keystores and `*.jks`, `local.properties` and `.env` files must never be committed. CI secrets are set in the repo settings, not in files.
 - Keep commit messages short and in the imperative, matching the existing history.

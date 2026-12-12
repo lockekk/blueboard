@@ -32,7 +32,7 @@ An iPad on a stand, a Mac on the other side of the room, a laptop you are presen
 - **Trackpad:** a full-size pad with a scroll rail and left, middle and right buttons.
 - **Typing:** type with the phone's own keyboard, either **in a batch** (write it, check it, send it) or **directly**, where every key goes straight to the other device. A history keeps what you sent so you can send it again.
 - **Keys the other device understands:** arrows, copy, cut, paste, select all, undo, redo, start and end of line. They use **Cmd** or **Ctrl** to match the other device's system, which you set per device.
-- **Remote keys:** previous, play and pause, next, volume, mute, brightness, **Home screen** (Cmd+H) and **app switcher** (Cmd+Tab).
+- **Remote keys:** previous, play and pause, next, volume, mute, brightness, **Home screen** (Cmd+H on iPad and Mac, Win+D on other systems) and **app switcher** (Cmd+Tab, Alt+Tab on other systems).
 - **iPad keyboard toggle:** shows or hides the iPad's own on-screen keyboard, which iPadOS hides while a hardware keyboard is connected.
 - **Pin a device:** choose "Automatic Connection" for a device and Blueboard connects to it as soon as you open the app.
 
@@ -43,7 +43,7 @@ Blueboard is not on an app store yet. Until a release APK is published here, bui
 You need:
 
 - an Android phone with **Android 9 or later** and the Bluetooth **HID Device** profile. Most Pixel phones have it; some other makers disable it.
-- the other device: an iPad or Mac, Windows or Linux computer, a Chromebook, or another Android device, anything that accepts a generic Bluetooth keyboard and mouse.
+- the other device: anything that accepts a generic Bluetooth keyboard and mouse. Blueboard is built and tested with an iPad; Macs, Windows and Linux computers, Chromebooks and other Android devices should work the same way but are untested.
 
 ## How to use
 
