@@ -55,10 +55,6 @@ You need:
 6. Tap the tablet icon at the top to show or hide the iPad's on-screen keyboard.
 7. In the three-dot menu, set the device's system (iPadOS, macOS, Windows, Linux or Android) so shortcuts use the right keys.
 
-## If something goes wrong
-
-If the app says it could not register, another app is probably holding the phone's Bluetooth HID slot. Android allows only one at a time, so close the other app and tap Retry. If keys or the pointer misbehave on a device you paired a while ago, remove the phone from that device's Bluetooth list, remove the device from Blueboard's list and pair again.
-
 ## Support
 
 Blueboard is free and has no ads. If it saves you a trip to a keyboard and you want to say thanks, you can buy me a coffee. It is entirely optional and changes nothing about the app.
