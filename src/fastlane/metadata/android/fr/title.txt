@@ -1,1 +1,1 @@
-Télécommande Bluetooth
+Bluetooth HID

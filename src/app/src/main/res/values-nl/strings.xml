@@ -5,7 +5,7 @@
     <string name="next_channel">Volgend kanaal</string>
     <string name="notification_channel_name">Bluetooth-hid-verbinding</string>
     <string name="keyboard_language_info">Let op: zorg ervoor dat de gekozen toetsenbordtaal overeenkomt met die van het externe apparaat.</string>
-    <string name="app_name">Bluetooth Remote</string>
+    <string name="app_name">Bluetooth HID</string>
     <string name="close">Sluiten</string>
     <string name="error">Foutmelding</string>
     <string name="retry">Opnieuw proberen</string>

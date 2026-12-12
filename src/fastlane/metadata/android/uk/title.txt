@@ -1,1 +1,1 @@
-Пульт Bluetooth
+Bluetooth HID

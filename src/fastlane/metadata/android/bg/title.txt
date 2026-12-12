@@ -1,1 +1,1 @@
-Bluetooth дистанционно
+Bluetooth HID

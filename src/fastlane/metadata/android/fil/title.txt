@@ -1,1 +1,1 @@
-Bluetooth Remote
+Bluetooth HID

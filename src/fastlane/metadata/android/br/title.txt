@@ -1,1 +1,1 @@
-Pellurzhier Bluetooth
+Bluetooth HID

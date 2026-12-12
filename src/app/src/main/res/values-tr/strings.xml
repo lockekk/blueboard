@@ -92,7 +92,7 @@
     <string name="mouse_pad_tap">Dokunma</string>
     <string name="notification_channel_name">Bluetooth HID bağlantısı</string>
     <string name="connected_on">%1$s\'a bağlanıldı</string>
-    <string name="app_name">Bluetooth Remote</string>
+    <string name="app_name">Bluetooth HID</string>
     <string name="keyboard_greek">Yunanca</string>
     <string name="keyboard_turkish">Türkçe</string>
     <string name="automatic_connect">Otomatik Bağlantı</string>

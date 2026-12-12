@@ -71,7 +71,7 @@
     <string name="disabled_automatic_connection_message">Voleu desactivar la connexió automàtica?</string>
     <string name="bluetooth_device_disconnecting_message">S’està desconnectant «%1$s»…</string>
     <string name="keyboard">Teclat</string>
-    <string name="app_name">Bluetooth Remote</string>
+    <string name="app_name">Bluetooth HID</string>
     <string name="automatic_connect">Connexió automàtica</string>
     <string name="bluetooth_failed_try_again">Torneu-ho a intentar.</string>
     <string name="keyboard_language_info">Assegureu-vos que la llengua del teclat seleccionada coincideixi amb la que s’ha configurada al dispositiu remot.</string>

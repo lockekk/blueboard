@@ -1,1 +1,1 @@
-שלט Bluetooth
+Bluetooth HID

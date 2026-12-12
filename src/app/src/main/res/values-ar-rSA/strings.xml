@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Bluetooth Remote</string>
+    <string name="app_name">Bluetooth HID</string>
     <string name="open">أفتح</string>
     <string name="close">أغلق</string>
     <string name="error">خطأ</string>

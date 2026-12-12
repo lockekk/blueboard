@@ -1,1 +1,1 @@
-Bluetooth-Fernbedienung
+Bluetooth HID

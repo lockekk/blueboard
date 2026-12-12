@@ -1,1 +1,1 @@
-Bluetoothafstandsbediening
+Bluetooth HID
