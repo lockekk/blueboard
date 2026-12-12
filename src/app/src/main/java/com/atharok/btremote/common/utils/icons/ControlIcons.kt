@@ -47,5 +47,4 @@ object ControlIcons {
     )
     val Home = stroke("Home", "M4 11l8-7 8 7v9h-5v-6H9v6H4z")
     val Apps = stroke("Apps", "M4 8h11v11H4zM9 4h11v11")
-    val Keyboard = stroke("Keyboard", "M3 7h18v10H3zM7 11h.01M11 11h.01M15 11h.01M8 14h8")
 }

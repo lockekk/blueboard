@@ -4,6 +4,8 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -37,6 +39,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
@@ -59,6 +62,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.OffsetMapping
 import androidx.compose.ui.text.input.TransformedText
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
@@ -92,7 +96,6 @@ fun VirtualKeyboardModalBottomSheet(
     onShowKeyboardBottomSheetChanged: (Boolean) -> Unit,
     virtualKeyboardLayout: VirtualKeyboardLayout,
     remoteOsType: RemoteOsType,
-    toggleIPadKeyboard: () -> Unit,
     directInputCommitTriggers: Set<DirectInputCommitTrigger>,
     modifier: Modifier = Modifier
 ) {
@@ -207,7 +210,6 @@ fun VirtualKeyboardModalBottomSheet(
             tapKey = tapKey,
             shortcutTap = shortcutTap,
             remoteOsType = remoteOsType,
-            toggleIPadKeyboard = toggleIPadKeyboard,
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(dimensionResource(id = R.dimen.padding_medium))
@@ -252,7 +254,6 @@ private fun StatelessKeyboardView(
     tapKey: (ByteArray) -> Unit,
     shortcutTap: (ByteArray) -> Unit,
     remoteOsType: RemoteOsType,
-    toggleIPadKeyboard: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     // In direct mode everything in the box is already out; in batch mode only the streamed part is.
@@ -328,10 +329,9 @@ private fun StatelessKeyboardView(
             )
         )
 
-        ShortcutsRow(
-            remoteOsType = remoteOsType,
-            toggleIPadKeyboard = toggleIPadKeyboard,
-            tapKey = shortcutTap,
+        ToolsRow(
+            expanded = state.showKeys,
+            onExpandedChange = { state.showKeys = it },
             modifier = Modifier.fillMaxWidth()
         ) {
             IconButton(
@@ -368,44 +368,103 @@ private fun StatelessKeyboardView(
             }
         }
 
-        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-            AdditionalKeyboardKeysLayout(
-                sendKeyboardKeyReport = sendKeyboardKeyReport,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .wrapContentHeight(unbounded = true)
+        if (state.showKeys) {
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                MoreKeysPanel(
+                    remoteOsType = remoteOsType,
+                    sendKeyboardKeyReport = sendKeyboardKeyReport,
+                    shortcutTap = shortcutTap,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+        }
+    }
+}
+
+/** The always-visible row: the input actions and the arrow that opens the key panel. */
+@Composable
+private fun ToolsRow(
+    expanded: Boolean,
+    onExpandedChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+    inputActions: @Composable () -> Unit
+) {
+    Row(
+        modifier = modifier,
+        horizontalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_small)),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        inputActions()
+
+        Spacer(modifier = Modifier.weight(1f))
+
+        IconButton(onClick = { onExpandedChange(!expanded) }) {
+            Icon(
+                imageVector = AppIcons.ExpandMore,
+                contentDescription = stringResource(R.string.keyboard_more_keys),
+                modifier = Modifier.rotate(if (expanded) 180f else 0f)
             )
         }
     }
 }
 
+private val panelShortcuts = listOf(
+    KeyboardShortcut.COPY,
+    KeyboardShortcut.CUT,
+    KeyboardShortcut.PASTE,
+    KeyboardShortcut.SELECT_ALL,
+    KeyboardShortcut.UNDO,
+    KeyboardShortcut.REDO,
+    KeyboardShortcut.HOME,
+    KeyboardShortcut.END
+)
+
+private val panelArrows = listOf(
+    RemoteButtonProperties.KeyboardLeftButton,
+    RemoteButtonProperties.KeyboardUpButton,
+    RemoteButtonProperties.KeyboardDownButton,
+    RemoteButtonProperties.KeyboardRightButton
+)
+
+/** Arrows, then the edit shortcuts. The shortcuts use the keys of the remote OS. */
 @Composable
-private fun ShortcutsRow(
+private fun MoreKeysPanel(
     remoteOsType: RemoteOsType,
-    toggleIPadKeyboard: () -> Unit,
-    tapKey: (ByteArray) -> Unit,
-    modifier: Modifier = Modifier,
-    inputActions: @Composable () -> Unit
+    sendKeyboardKeyReport: (ByteArray) -> Unit,
+    shortcutTap: (ByteArray) -> Unit,
+    modifier: Modifier = Modifier
 ) {
-    Row(
-        modifier = modifier.horizontalScroll(rememberScrollState()),
-        horizontalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_small)),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        IconButton(onClick = toggleIPadKeyboard) {
-            Icon(
-                imageVector = AppIcons.IPadKeyboardToggle,
-                contentDescription = stringResource(R.string.toggle_ipad_keyboard)
-            )
+    val gap = dimensionResource(id = R.dimen.padding_medium)
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(gap)) {
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap)) {
+            panelArrows.forEach { properties ->
+                RemoteIconSurfaceButton(
+                    properties = properties,
+                    sendKeyReport = sendKeyboardKeyReport,
+                    modifier = Modifier.weight(1f).height(48.dp),
+                    shape = RoundedCornerShape(14.dp),
+                    iconFillFraction = 0.5f
+                )
+            }
         }
 
-        inputActions()
-
-        KeyboardShortcut.entries.forEach { shortcut ->
-            AssistChip(
-                onClick = { tapKey(shortcut.report(remoteOsType)) },
-                label = { Text(stringResource(id = shortcut.label)) }
-            )
+        panelShortcuts.chunked(4).forEach { rowShortcuts ->
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap)) {
+                rowShortcuts.forEach { shortcut ->
+                    AssistChip(
+                        onClick = { shortcutTap(shortcut.report(remoteOsType)) },
+                        label = {
+                            Text(
+                                text = stringResource(id = shortcut.label),
+                                maxLines = 1,
+                                modifier = Modifier.fillMaxWidth(),
+                                textAlign = TextAlign.Center
+                            )
+                        },
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+            }
         }
     }
 }
@@ -529,89 +588,4 @@ private fun HistoryRow(
             }
         }
     }
-}
-
-@Composable
-private fun AdditionalKeyboardKeysLayout(
-    sendKeyboardKeyReport: (ByteArray) -> Unit,
-    modifier: Modifier = Modifier,
-    spaceBetweenButtons: Dp = dimensionResource(id = R.dimen.padding_small)
-) {
-    Column(
-        modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(spaceBetweenButtons)
-    ) {
-        Row(
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            VirtualKeyboardButton(
-                properties = RemoteButtonProperties.KeyboardSpaceBarButton,
-                sendKeyboardKeyReport = sendKeyboardKeyReport,
-                modifier = Modifier.weight(3f)
-            )
-
-            VirtualKeyboardButton(
-                properties = RemoteButtonProperties.KeyboardUpButton,
-                sendKeyboardKeyReport = sendKeyboardKeyReport,
-                modifier = Modifier.weight(1f).padding(horizontal = spaceBetweenButtons)
-            )
-
-            VirtualKeyboardButton(
-                properties = RemoteButtonProperties.KeyboardPrintScreenButton,
-                sendKeyboardKeyReport = sendKeyboardKeyReport,
-                modifier = Modifier.weight(1f)
-            )
-        }
-
-        Row(
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            VirtualKeyboardButton(
-                properties = RemoteButtonProperties.KeyboardBackspaceButton,
-                sendKeyboardKeyReport = sendKeyboardKeyReport,
-                modifier = Modifier.weight(1f)
-            )
-
-            VirtualKeyboardButton(
-                properties = RemoteButtonProperties.KeyboardEnterButton,
-                sendKeyboardKeyReport = sendKeyboardKeyReport,
-                modifier = Modifier.weight(1f).padding(horizontal = spaceBetweenButtons)
-            )
-
-            VirtualKeyboardButton(
-                properties = RemoteButtonProperties.KeyboardLeftButton,
-                sendKeyboardKeyReport = sendKeyboardKeyReport,
-                modifier = Modifier.weight(1f)
-            )
-
-            VirtualKeyboardButton(
-                properties = RemoteButtonProperties.KeyboardDownButton,
-                sendKeyboardKeyReport = sendKeyboardKeyReport,
-                modifier = Modifier.weight(1f).padding(horizontal = spaceBetweenButtons)
-            )
-
-            VirtualKeyboardButton(
-                properties = RemoteButtonProperties.KeyboardRightButton,
-                sendKeyboardKeyReport = sendKeyboardKeyReport,
-                modifier = Modifier.weight(1f)
-            )
-        }
-    }
-}
-
-@Composable
-private fun VirtualKeyboardButton(
-    properties: RemoteButtonProperties,
-    sendKeyboardKeyReport: (ByteArray) -> Unit,
-    modifier: Modifier = Modifier
-) {
-    RemoteIconSurfaceButton(
-        properties = properties,
-        sendKeyReport = sendKeyboardKeyReport,
-        modifier = modifier,
-        shape = RoundedCornerShape(dimensionResource(id = R.dimen.keyboard_key_corner_radius)),
-        elevation = surfaceElevationHigh(),
-        iconFillFraction = 1f,
-        iconPadding = dimensionResource(id = R.dimen.padding_medium)
-    )
 }

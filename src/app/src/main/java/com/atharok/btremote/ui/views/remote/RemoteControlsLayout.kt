@@ -52,7 +52,6 @@ fun RemoteControlsLayout(
     remoteOsType: RemoteOsType,
     sendRemoteKeyReport: (ByteArray) -> Unit,
     sendKeyboardKeyReport: (ByteArray) -> Unit,
-    toggleIPadKeyboard: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -104,13 +103,6 @@ fun RemoteControlsLayout(
                 touchUp = { sendKeyboardKeyReport(REMOTE_INPUT_NONE) }
             )
 
-            // Shows or hides the iPad's own on-screen keyboard.
-            PillButton(
-                icon = ControlIcons.Keyboard,
-                contentDescription = stringResource(id = R.string.toggle_ipad_keyboard),
-                touchDown = toggleIPadKeyboard,
-                touchUp = {}
-            )
         }
     }
 }

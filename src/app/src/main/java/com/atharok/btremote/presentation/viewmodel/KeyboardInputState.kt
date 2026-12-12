@@ -34,6 +34,9 @@ class KeyboardInputState {
     var directActivity by mutableIntStateOf(0)
         private set
 
+    /** Whether the arrows and edit shortcuts panel is open. It stays as the user left it. */
+    var showKeys by mutableStateOf(false)
+
     /** Sent items, oldest first. */
     val history = mutableStateListOf<HistoryItem>()
 

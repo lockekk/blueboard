@@ -93,15 +93,15 @@ fun RemoteScreen(
                     remoteViewModel.disconnectDevice()
                 },
                 isKeyboardVisible = isKeyboardVisible,
-                onKeyboardVisibleChanged = { isKeyboardVisible = it }
+                onKeyboardVisibleChanged = { isKeyboardVisible = it },
+                toggleIPadKeyboard = remoteViewModel::toggleIPadKeyboard
             )
         },
         remoteLayout = {
             RemoteLayout(
                 remoteOsType = remoteOsType,
                 sendRemoteKeyReport = remoteViewModel.sendRemoteReport,
-                sendKeyboardKeyReport = remoteViewModel.sendKeyboardReport,
-                toggleIPadKeyboard = remoteViewModel::toggleIPadKeyboard
+                sendKeyboardKeyReport = remoteViewModel.sendKeyboardReport
             )
         },
         navigationLayout = {
@@ -136,7 +136,6 @@ fun RemoteScreen(
                         remoteOsType = remoteOsType,
                         directInputMode = deviceAddress in remoteSettings.directModeDevices,
                         onDirectInputModeChange = { remoteViewModel.saveDirectMode(deviceAddress, it) },
-                        toggleIPadKeyboard = remoteViewModel::toggleIPadKeyboard,
                         directInputCommitTriggers = remoteSettings.directInputCommitTriggers,
                         sendKeyboardKeyReport = remoteViewModel.sendKeyboardReport,
                         sendTextReport = remoteViewModel.sendTextReport,
@@ -201,14 +200,12 @@ private fun StatelessRemoteScreen(
 private fun RemoteLayout(
     remoteOsType: RemoteOsType,
     sendRemoteKeyReport: (ByteArray) -> Unit,
-    sendKeyboardKeyReport: (ByteArray) -> Unit,
-    toggleIPadKeyboard: () -> Unit
+    sendKeyboardKeyReport: (ByteArray) -> Unit
 ) {
     RemoteControlsLayout(
         remoteOsType = remoteOsType,
         sendRemoteKeyReport = sendRemoteKeyReport,
         sendKeyboardKeyReport = sendKeyboardKeyReport,
-        toggleIPadKeyboard = toggleIPadKeyboard,
         modifier = Modifier.fillMaxWidth()
     )
 }
@@ -221,7 +218,6 @@ private fun KeyboardModalBottomSheet(
     remoteOsType: RemoteOsType,
     directInputMode: Boolean,
     onDirectInputModeChange: (Boolean) -> Unit,
-    toggleIPadKeyboard: () -> Unit,
     directInputCommitTriggers: Set<DirectInputCommitTrigger>,
     sendKeyboardKeyReport: (ByteArray) -> Unit,
     sendTextReport: (String, VirtualKeyboardLayout, Boolean, Boolean) -> Unit,
@@ -246,7 +242,6 @@ private fun KeyboardModalBottomSheet(
         remoteOsType = remoteOsType,
         directInputMode = directInputMode,
         onDirectInputModeChange = onDirectInputModeChange,
-        toggleIPadKeyboard = toggleIPadKeyboard,
         directInputCommitTriggers = directInputCommitTriggers
     )
 }
@@ -259,8 +254,16 @@ private fun TopBarActions(
     disconnectDevice: () -> Unit,
     isKeyboardVisible: Boolean,
     onKeyboardVisibleChanged: (Boolean) -> Unit,
+    toggleIPadKeyboard: () -> Unit,
 ) {
-    // Keyboard
+    // Show or hide the iPad's own on-screen keyboard
+    BasicIconButton(
+        onClick = toggleIPadKeyboard,
+        icon = AppIcons.IPadKeyboardToggle,
+        contentDescription = stringResource(id = R.string.toggle_ipad_keyboard)
+    )
+
+    // Typing sheet
     BasicIconButton(
         onClick = { onKeyboardVisibleChanged(!isKeyboardVisible) },
         icon = AppIcons.Keyboard,
