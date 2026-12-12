@@ -48,7 +48,6 @@ import com.atharok.btremote.ui.components.LoadingDialog
 import com.atharok.btremote.ui.components.MoreOverflowMenu
 import com.atharok.btremote.ui.components.PhysicalVolumeButtonsHandler
 import com.atharok.btremote.ui.theme.surfaceElevationMedium
-import com.atharok.btremote.ui.views.RemoteScreenHelpModalBottomSheet
 import com.atharok.btremote.ui.views.keyboard.AdvancedKeyboard
 import com.atharok.btremote.domain.entities.remoteInput.keyboard.DirectInputCommitTrigger
 import com.atharok.btremote.domain.entities.remoteInput.keyboard.RemoteOsType
@@ -77,9 +76,6 @@ fun RemoteScreen(
     // Keyboard
     var isKeyboardVisible: Boolean by rememberSaveable { mutableStateOf(false) }
 
-    // Help
-    var isHelpBottomSheetVisible: Boolean by remember { mutableStateOf(false) }
-
     BackHandler(enabled = true, onBack = closeApp)
 
     PhysicalVolumeButtonsHandler(
@@ -100,9 +96,7 @@ fun RemoteScreen(
                 },
                 useAdvancedKeyboardIntegrated = remoteSettings.useAdvancedKeyboard && remoteSettings.useAdvancedKeyboardIntegrated,
                 isKeyboardVisible = isKeyboardVisible,
-                onKeyboardVisibleChanged = { isKeyboardVisible = it },
-                isHelpBottomSheetVisible = isHelpBottomSheetVisible,
-                onHelpBottomSheetVisibleChanged = { isHelpBottomSheetVisible = it }
+                onKeyboardVisibleChanged = { isKeyboardVisible = it }
             )
         },
         remoteLayout = {
@@ -137,12 +131,6 @@ fun RemoteScreen(
                             remoteViewModel.disconnectDevice()
                             BluetoothHidService.stop(context) // force disconnection
                         }
-                    )
-                }
-                isHelpBottomSheetVisible -> {
-                    RemoteScreenHelpModalBottomSheet(
-                        onDismissRequest = { isHelpBottomSheetVisible = false },
-                        modifier = modifier
                     )
                 }
                 isKeyboardVisible && (!remoteSettings.useAdvancedKeyboard || !remoteSettings.useAdvancedKeyboardIntegrated) -> {
@@ -300,8 +288,6 @@ private fun TopBarActions(
     useAdvancedKeyboardIntegrated: Boolean,
     isKeyboardVisible: Boolean,
     onKeyboardVisibleChanged: (Boolean) -> Unit,
-    isHelpBottomSheetVisible: Boolean,
-    onHelpBottomSheetVisibleChanged: (Boolean) -> Unit
 ) {
     if(useAdvancedKeyboardIntegrated) {
         FadeAnimatedContent(targetState = isKeyboardVisible) {
@@ -376,16 +362,6 @@ private fun TopBarActions(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(dimensionResource(id = R.dimen.padding_medium))
-        )
-
-        // Help
-        BasicDropdownMenuItem(
-            text = stringResource(id = R.string.help),
-            icon = AppIcons.Help,
-            onClick = {
-                closeDropdownMenu()
-                onHelpBottomSheetVisibleChanged(!isHelpBottomSheetVisible)
-            }
         )
 
         // Settings

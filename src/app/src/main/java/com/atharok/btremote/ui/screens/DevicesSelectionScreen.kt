@@ -50,7 +50,7 @@ import com.atharok.btremote.ui.components.AppScaffold
 import com.atharok.btremote.ui.components.BasicDropdownMenuItem
 import com.atharok.btremote.ui.components.BasicOverflowMenu
 import com.atharok.btremote.ui.components.DefaultElevatedCard
-import com.atharok.btremote.ui.components.HelpIconButton
+import com.atharok.btremote.ui.components.BasicIconButton
 import com.atharok.btremote.ui.components.LoadingDialog
 import com.atharok.btremote.ui.components.SettingsIconButton
 import com.atharok.btremote.ui.components.SimpleDialog
@@ -60,7 +60,6 @@ import com.atharok.btremote.ui.components.TextMedium
 import com.atharok.btremote.ui.components.TextNormal
 import com.atharok.btremote.ui.components.TextNormalSecondary
 import com.atharok.btremote.ui.views.DeviceItemView
-import com.atharok.btremote.ui.views.DevicesSelectionScreenHelpModalBottomSheet
 import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
 
@@ -87,8 +86,6 @@ fun DevicesSelectionScreen(
     val autoConnectDeviceAddress: String by viewModel.getAutoConnectDeviceAddressFlow().collectAsStateWithLifecycle("")
     val favoriteDevices: List<String> by viewModel.getFavoriteDevices().collectAsStateWithLifecycle(emptyList())
 
-    var showBluetoothAddressDialog: Boolean by remember { mutableStateOf(false) }
-    var showHelpBottomSheet: Boolean by remember { mutableStateOf(false) }
     var deviceToAutoConnect: InternalDevice? by remember { mutableStateOf(null) }
     var deviceToUnpair: InternalDevice? by remember { mutableStateOf(null) }
 
@@ -139,10 +136,7 @@ fun DevicesSelectionScreen(
         topBarActions = {
             TopBarActions(
                 navigateToDeviceDiscoveryScreen = navigateToDeviceDiscoveryScreen,
-                navigateToSettings = navigateToSettings,
-                onShowBluetoothAddressDialogChanged = { showBluetoothAddressDialog = it },
-                showHelpBottomSheet = showHelpBottomSheet,
-                onShowHelpBottomSheetChanged = { showHelpBottomSheet = it }
+                navigateToSettings = navigateToSettings
             )
         },
 
@@ -168,22 +162,6 @@ fun DevicesSelectionScreen(
                         buttonText = stringResource(id = android.R.string.cancel),
                         onButtonClick = {
                             viewModel.disconnectDevice()
-                        }
-                    )
-                }
-                showHelpBottomSheet -> {
-                    DevicesSelectionScreenHelpModalBottomSheet(
-                        onDismissRequest = { showHelpBottomSheet = false }
-                    )
-                }
-                showBluetoothAddressDialog -> {
-                    BluetoothAddressDialog(
-                        connectDevice = {
-                            showBluetoothAddressDialog = false
-                            viewModel.connectDevice(it)
-                        },
-                        close = {
-                            showBluetoothAddressDialog = false
                         }
                     )
                 }
@@ -399,102 +377,15 @@ private fun InfoView(
 @Composable
 private fun TopBarActions(
     navigateToDeviceDiscoveryScreen: () -> Unit,
-    navigateToSettings: () -> Unit,
-    onShowBluetoothAddressDialogChanged: (Boolean) -> Unit,
-    showHelpBottomSheet: Boolean,
-    onShowHelpBottomSheetChanged: (Boolean) -> Unit,
+    navigateToSettings: () -> Unit
 ) {
-    BasicOverflowMenu(
+    // The Bluetooth button starts pairing a device directly.
+    BasicIconButton(
+        onClick = navigateToDeviceDiscoveryScreen,
         icon = AppIcons.BluetoothPairing,
         contentDescription = stringResource(id = R.string.pairing_a_device)
-    ) { closeDropdownMenu: () -> Unit ->
-
-        // Device Discovery
-        BasicDropdownMenuItem(
-            text = stringResource(id = R.string.pairing_a_device),
-            icon = AppIcons.BluetoothPairing,
-            onClick = {
-                closeDropdownMenu()
-                navigateToDeviceDiscoveryScreen()
-            }
-        )
-
-        // Show Bluetooth Address Dialog
-        BasicDropdownMenuItem(
-            text = stringResource(id = R.string.enter_bluetooth_address_manually),
-            icon = AppIcons.Keyboard,
-            onClick = {
-                closeDropdownMenu()
-                onShowBluetoothAddressDialogChanged(true)
-            }
-        )
-    }
-
-    HelpIconButton(onClick = { onShowHelpBottomSheetChanged(!showHelpBottomSheet) })
-    SettingsIconButton(navigateToSettings)
-}
-
-@Composable
-private fun BluetoothAddressDialog(
-    connectDevice: (String) -> Unit,
-    close: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    val focusRequester = remember { FocusRequester() }
-    val textState = remember { mutableStateOf("") }
-    val showError = remember { mutableStateOf(false) }
-
-    LaunchedEffect(Unit) {
-        focusRequester.requestFocus()
-    }
-
-    TemplateDialog(
-        title = {
-            TextLarge(text = stringResource(id = R.string.bluetooth_address))
-        },
-        content = {
-            Column {
-                TextNormal(text = stringResource(id = R.string.bluetooth_address_prompt))
-                OutlinedTextField(
-                    value = textState.value,
-                    onValueChange = { textState.value = it },
-                    modifier = Modifier
-                        .padding(vertical = dimensionResource(id = R.dimen.padding_medium))
-                        .focusRequester(focusRequester),
-                    keyboardOptions = KeyboardOptions.Default.copy(
-                        imeAction = ImeAction.Done
-                    ),
-                    keyboardActions = KeyboardActions(
-                        onDone = {
-                            if(isMacAddress(textState.value)) {
-                                connectDevice(textState.value)
-                            } else {
-                                showError.value = true
-                            }
-                        }
-                    ),
-                    singleLine = true
-                )
-                if(showError.value) {
-                    TextNormal(
-                        text = stringResource(id = R.string.bluetooth_address_wrong_format),
-                        color = MaterialTheme.colorScheme.error
-                    )
-                }
-            }
-        },
-        modifier = modifier,
-        confirmButtonText = stringResource(id = R.string.connection),
-        onConfirmation = {
-            if(isMacAddress(textState.value)) {
-                connectDevice(textState.value)
-            } else {
-                showError.value = true
-            }
-        },
-        dismissButtonText = stringResource(id = R.string.close),
-        onDismissRequest = close
     )
+    SettingsIconButton(navigateToSettings)
 }
 
 @Composable

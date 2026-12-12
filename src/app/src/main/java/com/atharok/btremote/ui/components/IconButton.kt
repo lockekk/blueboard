@@ -62,16 +62,3 @@ fun SettingsIconButton(
         modifier = modifier
     )
 }
-
-@Composable
-fun HelpIconButton(
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    BasicIconButton(
-        onClick = onClick,
-        icon = AppIcons.Help,
-        contentDescription = stringResource(id = R.string.help),
-        modifier = modifier
-    )
-}

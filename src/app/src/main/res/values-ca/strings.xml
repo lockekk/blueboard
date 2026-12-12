@@ -32,8 +32,6 @@
     <string name="connection">Connexió</string>
     <string name="done">Fet</string>
     <string name="unknown">desconegut</string>
-    <string name="bluetooth_address">Adreça Bluetooth</string>
-    <string name="bluetooth_address_prompt">Introduïu l’adreça Bluetooth del dispositiu remot:</string>
     <string name="dynamic_colors">Colors dinàmics</string>
     <string name="full_screen">Pantalla completa</string>
     <string name="mouse_pointer_speed">Velocitat del punter</string>
@@ -74,15 +72,12 @@
     <string name="keyboard_turkish">turc</string>
     <string name="keyboard_hebrew">hebreu</string>
     <string name="keyboard_bulgarian">búlgar</string>
-    <string name="information">Informació</string>
-    <string name="help">Ajuda</string>
     <string name="disabled_automatic_connection_message">Voleu desactivar la connexió automàtica?</string>
     <string name="bluetooth_device_disconnecting_message">S’està desconnectant «%1$s»…</string>
     <string name="keyboard">Teclat</string>
     <string name="app_name">Bluetooth Remote</string>
     <string name="automatic_connect">Connexió automàtica</string>
     <string name="bluetooth_failed_try_again">Torneu-ho a intentar.</string>
-    <string name="enter_bluetooth_address_manually">Introduïu l’adreça Bluetooth manualment</string>
     <string name="website">Lloc web</string>
     <string name="keyboard_language_info">Assegureu-vos que la llengua del teclat seleccionada coincideixi amb la que s’ha configurada al dispositiu remot.</string>
     <string name="connected_off">No s’ha connectat cap dispositiu</string>

@@ -46,12 +46,10 @@ import com.atharok.btremote.domain.entities.DeviceHidConnectionState
 import com.atharok.btremote.presentation.viewmodel.DeviceDiscoveryViewModel
 import com.atharok.btremote.ui.components.AppScaffold
 import com.atharok.btremote.ui.components.BasicIconButton
-import com.atharok.btremote.ui.components.HelpIconButton
 import com.atharok.btremote.ui.components.LoadingDialog
 import com.atharok.btremote.ui.components.NavigateUpIconButton
 import com.atharok.btremote.ui.components.SettingsIconButton
 import com.atharok.btremote.ui.components.TextNormalSecondary
-import com.atharok.btremote.ui.views.BluetoothScanningScreenHelpModalBottomSheet
 import com.atharok.btremote.ui.views.DeviceItemView
 import org.koin.compose.viewmodel.koinViewModel
 import kotlin.math.roundToInt
@@ -105,7 +103,6 @@ private fun DeviceDiscoveryScreen(
 ) {
     val scannedDevices = deviceDiscoveryViewModel.scannedDevices
     val isDiscovering: Boolean by deviceDiscoveryViewModel.isDiscoveringFlow.collectAsStateWithLifecycle()
-    var showHelpBottomSheet: Boolean by remember { mutableStateOf(false) }
     var showFilters: Boolean by rememberSaveable { mutableStateOf(false) }
 
     DisposableEffect(Unit) {
@@ -145,8 +142,6 @@ private fun DeviceDiscoveryScreen(
         disconnectDevice = {
             deviceDiscoveryViewModel.disconnectDevice()
         },
-        showHelpBottomSheet = showHelpBottomSheet,
-        onShowHelpBottomSheetChanged = { showHelpBottomSheet = it },
         deviceFilter = deviceDiscoveryViewModel.deviceFilter,
         onDeviceFilterChange = { deviceDiscoveryViewModel.deviceFilter = it },
         showFilters = showFilters,
@@ -165,8 +160,6 @@ private fun StatelessBluetoothScanningScreen(
     startDiscovery: () -> Unit,
     connectToDevice: (String) -> Unit,
     disconnectDevice: () -> Unit,
-    showHelpBottomSheet: Boolean,
-    onShowHelpBottomSheetChanged: (Boolean) -> Unit,
     deviceFilter: DeviceFilter,
     onDeviceFilterChange: (DeviceFilter) -> Unit,
     showFilters: Boolean,
@@ -193,7 +186,6 @@ private fun StatelessBluetoothScanningScreen(
                     tint = if (deviceFilter.isActive) MaterialTheme.colorScheme.primary else LocalContentColor.current
                 )
             }
-            HelpIconButton(onClick = { onShowHelpBottomSheetChanged(!showHelpBottomSheet) })
             SettingsIconButton(navigateToSettings)
         }
     ) { innerPadding ->
@@ -220,12 +212,6 @@ private fun StatelessBluetoothScanningScreen(
                     ),
                     buttonText = stringResource(id = android.R.string.cancel),
                     onButtonClick = disconnectDevice
-                )
-            }
-            showHelpBottomSheet -> {
-                BluetoothScanningScreenHelpModalBottomSheet(
-                    onDismissRequest = { onShowHelpBottomSheetChanged(false) },
-                    modifier = modifier
                 )
             }
         }
