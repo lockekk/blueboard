@@ -22,6 +22,7 @@ enum class KeyboardShortcut(@param:StringRes val label: Int) {
     PAGE_DOWN(R.string.shortcut_page_down),
     TOP(R.string.shortcut_top),
     BOTTOM(R.string.shortcut_bottom),
+    GO_HOME(R.string.shortcut_go_home),
     SWITCH_APP(R.string.shortcut_switch_app),
     ESCAPE(R.string.shortcut_escape),
     TAB(R.string.shortcut_tab);
@@ -52,6 +53,9 @@ enum class KeyboardShortcut(@param:StringRes val label: Int) {
             PAGE_DOWN -> r(none, KeyboardKey.KEY_PAGE_DOWN)
             TOP -> if (mac) r(primary, KeyboardKey.KEY_UP_ARROW) else r(primary, KeyboardKey.KEY_HOME)
             BOTTOM -> if (mac) r(primary, KeyboardKey.KEY_DOWN_ARROW) else r(primary, KeyboardKey.KEY_END)
+            // Cmd+H on macOS and iPadOS; Win+D (show the desktop) elsewhere.
+            GO_HOME -> if (mac) withPrimary(KeyboardKey.ROW_3_KEY_05)
+                       else r(KeyboardKey.KEY_META_LEFT.byte, KeyboardKey.ROW_3_KEY_02)
             SWITCH_APP -> r(if (mac) primary else KeyboardKey.KEY_ALT.byte, KeyboardKey.KEY_TAB)
             ESCAPE -> r(none, KeyboardKey.KEY_ESCAPE)
             TAB -> r(none, KeyboardKey.KEY_TAB)

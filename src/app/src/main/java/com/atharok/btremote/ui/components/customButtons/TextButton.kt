@@ -21,40 +21,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import com.atharok.btremote.R
 import com.atharok.btremote.common.utils.REMOTE_INPUT_NONE
-import com.atharok.btremote.domain.entities.remoteInput.ChannelButtonProperties
 import com.atharok.btremote.ui.components.AdaptiveText
 import com.atharok.btremote.ui.theme.surfaceElevationMedium
 import com.atharok.btremote.ui.theme.surfaceElevationShadow
-
-// ---- Channel Button ----
-
-@Composable
-fun ChannelSurfaceButton(
-    properties: ChannelButtonProperties,
-    sendKeyReport: (ByteArray) -> Unit,
-    modifier: Modifier = Modifier,
-    @FloatRange(from = 0.0, to = 1.0) percent: Float = 0.45f,
-    shape: Shape = RectangleShape,
-    elevation: Dp = surfaceElevationMedium(),
-    shadowElevation: Dp = surfaceElevationShadow()
-) {
-    SurfaceButton(
-        touchDown = { sendKeyReport(properties.input) },
-        touchUp = { sendKeyReport(REMOTE_INPUT_NONE) },
-        modifier = modifier,
-        shape = shape,
-        elevation = elevation,
-        shadowElevation = shadowElevation
-    ) {
-        AdaptiveText(
-            text = properties.text,
-            percent = percent,
-            modifier = Modifier.fillMaxSize(),
-            fontWeight = FontWeight.SemiBold,
-            textAlign = TextAlign.Center
-        )
-    }
-}
 
 // ---- Keyboard Key ----
 

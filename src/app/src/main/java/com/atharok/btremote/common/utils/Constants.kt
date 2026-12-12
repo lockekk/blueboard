@@ -1,6 +1,5 @@
 package com.atharok.btremote.common.utils
 
-import com.atharok.btremote.domain.entities.RemoteNavigationEntity
 import com.atharok.btremote.domain.entities.remoteInput.keyboard.DirectInputCommitTrigger
 import com.atharok.btremote.domain.entities.remoteInput.keyboard.RemoteOsType
 import com.atharok.btremote.domain.entities.remoteInput.keyboard.KeyboardLanguage
@@ -40,13 +39,8 @@ const val DIRECT_INPUT_IDLE_TIMEOUT_IN_MILLIS = 10_000L
 const val KEYBOARD_HISTORY_MAX_ITEMS = 100
 
 // ---- Remote ----
-val DEFAULT_REMOTE_NAVIGATION: RemoteNavigationEntity = RemoteNavigationEntity.D_PAD
-const val DEFAULT_USE_MINIMALIST_REMOTE: Boolean = false
-const val DEFAULT_USE_ENTER_FOR_SELECTION: Boolean = false
 
 const val DELAY_BETWEEN_KEY_PRESSES_IN_MILLIS = 25L
-
-const val USE_MOUSE_NAVIGATION_BY_DEFAULT = true
 
 // ---- HID Descriptor ----
 

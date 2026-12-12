@@ -15,19 +15,14 @@ import com.atharok.btremote.common.utils.DEFAULT_REMOTE_OS_TYPE
 import com.atharok.btremote.common.utils.DEFAULT_MOUSE_SCROLL_SPEED
 import com.atharok.btremote.common.utils.DEFAULT_MOUSE_SPEED
 import com.atharok.btremote.common.utils.DEFAULT_MUST_CLEAR_INPUT_FIELD
-import com.atharok.btremote.common.utils.DEFAULT_REMOTE_NAVIGATION
 import com.atharok.btremote.common.utils.DEFAULT_SHOULD_INVERT_MOUSE_SCROLLING_DIRECTION
 import com.atharok.btremote.common.utils.DEFAULT_THEME
 import com.atharok.btremote.common.utils.DEFAULT_USE_ADVANCED_KEYBOARD
 import com.atharok.btremote.common.utils.DEFAULT_USE_ADVANCED_KEYBOARD_INTEGRATED
 import com.atharok.btremote.common.utils.DEFAULT_USE_BLACK_COLOR_FOR_DARK_THEME
-import com.atharok.btremote.common.utils.DEFAULT_USE_ENTER_FOR_SELECTION
 import com.atharok.btremote.common.utils.DEFAULT_USE_FULL_SCREEN
 import com.atharok.btremote.common.utils.DEFAULT_USE_GYROSCOPE
-import com.atharok.btremote.common.utils.DEFAULT_USE_MINIMALIST_REMOTE
-import com.atharok.btremote.common.utils.USE_MOUSE_NAVIGATION_BY_DEFAULT
 import com.atharok.btremote.common.utils.isDynamicColorsAvailable
-import com.atharok.btremote.domain.entities.RemoteNavigationEntity
 import com.atharok.btremote.domain.entities.remoteInput.PhysicalVolumeButtonAction
 import com.atharok.btremote.domain.entities.remoteInput.keyboard.DirectInputCommitTrigger
 import com.atharok.btremote.domain.entities.remoteInput.keyboard.KeyboardLanguage
@@ -61,10 +56,6 @@ class SettingsDataStore(private val context: Context) {
         private const val MUST_CLEAR_INPUT_FIELD_KEY = "must_clear_input_field_key"
         private const val USE_ADVANCED_KEYBOARD_KEY = "use_advanced_keyboard_key"
         private const val USE_ADVANCED_KEYBOARD_INTEGRATED_KEY = "use_advanced_keyboard_integrated_key"
-        private const val USE_MINIMALIST_REMOTE_KEY = "use_minimalist_remote_key"
-        private const val REMOTE_NAVIGATION_KEY = "remote_navigation_key"
-        private const val USE_ENTER_FOR_SELECTION_KEY = "use_enter_for_selection_key"
-        private const val USE_MOUSE_NAVIGATION_BY_DEFAULT_KEY = "use_mouse_navigation_by_default_key"
         private const val PHYSICAL_VOLUME_BUTTON_UP_ACTION_KEY = "physical_volume_button_up_action_key"
         private const val PHYSICAL_VOLUME_BUTTON_DOWN_ACTION_KEY = "physical_volume_button_down_action_key"
 
@@ -89,10 +80,6 @@ class SettingsDataStore(private val context: Context) {
     private val mustClearInputFieldKey = booleanPreferencesKey(MUST_CLEAR_INPUT_FIELD_KEY)
     private val useAdvancedKeyboardKey = booleanPreferencesKey(USE_ADVANCED_KEYBOARD_KEY)
     private val useAdvancedKeyboardIntegratedKey  = booleanPreferencesKey(USE_ADVANCED_KEYBOARD_INTEGRATED_KEY)
-    private val useMinimalistRemoteKey = booleanPreferencesKey(USE_MINIMALIST_REMOTE_KEY)
-    private val remoteNavigationKey = stringPreferencesKey(REMOTE_NAVIGATION_KEY)
-    private val useEnterForSelectionKey = booleanPreferencesKey(USE_ENTER_FOR_SELECTION_KEY)
-    private val useMouseNavigationByDefaultKey = booleanPreferencesKey(USE_MOUSE_NAVIGATION_BY_DEFAULT_KEY)
     private val physicalVolumeUpButtonActionKey = stringPreferencesKey(PHYSICAL_VOLUME_BUTTON_UP_ACTION_KEY)
     private val physicalVolumeDownButtonActionKey = stringPreferencesKey(PHYSICAL_VOLUME_BUTTON_DOWN_ACTION_KEY)
     private val favoriteDevicesKey = stringPreferencesKey(FAVORITE_DEVICES_KEY)
@@ -192,14 +179,6 @@ class SettingsDataStore(private val context: Context) {
                     ?: DEFAULT_DIRECT_INPUT_COMMIT_TRIGGERS,
 
                 // ---- Remote ----
-                remoteNavigationEntity = try {
-                    RemoteNavigationEntity.valueOf(preferences[remoteNavigationKey] ?: DEFAULT_REMOTE_NAVIGATION.name)
-                } catch (_: IllegalArgumentException) {
-                    DEFAULT_REMOTE_NAVIGATION
-                },
-                useMinimalistRemote = preferences[useMinimalistRemoteKey] ?: DEFAULT_USE_MINIMALIST_REMOTE,
-                useEnterForSelection = preferences[useEnterForSelectionKey] ?: DEFAULT_USE_ENTER_FOR_SELECTION,
-                useMouseNavigationByDefault = preferences[useMouseNavigationByDefaultKey] ?: USE_MOUSE_NAVIGATION_BY_DEFAULT,
                 physicalVolumeUpButtonAction = try {
                     PhysicalVolumeButtonAction.valueOf(preferences[physicalVolumeUpButtonActionKey] ?: PhysicalVolumeButtonAction.DEFAULT.name)
                 } catch (_: IllegalArgumentException) {
@@ -291,30 +270,6 @@ class SettingsDataStore(private val context: Context) {
     }
 
     // ---- Remote ----
-
-    suspend fun saveUseMinimalistRemote(useAdvancedKeyboard: Boolean) {
-        context.dataStore.edit {
-            it[useMinimalistRemoteKey] = useAdvancedKeyboard
-        }
-    }
-
-    suspend fun saveRemoteNavigation(remoteNavigationEntity: RemoteNavigationEntity) {
-        context.dataStore.edit {
-            it[remoteNavigationKey] = remoteNavigationEntity.name
-        }
-    }
-
-    suspend fun saveUseEnterForSelection(useEnterForSelection: Boolean) {
-        context.dataStore.edit {
-            it[useEnterForSelectionKey] = useEnterForSelection
-        }
-    }
-
-    suspend fun saveUseMouseNavigationByDefault(useMouseNavigationByDefault: Boolean) {
-        context.dataStore.edit {
-            it[useMouseNavigationByDefaultKey] = useMouseNavigationByDefault
-        }
-    }
 
     suspend fun savePhysicalVolumeUpButtonAction(physicalVolumeButtonAction: PhysicalVolumeButtonAction) {
         context.dataStore.edit {

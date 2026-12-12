@@ -1,6 +1,5 @@
 package com.atharok.btremote.domain.usecases
 
-import com.atharok.btremote.domain.entities.RemoteNavigationEntity
 import com.atharok.btremote.domain.entities.remoteInput.PhysicalVolumeButtonAction
 import com.atharok.btremote.domain.entities.remoteInput.keyboard.DirectInputCommitTrigger
 import com.atharok.btremote.domain.entities.remoteInput.keyboard.KeyboardLanguage
@@ -77,22 +76,6 @@ class SettingsUseCase(private val dataStoreRepository: DataStoreRepository) {
 
     suspend fun saveUseAdvancedKeyboardIntegrated(useAdvancedKeyboardIntegrated: Boolean) {
         dataStoreRepository.saveUseAdvancedKeyboardIntegrated(useAdvancedKeyboardIntegrated)
-    }
-
-    suspend fun saveUseMinimalistRemote(useMinimalistRemote: Boolean) {
-        dataStoreRepository.saveUseMinimalistRemote(useMinimalistRemote)
-    }
-
-    suspend fun saveRemoteNavigation(remoteNavigationEntity: RemoteNavigationEntity) {
-        dataStoreRepository.saveRemoteNavigation(remoteNavigationEntity)
-    }
-
-    suspend fun saveUseEnterForSelection(useEnterForSelection: Boolean) {
-        dataStoreRepository.saveUseEnterForSelection(useEnterForSelection)
-    }
-
-    suspend fun saveUseMouseNavigationByDefault(useMouseNavigationByDefault: Boolean) {
-        dataStoreRepository.saveUseMouseNavigationByDefault(useMouseNavigationByDefault)
     }
 
     suspend fun savePhysicalVolumeUpButtonAction(physicalVolumeButtonAction: PhysicalVolumeButtonAction) {

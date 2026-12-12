@@ -1,7 +1,6 @@
 package com.atharok.btremote.data.repositories
 
 import com.atharok.btremote.data.dataStore.SettingsDataStore
-import com.atharok.btremote.domain.entities.RemoteNavigationEntity
 import com.atharok.btremote.domain.entities.remoteInput.PhysicalVolumeButtonAction
 import com.atharok.btremote.domain.entities.remoteInput.keyboard.DirectInputCommitTrigger
 import com.atharok.btremote.domain.entities.remoteInput.keyboard.KeyboardLanguage
@@ -88,22 +87,6 @@ class DataStoreRepositoryImpl(
 
     override suspend fun saveUseAdvancedKeyboardIntegrated(useAdvancedKeyboardIntegrated: Boolean) {
         settingsDataStore.saveUseAdvancedKeyboardIntegrated(useAdvancedKeyboardIntegrated)
-    }
-
-    override suspend fun saveUseMinimalistRemote(useMinimalistRemote: Boolean) {
-        settingsDataStore.saveUseMinimalistRemote(useMinimalistRemote)
-    }
-
-    override suspend fun saveRemoteNavigation(remoteNavigationEntity: RemoteNavigationEntity) {
-        settingsDataStore.saveRemoteNavigation(remoteNavigationEntity)
-    }
-
-    override suspend fun saveUseEnterForSelection(useEnterForSelection: Boolean) {
-        settingsDataStore.saveUseEnterForSelection(useEnterForSelection)
-    }
-
-    override suspend fun saveUseMouseNavigationByDefault(useMouseNavigationByDefault: Boolean) {
-        settingsDataStore.saveUseMouseNavigationByDefault(useMouseNavigationByDefault)
     }
 
     override suspend fun savePhysicalVolumeUpButtonAction(physicalVolumeButtonAction: PhysicalVolumeButtonAction) {

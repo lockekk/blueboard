@@ -48,7 +48,6 @@ import com.atharok.btremote.common.utils.AppIcons
 import com.atharok.btremote.common.utils.SOURCE_CODE_LINK
 import com.atharok.btremote.common.utils.WEB_SITE_LINK
 import com.atharok.btremote.common.utils.isDynamicColorsAvailable
-import com.atharok.btremote.domain.entities.RemoteNavigationEntity
 import com.atharok.btremote.domain.entities.remoteInput.PhysicalVolumeButtonAction
 import com.atharok.btremote.domain.entities.remoteInput.keyboard.DirectInputCommitTrigger
 import com.atharok.btremote.domain.entities.remoteInput.keyboard.KeyboardLanguage
@@ -183,56 +182,6 @@ fun SettingsScreen(
                 text = stringResource(id = R.string.remote),
                 icon = AppIcons.RemoteControl,
                 iconDescription = stringResource(id = R.string.remote),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(
-                        horizontal = horizontalPadding,
-                        vertical = verticalPadding
-                    )
-            )
-
-            SettingsSwitch(
-                primaryText = stringResource(id = R.string.use_minimalist_interface),
-                secondaryText = stringResource(id = R.string.minimalist_interface_info),
-                checked = remoteSettings.useMinimalistRemote,
-                onCheckedChange = { settingsViewModel.saveUseMinimalistRemote(it) },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(
-                        horizontal = horizontalPadding,
-                        vertical = verticalPadding
-                    )
-            )
-
-            SettingsSwitch(
-                primaryText = stringResource(id = R.string.use_mouse_navigation_by_default),
-                secondaryText = null,
-                checked = remoteSettings.useMouseNavigationByDefault,
-                onCheckedChange = { settingsViewModel.saveUseMouseNavigationByDefault(it) },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(
-                        horizontal = horizontalPadding,
-                        vertical = verticalPadding
-                    )
-            )
-
-            SettingsRemoteNavigationSelector(
-                remoteNavigation = remoteSettings.remoteNavigationEntity,
-                onRemoteNavigationChange = { settingsViewModel.saveRemoteNavigation(it) },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(
-                        horizontal = horizontalPadding,
-                        vertical = verticalPadding
-                    )
-            )
-
-            SettingsSwitch(
-                primaryText = stringResource(id = R.string.use_enter_for_selection_title),
-                secondaryText = stringResource(id = R.string.use_enter_for_selection_summary),
-                checked = remoteSettings.useEnterForSelection,
-                onCheckedChange = { settingsViewModel.saveUseEnterForSelection(it) },
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(
@@ -585,58 +534,6 @@ fun SettingsScreen(
 
 
 
-@Composable
-private fun SettingsRemoteNavigationSelector(
-    remoteNavigation: RemoteNavigationEntity,
-    onRemoteNavigationChange: (RemoteNavigationEntity) -> Unit,
-    modifier: Modifier = Modifier
-) {
-    Column(
-        modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_min))
-    ) {
-        TextNormal(
-            text = stringResource(id = R.string.navigation_mode),
-            modifier = Modifier.fillMaxSize()
-        )
-
-        TextNormalSecondary(
-            text = stringResource(id = remoteNavigation.description),
-            modifier = Modifier.fillMaxSize().padding(bottom = dimensionResource(R.dimen.padding_small))
-        )
-
-        MultiChoiceSegmentedButtonRow(
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            SegmentedButton(
-                checked = remoteNavigation == RemoteNavigationEntity.D_PAD,
-                onCheckedChange = { onRemoteNavigationChange(RemoteNavigationEntity.D_PAD) },
-                shape = RoundedCornerShape(
-                    topStartPercent = 50,
-                    topEndPercent = 0,
-                    bottomEndPercent = 0,
-                    bottomStartPercent = 50,
-                )
-            ) {
-                TextNormal(text = stringResource(id = R.string.d_pad))
-            }
-
-            SegmentedButton(
-                checked = remoteNavigation == RemoteNavigationEntity.TOUCHPAD,
-                onCheckedChange = { onRemoteNavigationChange(RemoteNavigationEntity.TOUCHPAD) },
-                shape = RoundedCornerShape(
-                    topStartPercent = 0,
-                    topEndPercent = 50,
-                    bottomEndPercent = 50,
-                    bottomStartPercent = 0,
-                )
-            ) {
-                TextNormal(text = stringResource(id = R.string.touchpad))
-            }
-        }
-    }
-
-}
 
 // --- Reusable components ----
 

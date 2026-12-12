@@ -1,6 +1,5 @@
 package com.atharok.btremote.domain.repositories
 
-import com.atharok.btremote.domain.entities.RemoteNavigationEntity
 import com.atharok.btremote.domain.entities.remoteInput.PhysicalVolumeButtonAction
 import com.atharok.btremote.domain.entities.remoteInput.keyboard.DirectInputCommitTrigger
 import com.atharok.btremote.domain.entities.remoteInput.keyboard.KeyboardLanguage
@@ -50,14 +49,6 @@ interface DataStoreRepository {
     suspend fun saveUseAdvancedKeyboard(useAdvancedKeyboard: Boolean)
 
     suspend fun saveUseAdvancedKeyboardIntegrated(useAdvancedKeyboardIntegrated: Boolean)
-
-    suspend fun saveUseMinimalistRemote(useMinimalistRemote: Boolean)
-
-    suspend fun saveRemoteNavigation(remoteNavigationEntity: RemoteNavigationEntity)
-
-    suspend fun saveUseEnterForSelection(useEnterForSelection: Boolean)
-
-    suspend fun saveUseMouseNavigationByDefault(useMouseNavigationByDefault: Boolean)
 
     suspend fun savePhysicalVolumeUpButtonAction(physicalVolumeButtonAction: PhysicalVolumeButtonAction)
 
