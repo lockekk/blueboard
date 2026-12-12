@@ -8,7 +8,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -26,25 +30,48 @@ import io.github.lockekk.blueboard.ui.theme.surfaceElevationShadow
 private fun StatefulCustomButton(
     touchDown: () -> Unit,
     touchUp: () -> Unit,
-    content: @Composable (interactionSource: MutableInteractionSource) -> Unit
+    content: @Composable (interactionSource: MutableInteractionSource, onClick: () -> Unit) -> Unit
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val haptic = LocalHapticFeedback.current
+
+    // The collector below runs for as long as the button exists, so it must call
+    // the newest callbacks, not the ones from the first composition.
+    val currentTouchDown by rememberUpdatedState(touchDown)
+    val currentTouchUp by rememberUpdatedState(touchUp)
+
+    // True while a real touch press has been seen and its click is still to come.
+    var pressSeen by remember { mutableStateOf(false) }
 
     LaunchedEffect(interactionSource) {
         interactionSource.interactions.collect { interaction ->
             when (interaction) {
                 is PressInteraction.Press -> {
+                    pressSeen = true
                     haptic.performHapticFeedback(HapticFeedbackType.VirtualKey)
-                    touchDown()
+                    currentTouchDown()
                 }
-                is PressInteraction.Release -> touchUp()
-                is PressInteraction.Cancel -> touchUp()
+                is PressInteraction.Release -> currentTouchUp()
+                is PressInteraction.Cancel -> {
+                    pressSeen = false
+                    currentTouchUp()
+                }
             }
         }
     }
 
-    content(interactionSource)
+    // A touch gives a press first and the click after it, and its keypress is already sent.
+    // An accessibility click (TalkBack) gives no press, so send a whole keypress here.
+    val onClick: () -> Unit = {
+        if (pressSeen) {
+            pressSeen = false
+        } else {
+            currentTouchDown()
+            currentTouchUp()
+        }
+    }
+
+    content(interactionSource, onClick)
 }
 
 @Composable
@@ -57,16 +84,16 @@ private fun CustomButton(
     StatefulCustomButton(
         touchDown = touchDown,
         touchUp = touchUp
-    ) {
+    ) { interactionSource, onClick ->
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 .clip(shape)
                 .clipToBounds()
                 .clickable(
-                    interactionSource = it,
+                    interactionSource = interactionSource,
                     indication = LocalIndication.current,
-                    onClick = {}
+                    onClick = onClick
                 ),
             contentAlignment = Alignment.Center
         ) {
