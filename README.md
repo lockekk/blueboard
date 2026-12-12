@@ -85,6 +85,8 @@ The signed APK ends up in `src/app/build/outputs/apk/default/release/`. Copy it 
 
 Blueboard would not exist without [**BtRemote**](https://gitlab.com/Atharok/BtRemote) by **Atharok** and its contributors and translators. It began as a fork of that project: the Bluetooth HID connection and much of the early code come from their work, released as free software. Blueboard is now developed separately, with its own name, design and goals, and is **not affiliated with or endorsed by** the BtRemote project. Thank you for the foundation.
 
+The translations in the app come from BtRemote's translators. They are partial: the screens that are new in Blueboard exist in English only, so in other languages those parts show in English.
+
 ## Licence
 
 GNU General Public License v3.0. See [LICENSE](LICENSE).

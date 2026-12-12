@@ -12,7 +12,6 @@
     <string name="keyboard_english_uk">Inglês (Reino Unido)</string>
     <string name="mouse_wheel_down">Rolar para baixo</string>
     <string name="keyboard_language_info">Certifique-se que o idioma do teclado selecionado é o mesmo do dispositivo remoto.</string>
-    <string name="bluetooth_permission_denied_message">Você negou o acesso ao Bluetooth.</string>
     <string name="pairing_a_device">Emparelhando um dispositivo</string>
     <string name="theme_black_oled_info">Usa menos energia em telas OLED</string>
     <string name="pick">Selecionar</string>
@@ -26,14 +25,11 @@
     <string name="bluetooth_enabled_button">Ativar Bluetooth</string>
     <string name="devices">Dispositivos</string>
     <string name="paired_devices">Dispositivos emparelhados</string>
-    <string name="unpair_device">Desemparelhar dispositivo</string>
     <string name="available_devices">Dispositivos disponíveis</string>
     <string name="bluetooth_pairing_device_not_found">Nenhum dispositivo foi detectado.</string>
     <string name="refresh">Recarregar</string>
     <string name="connection">Conexão</string>
     <string name="bluetooth_device_disconnecting_message">Desconectando \"%1$s\"…</string>
-    <string name="bluetooth_failed_to_connect_to_device">A tentativa de conexão ao dispositivo remoto falhou.</string>
-    <string name="bluetooth_failed_try_again">Tente novamente.</string>
     <string name="remote">Controle</string>
     <string name="more">Mais</string>
     <string name="disconnect">Desconectar</string>
@@ -68,8 +64,6 @@
     <string name="right">Para a direita</string>
     <string name="play">Reproduzir</string>
     <string name="pause">Pausar</string>
-    <string name="previous">Anterior</string>
-    <string name="next">Próximo</string>
     <string name="mute">Silenciar</string>
     <string name="home">Início</string>
     <string name="back">Voltar</string>
@@ -78,9 +72,7 @@
     <string name="mouse">Mouse</string>
     <string name="mouse_click_left">Botão esquerdo</string>
     <string name="mouse_click_right">Botão direito</string>
-    <string name="mouse_click_middle">Botão do meio</string>
     <string name="mouse_wheel_up">Rolar para cima</string>
-    <string name="mouse_pad_tap">Clicar</string>
     <string name="notification_channel_name">Conexão Bluetooth de HID</string>
     <string name="connected_on">Conectado em %1$s</string>
     <string name="bluetooth_permission_message">Você precisa autorizar o acesso ao Bluetooth.</string>
@@ -90,7 +82,6 @@
     <string name="keyboard_portuguese_br">Português (Brasil)</string>
     <string name="power">Energia</string>
     <string name="space_bar">Barra de espaço</string>
-    <string name="print_screen">Print Screen</string>
     <string name="closed_captions">Legenda</string>
     <string name="menu">Menu</string>
     <string name="keyboard_greek">Grego</string>
@@ -102,10 +93,6 @@
     <string name="automatic_connect">Conexão automática</string>
     <string name="disabled_automatic_connection_message">Você deseja desativar a conexão automática?</string>
     <string name="automatic_shorten">Automático</string>
-    <string name="name_of_this_device">Nome deste dispositivo : %1$s.</string>
-    <string name="enabled_bluetooth_visibility">Visibilidade Bluetooth ativada</string>
-    <string name="open_bluetooth_settings">Abrir as configurações de Bluetooth</string>
-    <string name="done">Pronto</string>
     <string name="unknown">desconhecido</string>
     <string name="full_screen">Tela cheia</string>
     <string name="enabled_automatic_connection_message">Você gostaria de se conectar automaticamente neste dispositivo ao abrir o app?</string>

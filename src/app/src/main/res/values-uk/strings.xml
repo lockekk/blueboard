@@ -2,7 +2,6 @@
 <resources>
     <string name="unpair_device_successful">Пристрій успішно від\'єднано.</string>
     <string name="open">Відкрити</string>
-    <string name="bluetooth_permission_denied_message">Ви заборонили доступ до Bluetooth.</string>
     <string name="bluetooth_not_supported_message">На вашому пристрої не підтримується Bluetooth.</string>
     <string name="close">Закрити</string>
     <string name="error">Помилка</string>
@@ -16,7 +15,6 @@
     <string name="bluetooth_enabled_button">Увімкнути Bluetooth</string>
     <string name="devices">Пристрої</string>
     <string name="paired_devices">Спарені пристрої</string>
-    <string name="unpair_device">Від\'єднати пристрій</string>
     <string name="unpair">Від\'єднати</string>
     <string name="unpair_device_warning_message">Цей пристрій буде повністю від\'єднано від вашого пристрою. Дійсно хочете продовжити?</string>
     <string name="unpair_device_failure">Невдача! Пристрій не вдалося від\'єднати.</string>
@@ -27,8 +25,6 @@
     <string name="available_devices">Доступні пристрої</string>
     <string name="bluetooth_pairing_device_not_found">Пристроїв не виявлено.</string>
     <string name="refresh">Оновити</string>
-    <string name="name_of_this_device">Назва цього пристрою: %1$s.</string>
-    <string name="enabled_bluetooth_visibility">Увімкнена видимість Bluetooth</string>
     <string name="bluetooth_disabled_message">Необхідно увімкнути Bluetooth на вашому пристрої, щоб під\'єднатися до віддаленого пристрою.</string>
     <string name="enabled_automatic_connection_message">Хочете автоматично підключатися до цього пристрою під час запуску програми?</string>
     <string name="theme_black">Повністю чорний для темної теми</string>
@@ -36,14 +32,10 @@
     <string name="full_screen">На весь екран</string>
     <string name="mouse_pointer_speed">Швидкість вказівника</string>
     <string name="use_the_gyroscope_to_control_the_mouse">Використовувати гіроскоп для керування мишею</string>
-    <string name="open_bluetooth_settings">Відкрийте налаштування Bluetooth</string>
-    <string name="done">Готово</string>
     <string name="unknown">невідомо</string>
     <string name="connection">З\'єднання</string>
     <string name="bluetooth_device_connecting_message">Під\'єднання до пристрою \"%1$s\"…</string>
     <string name="bluetooth_device_disconnecting_message">Від\'єднання \"%1$s\"…</string>
-    <string name="bluetooth_failed_to_connect_to_device">Спроба під\'єднання до віддаленого пристрою не вдалася.</string>
-    <string name="bluetooth_failed_try_again">Будь ласка, спробуйте знову.</string>
     <string name="remote">Дистанційно</string>
     <string name="more">Детальніше</string>
     <string name="disconnect">Роз\'єднати</string>
@@ -78,9 +70,6 @@
     <string name="right">Праворуч</string>
     <string name="play">Відтворити</string>
     <string name="pause">Призупинити</string>
-    <string name="previous">Попередній</string>
-    <string name="next">Наступний</string>
-    <string name="print_screen">Знімок екрана</string>
     <string name="mute">Обезвучити</string>
     <string name="home">Головна</string>
     <string name="back">Назад</string>
@@ -93,7 +82,6 @@
     <string name="mouse_click_right">Клацніть правою</string>
     <string name="mouse_wheel_up">Проведіть вгору</string>
     <string name="mouse_wheel_down">Проведіть вниз</string>
-    <string name="mouse_pad_tap">Натисніть</string>
     <string name="notification_channel_name">З\'єднання Bluetooth HID</string>
     <string name="connected_on">Під\'єднано до %1$s</string>
     <string name="theme_dark">Темна</string>
@@ -107,7 +95,6 @@
     <string name="menu">Меню</string>
     <string name="keyboard_greek">Грецька</string>
     <string name="keyboard_bulgarian">Болгарська</string>
-    <string name="mouse_click_middle">Клацніть середньою</string>
     <string name="connected_off">Немає під\'єднаних пристроїв</string>
     <string name="keyboard_hebrew">Іврит</string>
     <string name="app_name">Blueboard</string>

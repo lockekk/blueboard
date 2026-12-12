@@ -9,14 +9,12 @@
     <string name="bluetooth_permission_not_granted">İzin verilmedi</string>
     <string name="bluetooth_permission_message">Bluetooth\'a erişime izin vermelisiniz.</string>
     <string name="bluetooth_permission_button">Yetkilendir</string>
-    <string name="bluetooth_permission_denied_message">Bluetooth erişimini reddettiniz.</string>
     <string name="activation">Aktivasyon</string>
     <string name="bluetooth_disabled_info">Bluetooth devre dışı</string>
     <string name="bluetooth_disabled_message">Uzak cihaza bağlanabilmek için cihazınızdaki Bluetooth\'un etkinleştirilmesi gerekir.</string>
     <string name="bluetooth_enabled_button">Bluetooth\'u etkinleştir</string>
     <string name="devices">Cihazlar</string>
     <string name="paired_devices">Eşleştirilmiş cihazlar</string>
-    <string name="unpair_device">Cihazın eşleştirmesini kaldır</string>
     <string name="unpair">Eşlemeyi kaldır</string>
     <string name="unpair_device_warning_message">Bu cihazın cihazınızla eşleşmesi tamamen kaldırılacaktır. Gerçekten devam etmek istiyor musun?</string>
     <string name="pairing_a_device">Cihaz eşleştirme</string>
@@ -28,8 +26,6 @@
     <string name="bluetooth_device_disconnecting_message">\"%1$s\" bağlantısı kesiliyor…</string>
     <string name="keyboard_language">Klavye dili</string>
     <string name="bluetooth_failed_to_register_app_message">Uygulamanın kaydedilmesi başarısız oldu. Lütfen arka planda başka bir Bluetooth hizmetinin çalışmadığından emin olun. Hata devam ederse, Bluetooth işleminin beklenmedik şekilde kesintiye uğramış olması mümkündür. Bu sorunu düzeltmek için lütfen cihazınızdaki Bluetooth\'u devre dışı bırakın, ardından yeniden etkinleştirin.</string>
-    <string name="bluetooth_failed_to_connect_to_device">Uzak cihaza bağlanma girişimi başarısız oldu.</string>
-    <string name="bluetooth_failed_try_again">Lütfen tekrar deneyin.</string>
     <string name="remote">Uzak</string>
     <string name="more">Daha fazla</string>
     <string name="disconnect">Bağlantıyı kes</string>
@@ -64,7 +60,6 @@
     <string name="send">Gönder</string>
     <string name="enter">Giriş</string>
     <string name="delete">Sil</string>
-    <string name="print_screen">Ekran Görüntüsü</string>
     <string name="space_bar">Boşluk</string>
     <string name="pick">Seç</string>
     <string name="up">Yukarı</string>
@@ -73,8 +68,6 @@
     <string name="right">Sağ</string>
     <string name="play">Oynat</string>
     <string name="pause">Duraklat</string>
-    <string name="previous">Önceki</string>
-    <string name="next">Sonraki</string>
     <string name="mute">Sessiz</string>
     <string name="home">Anasayfa</string>
     <string name="back">Geri</string>
@@ -86,10 +79,8 @@
     <string name="mouse">Fare</string>
     <string name="mouse_click_left">Sol tık</string>
     <string name="mouse_click_right">Sağ tık</string>
-    <string name="mouse_click_middle">Orta tık</string>
     <string name="mouse_wheel_up">Yukarı kaydırın</string>
     <string name="mouse_wheel_down">Aşağı kaydırın</string>
-    <string name="mouse_pad_tap">Dokunma</string>
     <string name="notification_channel_name">Bluetooth HID bağlantısı</string>
     <string name="connected_on">%1$s\'a bağlanıldı</string>
     <string name="app_name">Blueboard</string>
@@ -98,18 +89,14 @@
     <string name="automatic_connect">Otomatik Bağlantı</string>
     <string name="disabled_automatic_connection_message">Otomatik bağlantıyı kapamak istiyor musunuz?</string>
     <string name="automatic_shorten">Otomatik</string>
-    <string name="name_of_this_device">Bu aygıtın adı: %1$s.</string>
     <string name="full_screen">Tam ekran</string>
     <string name="keyboard_hebrew">İbranice</string>
     <string name="enabled_automatic_connection_message">Uygulama başlatılınca bu aygıta otomatikman bağlanmak istiyor musunuz?</string>
     <string name="keyboard_bulgarian">Bulgarca</string>
     <string name="unpair_device_failure">Başarısız! Cihaz ayrıştırılamadı.</string>
-    <string name="open_bluetooth_settings">Bluetooth ayarlarını açın</string>
     <string name="connected_off">Bağlı cihaz yok</string>
-    <string name="enabled_bluetooth_visibility">Etkin Bluetooth görünürlüğü</string>
     <string name="unpair_device_successful">Cihaz başarıyla ayrıştırıldı.</string>
     <string name="unknown">Bilinmiyor</string>
     <string name="use_the_gyroscope_to_control_the_mouse">Fareyi kontrol etmek için jiroskopu kullanın</string>
     <string name="open">Açık</string>
-    <string name="done">Bitti</string>
 </resources>

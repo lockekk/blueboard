@@ -10,7 +10,6 @@
     <string name="bluetooth_permission_not_granted">مجوز داده نشده است</string>
     <string name="bluetooth_permission_message">باید دسترسی به بلوتوث را مجاز کنید.</string>
     <string name="bluetooth_permission_button">مجاز کردن</string>
-    <string name="bluetooth_permission_denied_message">شما دسترسی به بلوتوث را رد کرده‌اید.</string>
     <string name="bluetooth_disabled_message">برای پیوستن به دستگاه راه دور باید بلوتوث دستگاه خود را روشن کنید.</string>
     <string name="connection">پیوستن</string>
     <string name="bluetooth_device_connecting_message">تلاش برای پیوند با دستگاه «%1$s»…</string>
@@ -20,7 +19,6 @@
     <string name="bluetooth_enabled_button">روشن کردن بلوتوث</string>
     <string name="devices">دستگاه‌ها</string>
     <string name="paired_devices">دستگاه‌های جفت‌شده</string>
-    <string name="unpair_device">جداسازی دستگاه</string>
     <string name="unpair">جداسازی</string>
     <string name="unpair_device_warning_message">این دستگاه به‌طور کامل از دستگاه شما جدا خواهد شد. آیا واقعاً می‌خواهید ادامه دهید؟</string>
     <string name="unpair_device_successful">دستگاه با موفقیت جدا شد.</string>
@@ -33,15 +31,9 @@
     <string name="available_devices">دستگاه‌های در دسترس</string>
     <string name="bluetooth_pairing_device_not_found">هیچ دستگاهی شناسایی نشد.</string>
     <string name="refresh">نوسازی</string>
-    <string name="name_of_this_device">نام این دستگاه: %1$s.</string>
-    <string name="enabled_bluetooth_visibility">دیده شدن بلوتوث روشن شد</string>
     <string name="bluetooth_disabled_info">بلوتوث خاموش است</string>
-    <string name="open_bluetooth_settings">بازکردن تنظیمات بلوتوث</string>
-    <string name="done">انجام شد</string>
     <string name="unknown">ناشناخته</string>
     <string name="bluetooth_failed_to_register_app_message">خطا در ثبت برنامه. لطفاً مطمئن شوید که هیچ خدمات بلوتوثی دیگری در پس‌زمینه اجرا نمی‌شود. اگر مشکل ادامه داشت، ممکن است فرآیند بلوتوث به‌طور پیش‌بینی نشده‌ جدا شده باشد. برای حل این مشکل، بلوتوث دستگاه خود را خاموش و دوباره روشن کنید.</string>
-    <string name="bluetooth_failed_to_connect_to_device">تلاش برای پیوند به دستگاه راه دور ناموفق بود.</string>
-    <string name="bluetooth_failed_try_again">لطفاً دوباره تلاش کنید.</string>
     <string name="remote">دستگاه راه دور</string>
     <string name="more">بیشتر</string>
     <string name="disconnect">جدا شدن</string>
@@ -85,7 +77,6 @@
     <string name="third_party_library">کتابخانه های شخص ثالث</string>
     <string name="delete">پاک‌کردن</string>
     <string name="space_bar">فاصله</string>
-    <string name="print_screen">چاپ صفحه</string>
     <string name="pick">انتخاب</string>
     <string name="up">بالا</string>
     <string name="down">پایین</string>
@@ -93,8 +84,6 @@
     <string name="right">راست</string>
     <string name="play">پخش</string>
     <string name="pause">ایست</string>
-    <string name="previous">پیشین</string>
-    <string name="next">بعدی</string>
     <string name="mute">بی‌صدا</string>
     <string name="home">خانه</string>
     <string name="back">بازگشت</string>
@@ -106,10 +95,8 @@
     <string name="mouse">موشواره</string>
     <string name="mouse_click_left">کلیک چپ</string>
     <string name="mouse_click_right">کلیک راست</string>
-    <string name="mouse_click_middle">کلیک وسط</string>
     <string name="mouse_wheel_up">پیمایش به بالا</string>
     <string name="mouse_wheel_down">پیمایش به پایین</string>
-    <string name="mouse_pad_tap">ضربه</string>
     <string name="notification_channel_name">پیوند HID بلوتوث</string>
     <string name="connected_on">پیوسته به %1$s</string>
     <string name="connected_off">به هیچ دستگاهی نپیوستید</string>

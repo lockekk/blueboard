@@ -14,13 +14,11 @@
     <string name="bluetooth_permission_not_granted">Juiste recht niet verleend</string>
     <string name="bluetooth_permission_message">Geef de app toegang tot bluetooth.</string>
     <string name="bluetooth_permission_button">Goedkeuren</string>
-    <string name="bluetooth_permission_denied_message">Je hebt bluetoothtoegang geweigerd.</string>
     <string name="activation">Inschakelen</string>
     <string name="bluetooth_disabled_info">Bluetooth is uitgeschakeld</string>
     <string name="bluetooth_enabled_button">Bluetooth inschakelen</string>
     <string name="devices">Apparaten</string>
     <string name="paired_devices">Gekoppelde apparaten</string>
-    <string name="unpair_device">Apparaat ontkoppelen</string>
     <string name="unpair">Ontkoppelen</string>
     <string name="pairing_a_device">Apparaat koppelen</string>
     <string name="available_devices">Beschikbare apparaten</string>
@@ -29,8 +27,6 @@
     <string name="connection">Verbinding</string>
     <string name="bluetooth_device_connecting_message">Bezig met verbinden met “%1$s”…</string>
     <string name="bluetooth_device_disconnecting_message">Bezig met verbreken van verbinding met “%1$s”…</string>
-    <string name="bluetooth_failed_to_connect_to_device">Er kan geen verbinding worden gemaakt met het apparaat.</string>
-    <string name="bluetooth_failed_try_again">Probeer het opnieuw.</string>
     <string name="remote">Extern apparaat</string>
     <string name="more">Meer</string>
     <string name="disconnect">Verbinding verbreken</string>
@@ -71,8 +67,6 @@
     <string name="right">Naar rechts</string>
     <string name="play">Afspelen</string>
     <string name="pause">Pauzeren</string>
-    <string name="previous">Vorige</string>
-    <string name="next">Volgende</string>
     <string name="mute">Dempen</string>
     <string name="home">Startscherm</string>
     <string name="back">Terug</string>
@@ -80,17 +74,14 @@
     <string name="mouse">Muis</string>
     <string name="mouse_click_left">Linksklikken</string>
     <string name="mouse_click_right">Rechtsklikken</string>
-    <string name="mouse_click_middle">Middelklikken</string>
     <string name="mouse_wheel_up">Omhoog vegen</string>
     <string name="mouse_wheel_down">Omlaag vegen</string>
-    <string name="mouse_pad_tap">Drukken</string>
     <string name="connected_on">Verbonden met “%1$s”</string>
     <string name="unpair_device_warning_message">Hierdoor wordt het apparaat ontkoppeld. Weet je zeker dat je wilt doorgaan?</string>
     <string name="keyboard_portuguese_br">Braziliaans</string>
     <string name="bluetooth_failed_to_register_app_message">De appdienst kan niet worden gestart. Zorg ervoor dat bluetooth op de achtergrond actief is. Als de foutmelding blijft verschijnen, dan kan het zijn dat het bluetoothproces onverwacht onderbroken is. Schakel in dat geval bluetooth uit en weer in.</string>
     <string name="power">Energie</string>
     <string name="space_bar">Spatiebalk</string>
-    <string name="print_screen">PrintScreen</string>
     <string name="menu">Menu</string>
     <string name="closed_captions">Ondertiteling</string>
     <string name="keyboard_greek">Grieks</string>
@@ -101,7 +92,6 @@
     <string name="automatic_connect">Automatisch verbinden</string>
     <string name="disabled_automatic_connection_message">Wil je automatisch verbinden uitschakelen?</string>
     <string name="automatic_shorten">Automatisch</string>
-    <string name="name_of_this_device">Naam van dit apparaat: %1$s.</string>
     <string name="unpair_device_successful">Het apparaat is ontkoppeld.</string>
     <string name="enabled_automatic_connection_message">Wil je automatisch verbinding maken met dit apparaat na het openen van de app?</string>
     <string name="open">Openen</string>

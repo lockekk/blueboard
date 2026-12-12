@@ -96,7 +96,6 @@ class BluetoothHidService : Service() {
             setSmallIcon(R.drawable.notification_icon)
             setContentTitle(getString(R.string.connected_off))
             setOngoing(true)
-            //.setContentIntent(createOpenApplicationPendingIntent())
             setStyle(NotificationCompat.DecoratedCustomViewStyle())
             addAction(
                 NotificationCompat.Action.Builder(
@@ -115,7 +114,6 @@ class BluetoothHidService : Service() {
             setSmallIcon(R.drawable.notification_icon)
             setContentTitle(getString(R.string.connected_on, deviceName))
             setOngoing(true)
-            //setContentIntent(createOpenApplicationPendingIntent())
             setStyle(NotificationCompat.DecoratedCustomViewStyle())
             addAction(
                 NotificationCompat.Action.Builder(

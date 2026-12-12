@@ -5,10 +5,8 @@
     <string name="mouse">Maus</string>
     <string name="mouse_click_left">Linksklick</string>
     <string name="mouse_click_right">Rechtsklick</string>
-    <string name="mouse_click_middle">Mittelklick</string>
     <string name="mouse_wheel_up">Nach oben wischen</string>
     <string name="mouse_wheel_down">Nach unten wischen</string>
-    <string name="mouse_pad_tap">Tippen</string>
     <string name="notification_channel_name">Bluetooth-HID-Verbindung</string>
     <string name="connected_on">Verbunden mit %1$s</string>
     <string name="close">Schließen</string>
@@ -19,14 +17,12 @@
     <string name="bluetooth_permission_not_granted">Berechtigung nicht erteilt</string>
     <string name="bluetooth_permission_message">Du musst den Zugriff auf Bluetooth autorisieren.</string>
     <string name="bluetooth_permission_button">Autorisieren</string>
-    <string name="bluetooth_permission_denied_message">Du hast den Bluetooth-Zugriff verweigert.</string>
     <string name="activation">Aktivierung</string>
     <string name="bluetooth_disabled_info">Bluetooth deaktiviert</string>
     <string name="bluetooth_disabled_message">Bluetooth muss auf deinem Gerät aktiviert sein, um eine Verbindung mit dem entfernten Gerät herstellen zu können.</string>
     <string name="bluetooth_enabled_button">Bluetooth aktivieren</string>
     <string name="devices">Geräte</string>
     <string name="paired_devices">Gekoppelte Geräte</string>
-    <string name="unpair_device">Gerät entkoppeln</string>
     <string name="pairing_a_device">Ein Gerät koppeln</string>
     <string name="available_devices">Verfügbare Geräte</string>
     <string name="bluetooth_pairing_device_not_found">Es wurde kein Gerät gefunden.</string>
@@ -68,13 +64,10 @@
     <string name="down">Herunter</string>
     <string name="play">Wiedergabe</string>
     <string name="pause">Pause</string>
-    <string name="previous">Vorher</string>
-    <string name="next">Weiter</string>
     <string name="mute">Stummschalten</string>
     <string name="home">Zuhause</string>
     <string name="back">Zurück</string>
     <string name="app_name">Blueboard</string>
-    <string name="bluetooth_failed_try_again">Bitte versuche es noch einmal.</string>
     <string name="theme_black_oled_info">Verbraucht weniger Energie auf OLED-Bildschirmen</string>
     <string name="third_party_library">Bibliotheken von Drittanbietern</string>
     <string name="keyboard_language_info">Stelle sicher, dass die ausgewählte Tastatursprache mit der auf dem entfernten Gerät konfigurierten Sprache übereinstimmt.</string>
@@ -82,7 +75,6 @@
     <string name="remote">Gegenstelle</string>
     <string name="pick">Auswählen</string>
     <string name="bluetooth_device_connecting_message">Verbinde zum „%1$s“-Gerät…</string>
-    <string name="bluetooth_failed_to_connect_to_device">Der Versuch, zur Gegenstelle zu verbinden, ist fehlgeschlagen.</string>
     <string name="bluetooth_failed_to_register_app_message">Fehlschlag beim registrieren der Anwendung. Bitte sicherstellen, dass kein andere Bluetooth-Dienst im Hintergrund läuft. Es ist möglich, dass der Bluetooth-Prozess unerwartet unterbrochen wurde, falls der Fehler bestehen bleibt. Um dieses Problem zu lösen, Bluetooth auf dem Gerät deaktivieren und wieder aktivieren.</string>
     <string name="unpair">Entkoppeln</string>
     <string name="keyboard_portuguese">Portugiesisch</string>
@@ -90,7 +82,6 @@
     <string name="unpair_device_warning_message">Dieses Gerät wird vollständig von deinem Gerät entkoppelt werden. Willst du wirklich fortsetzen?</string>
     <string name="power">Power</string>
     <string name="space_bar">Leertaste</string>
-    <string name="print_screen">Druck</string>
     <string name="menu">Menü</string>
     <string name="closed_captions">Untertitel</string>
     <string name="use_the_gyroscope_to_control_the_mouse">Gyroskop nutzen um die Maus zu konrollieren</string>
@@ -101,10 +92,6 @@
     <string name="automatic_connect">Automatische Verbindung</string>
     <string name="disabled_automatic_connection_message">Willst du die automatische Verbindung deaktivieren?</string>
     <string name="automatic_shorten">Auto</string>
-    <string name="name_of_this_device">Name dieses Geräts: %1$s.</string>
-    <string name="enabled_bluetooth_visibility">Bluetooth-Sichtbarkeit aktiviert</string>
-    <string name="open_bluetooth_settings">Öffne die Bluetooth-Einstellungen</string>
-    <string name="done">Fertig</string>
     <string name="full_screen">Vollbild</string>
     <string name="unknown">unbekannt</string>
     <string name="enabled_automatic_connection_message">Willst du mit diesem Gerät automatisch eine Verbindung beim App-Start herstellen?</string>

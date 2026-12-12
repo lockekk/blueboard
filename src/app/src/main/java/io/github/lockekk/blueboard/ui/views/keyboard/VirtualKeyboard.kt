@@ -1,5 +1,6 @@
 package io.github.lockekk.blueboard.ui.views.keyboard
 
+import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
@@ -61,6 +62,7 @@ import androidx.compose.ui.input.key.isMetaPressed
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.key.utf16CodePoint
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
@@ -113,6 +115,7 @@ fun VirtualKeyboardModalBottomSheet(
         windowInsets = WindowInsets.ime,
         modifier = modifier
     ) {
+        val context = LocalContext.current
         val focusRequester = remember { FocusRequester() }
         var showHistory by remember { mutableStateOf(false) }
 
@@ -200,13 +203,20 @@ fun VirtualKeyboardModalBottomSheet(
                 }
                 // Only keep what the layout can type, so the box never shows text the remote lacks.
                 val typed = StringBuilder(newText.substring(0, common))
+                var skipped = false
                 for (i in common until newText.length) {
                     val report = virtualKeyboardLayout.getKeyboardKey(newText[i])
-                    if (report.contentEquals(REMOTE_INPUT_NONE)) continue
+                    if (report.contentEquals(REMOTE_INPUT_NONE)) {
+                        skipped = true
+                        continue
+                    }
                     tapKey(report)
                     typed.append(newText[i])
                 }
                 state.onDirectInput(typed.toString())
+                if (skipped) {
+                    Toast.makeText(context, R.string.direct_input_unsupported_characters, Toast.LENGTH_SHORT).show()
+                }
             },
             onDirectEnter = {
                 tapKey(RemoteButtonProperties.KeyboardEnterButton.input)

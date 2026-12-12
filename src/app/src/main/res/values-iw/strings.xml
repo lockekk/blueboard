@@ -9,14 +9,12 @@
     <string name="bluetooth_permission_not_granted">הרשאה לא ניתנה</string>
     <string name="bluetooth_permission_message">את/ה מוכרח/ה לאשר גישה ל-Bluetooth.</string>
     <string name="bluetooth_permission_button">לאשר</string>
-    <string name="bluetooth_permission_denied_message">את/ה דחית גישת Bluetooth.</string>
     <string name="activation">הפעלה</string>
     <string name="bluetooth_disabled_info">Bluetooth מושבת</string>
     <string name="bluetooth_disabled_message">ה-Bluetooth במכשיר שלך חייב להיות מאופשר כדי להתחבר למכשיר המרוחק.</string>
     <string name="bluetooth_enabled_button">אפשר Bluetooth</string>
     <string name="devices">מכשירים</string>
     <string name="paired_devices">מכשירים משויכים</string>
-    <string name="unpair_device">בטל שיוך מכשיר</string>
     <string name="unpair">בטל שיוך</string>
     <string name="unpair_device_warning_message">שיוך מכשיר זה יבוטל לחלוטין מהמכשיר שלך. האם את/ה באמת רוצה להמשיך?</string>
     <string name="pairing_a_device">משייך מכשיר</string>
@@ -27,8 +25,6 @@
     <string name="bluetooth_device_connecting_message">מתחבר למכשיר \"%1$s\"…</string>
     <string name="bluetooth_device_disconnecting_message">מנתק \"%1$s\"…</string>
     <string name="bluetooth_failed_to_register_app_message">הרשמת היישום כשלה. נא לוודא שאין שירות Bluetooth אחר שרץ ברקע. אם השגיאה נמשכת, זה אפשרי שתהליך ה-Bluetooth נקטע באופן בלתי צפוי. כדי לתקן בעיה זו, נא להשבית את ה-Bluetooth במכשיר שלך, ואז לאפשר אותו מחדש.</string>
-    <string name="bluetooth_failed_to_connect_to_device">הניסיון להתחבר למכשיר המרוחק נכשל.</string>
-    <string name="bluetooth_failed_try_again">נא לנסות שוב.</string>
     <string name="remote">שלט</string>
     <string name="more">עוד</string>
     <string name="disconnect">התנתק</string>
@@ -70,7 +66,6 @@
     <string name="enter">הזן</string>
     <string name="delete">מחק</string>
     <string name="space_bar">מקש רווח</string>
-    <string name="print_screen">הדפס מסך</string>
     <string name="pick">בחר</string>
     <string name="up">למעלה</string>
     <string name="down">למטה</string>
@@ -78,8 +73,6 @@
     <string name="right">ימינה</string>
     <string name="play">נגן</string>
     <string name="pause">הפסק</string>
-    <string name="previous">הקודם</string>
-    <string name="next">הבא</string>
     <string name="mute">השתק</string>
     <string name="home">בית</string>
     <string name="back">חזרה</string>
@@ -91,10 +84,8 @@
     <string name="mouse">עכבר</string>
     <string name="mouse_click_left">לחיצה שמאלית</string>
     <string name="mouse_click_right">לחיצה ימנית</string>
-    <string name="mouse_click_middle">לחיצה אמצעית</string>
     <string name="mouse_wheel_up">החלקה למעלה</string>
     <string name="mouse_wheel_down">החלקה למטה</string>
-    <string name="mouse_pad_tap">הקשה</string>
     <string name="notification_channel_name">חיבור Bluetooth HID</string>
     <string name="connected_on">מחובר ב-%1$s</string>
     <string name="unpair_device_successful">המכשיר נותק בהצלחה.</string>
@@ -103,13 +94,9 @@
     <string name="enabled_automatic_connection_message">את/ה רוצה להתחבר אוטומטית למכשיר הזה בהפעלת היישום?</string>
     <string name="disabled_automatic_connection_message">את/ה רוצה להשבית את החיבור האוטומטי?</string>
     <string name="automatic_shorten">אוטומטי</string>
-    <string name="name_of_this_device">שם המכשיר הזה : %1$s.</string>
-    <string name="enabled_bluetooth_visibility">נראות Bluetooth מאופשרת</string>
-    <string name="open_bluetooth_settings">פתחו את ההגדרות Bluetooth</string>
     <string name="unknown">לא ידוע</string>
     <string name="full_screen">מסך מלא</string>
     <string name="keyboard_bulgarian">בולגרית</string>
-    <string name="done">סיום</string>
     <string name="connected_off">אין מכשירים מחוברים</string>
     <string name="open">פתח</string>
     <string name="keyboard_ukrainian">אוקראינית</string>

@@ -7,8 +7,6 @@
     <string name="left">Kaliwa</string>
     <string name="play">I-play</string>
     <string name="pause">I-pause</string>
-    <string name="previous">Nakaraan</string>
-    <string name="next">Susunod</string>
     <string name="mute">I-mute</string>
     <string name="home">Home</string>
     <string name="back">Bumalik</string>
@@ -17,13 +15,9 @@
     <string name="mouse">Mouse</string>
     <string name="mouse_click_left">Mag-click sa kaliwa</string>
     <string name="mouse_click_right">Mag-click sa kanan</string>
-    <string name="mouse_click_middle">Mag-click sa gitna</string>
     <string name="mouse_wheel_down">Mag-swipe pababa</string>
-    <string name="mouse_pad_tap">I-tap</string>
-    <string name="bluetooth_permission_denied_message">Tinanggihan mo ang access sa Bluetooth.</string>
     <string name="activation">Pag-activate</string>
     <string name="bluetooth_disabled_info">Naka-disable ang Bluetooth</string>
-    <string name="unpair_device">I-unpair ang device</string>
     <string name="keyboard_language_info">Siguraduhin na ang piniling wika ng keyboard ay tumutugma sa naka-configure sa remote device.</string>
     <string name="right">Kanan</string>
     <string name="bluetooth_disabled_message">Kailangang naka-enable ang Bluetooth sa iyong device upang kumonekta sa remote device.</string>
@@ -48,8 +42,6 @@
     <string name="refresh">I-refresh</string>
     <string name="connection">Pagkonekta</string>
     <string name="bluetooth_device_disconnecting_message">Dinidiskonekta ang \"%1$s\"…</string>
-    <string name="bluetooth_failed_to_connect_to_device">Nabigo ang pagsubok sa pagkonekta sa remote device.</string>
-    <string name="bluetooth_failed_try_again">Mangyaring subukan muli.</string>
     <string name="remote">Remote</string>
     <string name="more">Higit pa</string>
     <string name="disconnect">Idiskonekta</string>
@@ -90,7 +82,6 @@
     <string name="keyboard_portuguese_br">Portuguese (Brazil)</string>
     <string name="power">Power</string>
     <string name="space_bar">Space Bar</string>
-    <string name="print_screen">Print Screen</string>
     <string name="closed_captions">Mga closed caption</string>
     <string name="menu">Menu</string>
     <string name="keyboard_turkish">Turkish</string>
@@ -103,10 +94,6 @@
     <string name="enabled_automatic_connection_message">Gusto mo bang awtomatikong kumonekta sa device na ito sa app startup?</string>
     <string name="disabled_automatic_connection_message">Gusto mo bang i-disable ang awtomatikong pagkonekta?</string>
     <string name="automatic_shorten">Awto</string>
-    <string name="name_of_this_device">Pangalan ng device na ito: %1$s.</string>
-    <string name="enabled_bluetooth_visibility">Na-enable ang Bluetooth visibility</string>
-    <string name="open_bluetooth_settings">Buksan ang mga setting ng Bluetooth</string>
-    <string name="done">Tapos na</string>
     <string name="unknown">hindi alam</string>
     <string name="full_screen">Full screen</string>
     <string name="keyboard_bulgarian">Bulgarian</string>

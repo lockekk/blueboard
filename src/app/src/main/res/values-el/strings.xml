@@ -19,7 +19,6 @@
     <string name="bluetooth_permission_not_granted">Η άδεια απορρίφθηκε</string>
     <string name="bluetooth_permission_message">Πρέπει να δώσετε πρόσβαση στο Bluetooth.</string>
     <string name="bluetooth_permission_button">Πρόσβαση</string>
-    <string name="bluetooth_permission_denied_message">Απορρίψατε την πρόσβαση στο Bluetooth.</string>
     <!-- Bluetooth Activation -->
     <string name="activation">Ενεργοποίηση</string>
     <string name="bluetooth_disabled_info">Το Bluetooth είναι ανενεργό</string>
@@ -28,7 +27,6 @@
     <!-- Bluetooth Bonded Devices -->
     <string name="devices">Συσκευές</string>
     <string name="paired_devices">Συζευγμένες συσκευές</string>
-    <string name="unpair_device">Αποσύζευξη συσκευής</string>
     <string name="unpair">Αποσύζευξη</string>
     <string name="unpair_device_warning_message">Αυτή η συσκευή θα αποσυνδεθεί πλήρως από τη συσκευή σας. Θέλετε πραγματικά να συνεχίσετε;</string>
     <!-- Bluetooth Pairing -->
@@ -41,8 +39,6 @@
     <string name="bluetooth_device_connecting_message">Σύνδεση στη \"%1$s\" συσκευή…</string>
     <string name="bluetooth_device_disconnecting_message">Αποσύνδεση \"%1$s\"…</string>
     <string name="bluetooth_failed_to_register_app_message">Αποτυχία εγγραφής της εφαρμογής. Βεβαιωθείτε ότι καμία άλλη υπηρεσία Bluetooth δεν εκτελείται στο παρασκήνιο. Εάν το σφάλμα παραμένει, είναι πιθανό η διαδικασία Bluetooth να διακόπηκε απροσδόκητα. Για να διορθώσετε αυτό το πρόβλημα, απενεργοποιήστε το Bluetooth στη συσκευή σας και, στη συνέχεια, ενεργοποιήστε το ξανά.</string>
-    <string name="bluetooth_failed_to_connect_to_device">Η προσπάθεια σύνδεσης με την απομακρυσμένη συσκευή απέτυχε.</string>
-    <string name="bluetooth_failed_try_again">Προσπαθείστε ξανά.</string>
     <!-- Remote Screen -->
     <string name="remote">Χειριστήριο</string>
     <string name="more">Περισσότερα</string>
@@ -86,7 +82,6 @@
     <string name="enter">Enter</string>
     <string name="delete">Delete</string>
     <string name="space_bar">Πλήκτρο Space Bar</string>
-    <string name="print_screen">Πλήκτρο Print Screen</string>
     <!-- Remote button description -->
     <string name="pick">Επιλογή</string>
     <string name="up">Πάνω</string>
@@ -95,8 +90,6 @@
     <string name="right">Δεξιά</string>
     <string name="play">Αναπαραγωγή</string>
     <string name="pause">Παύση</string>
-    <string name="previous">Προηγούμενο</string>
-    <string name="next">Επόμενο</string>
     <string name="mute">Σίγαση</string>
     <string name="home">Αρχική</string>
     <string name="back">Πίσω</string>
@@ -109,10 +102,8 @@
     <string name="mouse">Ποντίκι</string>
     <string name="mouse_click_left">Αριστερό κλικ</string>
     <string name="mouse_click_right">Δεξί κλικ</string>
-    <string name="mouse_click_middle">Μεσαίο κλικ</string>
     <string name="mouse_wheel_up">Σύρσιμο επάνω</string>
     <string name="mouse_wheel_down">Σύρσιμο κάτω</string>
-    <string name="mouse_pad_tap">Πάτημα</string>
     <!-- Notification -->
     <string name="notification_channel_name">Σύνδεση Bluetooth HID</string>
     <string name="connected_on">Συνδέθηκε στο %1$s</string>
@@ -120,10 +111,6 @@
     <string name="automatic_connect">Αυτόματη Σύνδεση</string>
     <string name="disabled_automatic_connection_message">Θέλετε να απενεργοποιήσετε την αυτόματη σύνδεση;</string>
     <string name="automatic_shorten">Αυτόματα</string>
-    <string name="name_of_this_device">Όνομα αυτής της συσκευής : %1$s.</string>
-    <string name="enabled_bluetooth_visibility">Ενεργή ορατότητα Bluetooth</string>
-    <string name="open_bluetooth_settings">Άνοιγμα ρυθμίσεων Bluetooth</string>
-    <string name="done">Ολοκληρώθηκε</string>
     <string name="unknown">άγνωστο</string>
     <string name="full_screen">Πλήρης οθόνη</string>
     <string name="unpair_device_successful">Η συσκευή έχει αποσυνδεθεί επιτυχώς.</string>

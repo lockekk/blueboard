@@ -20,7 +20,6 @@
     <string name="bluetooth_permission_not_granted">Permission non accordée</string>
     <string name="bluetooth_permission_message">Vous devez autoriser l\'accès au Bluetooth.</string>
     <string name="bluetooth_permission_button">Autoriser</string>
-    <string name="bluetooth_permission_denied_message">Vous avez refusé l\'accès au Bluetooth.</string>
     <!-- Bluetooth Activation -->
     <string name="activation">Activation</string>
     <string name="bluetooth_disabled_info">Bluetooth désactivé</string>
@@ -29,7 +28,6 @@
     <!-- Bluetooth Bonded Devices -->
     <string name="devices">Appareils</string>
     <string name="paired_devices">Appareils enregistrés</string>
-    <string name="unpair_device">Dissocier l\'appareil</string>
     <string name="unpair">Dissocier</string>
     <string name="unpair_device_warning_message">Ce périphérique sera complètement dissocié de votre appareil. Voulez-vous vraiment continuer ?</string>
     <string name="unpair_device_successful">L\'appareil a été correctement dissocié.</string>
@@ -47,10 +45,6 @@
     <string name="available_devices">Appareils disponibles</string>
     <string name="bluetooth_pairing_device_not_found">Aucun appareil n\'a été détecté.</string>
     <string name="refresh">Actualiser</string>
-    <string name="name_of_this_device">Nom de cet appareil : %1$s</string>
-    <string name="enabled_bluetooth_visibility">Activer la visibilité Bluetooth</string>
-    <string name="open_bluetooth_settings">Ouvrir les paramètres Bluetooth</string>
-    <string name="done">Terminé</string>
     <string name="unknown">inconnu</string>
     <!-- Enter Bluetooth address manually -->
     <!-- Bluetooth Connecting -->
@@ -58,8 +52,6 @@
     <string name="bluetooth_device_connecting_message">Connexion au périphérique \"%1$s\"…</string>
     <string name="bluetooth_device_disconnecting_message">Déconnexion de \"%1$s\"…</string>
     <string name="bluetooth_failed_to_register_app_message">Échec lors de l\'enregistrement de l\'application. Veuillez vérifier qu\'aucun autre service Bluetooth ne fonctionne en arrière-plan. Si l\'erreur persiste, il est possible que le processus Bluetooth ait été interrompu de manière inattendue. Pour corriger ce problème, veuillez désactiver le Bluetooth de votre appareil, puis réactivez-le.</string>
-    <string name="bluetooth_failed_to_connect_to_device">La tentative de connexion à l\'appareil distant a échoué.</string>
-    <string name="bluetooth_failed_try_again">Veuillez réessayer.</string>
     <!-- Remote Screen -->
     <string name="remote">Télécommande</string>
     <string name="more">Plus</string>
@@ -117,7 +109,6 @@
     <string name="delete">Supprimer</string>
     <string name="keyboard_tab">Tab</string>
     <string name="space_bar">Barre espace</string>
-    <string name="print_screen">Impression d\'écran</string>
     <string name="page_up">Page Up</string>
     <string name="page_down">Page Down</string>
     <!-- Remote button description -->
@@ -131,8 +122,6 @@
     <string name="pause">Pause</string>
     <string name="stop">Stop</string>
     <string name="repeat">Répéter</string>
-    <string name="previous">Précédent</string>
-    <string name="next">Suivant</string>
     <string name="previous_track">Piste précédente</string>
     <string name="next_track">Piste suivante</string>
     <string name="rewind">Reculer</string>
@@ -158,10 +147,8 @@
     <string name="mouse">Souris</string>
     <string name="mouse_click_left">Clique gauche</string>
     <string name="mouse_click_right">Clique droit</string>
-    <string name="mouse_click_middle">Clique milieu</string>
     <string name="mouse_wheel_up">Glisser vers le haut</string>
     <string name="mouse_wheel_down">Glisser vers le bas</string>
-    <string name="mouse_pad_tap">Tap</string>
     <!-- Notification -->
     <string name="notification_channel_name">Connexion Bluetooth HID</string>
     <string name="connected_on">Connecté sur %1$s</string>

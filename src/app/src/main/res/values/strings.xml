@@ -22,7 +22,6 @@
     <string name="bluetooth_permission_not_granted">Permission not granted</string>
     <string name="bluetooth_permission_message">You must authorize access to Bluetooth.</string>
     <string name="bluetooth_permission_button">Authorize</string>
-    <string name="bluetooth_permission_denied_message">You\'ve denied Bluetooth access.</string>
 
     <!-- Bluetooth Activation -->
     <string name="activation">Activation</string>
@@ -33,7 +32,6 @@
     <!-- Bluetooth Bonded Devices -->
     <string name="devices">Devices</string>
     <string name="paired_devices">Paired devices</string>
-    <string name="unpair_device">Unpair device</string>
     <string name="unpair">Unpair</string>
     <string name="unpair_device_warning_message">This device will be completely unpaired from your device. Do you really want to continue?</string>
     <string name="unpair_device_successful">The device has been successfully dissociated.</string>
@@ -53,10 +51,6 @@
     <string name="bluetooth_pairing_device_not_found">No device has been detected.</string>
     <string name="refresh">Refresh</string>
 
-    <string name="name_of_this_device">Name of this device : %1$s.</string>
-    <string name="enabled_bluetooth_visibility">Enabled Bluetooth visibility</string>
-    <string name="open_bluetooth_settings">Open the Bluetooth settings</string>
-    <string name="done">Done</string>
     <string name="unknown">unknown</string>
 
     <!-- Enter Bluetooth address manually -->
@@ -66,8 +60,6 @@
     <string name="bluetooth_device_connecting_message">Connecting to \"%1$s\" device…</string>
     <string name="bluetooth_device_disconnecting_message">Disconnecting \"%1$s\"…</string>
     <string name="bluetooth_failed_to_register_app_message">Failure to register the application. Please ensure that no other Bluetooth service is running in the background. If the error persists, it\'s possible that the Bluetooth process was unexpectedly interrupted. To fix this issue, please disable the Bluetooth on your device, then re-enable it.</string>
-    <string name="bluetooth_failed_to_connect_to_device">The attempt to connect to the remote device failed.</string>
-    <string name="bluetooth_failed_try_again">Please try again.</string>
 
     <!-- Remote Screen -->
     <string name="remote">Remote</string>
@@ -162,6 +154,7 @@
     <string name="shortcut_page_down">Page down</string>
     <string name="shortcut_top">Top</string>
     <string name="shortcut_bottom">Bottom</string>
+    <string name="direct_input_unsupported_characters">Some characters can\'t be typed with the keyboard layout you chose.</string>
     <string name="keyboard_more_keys">More keys</string>
     <string name="control_home">Home</string>
     <string name="control_apps">Apps</string>
@@ -180,7 +173,6 @@
     <string name="delete">Delete</string>
     <string name="keyboard_tab">Tab</string>
     <string name="space_bar">Space Bar</string>
-    <string name="print_screen">Print Screen</string>
     <string name="page_up">Page Up</string>
     <string name="page_down">Page Down</string>
 
@@ -195,8 +187,6 @@
     <string name="pause">Pause</string>
     <string name="stop">Stop</string>
     <string name="repeat">Repeat</string>
-    <string name="previous">Previous</string>
-    <string name="next">Next</string>
     <string name="previous_track">Previous Track</string>
     <string name="next_track">Next Track</string>
     <string name="rewind">Rewind</string>
@@ -223,10 +213,8 @@
     <string name="mouse">Mouse</string>
     <string name="mouse_click_left">Click left</string>
     <string name="mouse_click_right">Click right</string>
-    <string name="mouse_click_middle">Click middle</string>
     <string name="mouse_wheel_up">Swipe up</string>
     <string name="mouse_wheel_down">Swipe down</string>
-    <string name="mouse_pad_tap">Tap</string>
 
     <!-- Notification -->
     <string name="notification_channel_name">Bluetooth HID connection</string>
@@ -234,16 +222,7 @@
     <string name="connected_off">No devices connected</string>
 
     <!-- Help messages -->
-    <string name="help_info_hid_service_not_initialized_message">The HID service has not been initialized. Please consult the help section.</string>
-
-
-
-
-
-
-    <!-- No translatable -->
-
-    <string name="empty" translatable="false" />
+    <string name="help_info_hid_service_not_initialized_message">The HID service has not started. Close the app and open it again, or turn Bluetooth off and on.</string>
 
     <!-- Third Library -->
 

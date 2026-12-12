@@ -9,7 +9,6 @@
         If the text exceeds 11 characters, it's not a problem, but it may not display entirely in all launchers.
     -->
     <string name="app_name">Blueboard</string>
-    <string name="bluetooth_permission_denied_message">您已拒绝蓝牙访问。</string>
     <string name="activation">激活</string>
     <string name="bluetooth_disabled_message">必须启用设备上的蓝牙才能连接到远程设备。</string>
     <string name="bluetooth_enabled_button">启用蓝牙</string>
@@ -30,7 +29,6 @@
     <string name="mouse">鼠标</string>
     <string name="mouse_wheel_up">向上滚动</string>
     <string name="bluetooth_failed_to_register_app_message">未能注册应用程序。请确保后台没有其他蓝牙服务正在运行。如果错误仍然存在，则可能是蓝牙进程意外中断。要解决此问题，请禁用设备上的蓝牙，然后重新启用它。</string>
-    <string name="bluetooth_failed_try_again">请重试。</string>
     <string name="remote">遥控</string>
     <string name="more">更多</string>
     <string name="disconnect">断开连接</string>
@@ -69,21 +67,16 @@
     <string name="right">右</string>
     <string name="play">播放</string>
     <string name="pause">暂停</string>
-    <string name="previous">上一个</string>
-    <string name="next">下一个</string>
     <string name="mute">静音</string>
     <string name="home">主页</string>
     <string name="back">返回</string>
-    <string name="mouse_pad_tap">点按</string>
     <string name="notification_channel_name">蓝牙 HID 连接</string>
     <string name="connected_on">已连接 %1$s</string>
     <string name="keyboard_language_info">确保所选键盘语言与远程设备上配置的键盘语言相匹配。</string>
     <string name="mouse_click_right">单击右键</string>
-    <string name="mouse_click_middle">单击中键</string>
     <string name="connection">连接</string>
     <string name="next_channel">下一个频道</string>
     <string name="bluetooth_device_connecting_message">正在连接到“%1$s”设备…</string>
-    <string name="bluetooth_failed_to_connect_to_device">尝试连接到远程设备失败。</string>
     <string name="previous_channel">上一个频道</string>
     <string name="mouse_click_left">单击左键</string>
     <string name="bluetooth_device_disconnecting_message">正在断开“%1$s”…</string>
@@ -94,11 +87,9 @@
     <string name="keyboard_portuguese">葡萄牙语</string>
     <string name="keyboard_portuguese_br">葡萄牙语（巴西）</string>
     <string name="retry">重试</string>
-    <string name="unpair_device">取消设备配对</string>
     <string name="keyboard_polish">波兰语</string>
     <string name="power">电源</string>
     <string name="space_bar">空格键</string>
-    <string name="print_screen">PrtSc</string>
     <string name="menu">菜单</string>
     <string name="closed_captions">隐藏式字幕</string>
     <string name="keyboard_greek">希腊语</string>
@@ -109,11 +100,7 @@
     <string name="enabled_automatic_connection_message">是否要在应用启动时自动连接到此设备？</string>
     <string name="disabled_automatic_connection_message">是否要禁用自动连接？</string>
     <string name="automatic_shorten">自动</string>
-    <string name="enabled_bluetooth_visibility">已启用蓝牙可见性</string>
-    <string name="open_bluetooth_settings">打开蓝牙设置</string>
-    <string name="done">完成</string>
     <string name="unknown">未知</string>
-    <string name="name_of_this_device">此设备的名称：%1$s。</string>
     <string name="unpair_device_successful">设备已成功取消配对。</string>
     <string name="unpair_device_failure">失败 ！设备无法取消配对。</string>
     <string name="full_screen">全屏</string>
