@@ -46,7 +46,6 @@ fun AppNavHost(
     bluetoothActivationScreen: @Composable () -> Unit,
     deviceSelectionScreen: @Composable () -> Unit,
     deviceDiscoveryScreen: @Composable () -> Unit,
-    distantDevicePairScreen: @Composable () -> Unit,
     remoteScreen: @Composable () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -114,16 +113,6 @@ fun AppNavHost(
             popExitTransition = popExitTransition
         ) {
             deviceDiscoveryScreen()
-        }
-
-        composable(
-            route = AppNavDestination.DistantDevicePairDestination.route,
-            enterTransition = enterTransition,
-            exitTransition = exitTransition,
-            popEnterTransition = popEnterTransition,
-            popExitTransition = popExitTransition
-        ) {
-            distantDevicePairScreen()
         }
 
         composable(

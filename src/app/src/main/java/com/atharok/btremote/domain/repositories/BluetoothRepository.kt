@@ -24,7 +24,6 @@ interface BluetoothRepository {
 
     // ---- BluetoothLocalData ----
 
-    fun getLocalDeviceName(): String
     fun getBondedDevices(): List<DeviceEntity>
     fun unpairDevice(address: String?): Result<Boolean>
 

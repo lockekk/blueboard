@@ -19,10 +19,7 @@
     <string name="available_devices">Dispositius disponibles</string>
     <string name="bluetooth_pairing_device_not_found">No s’ha detectat cap dispositiu.</string>
     <string name="refresh">Actualitza</string>
-    <string name="pairing_from_the_remote_device">Aparellament des del dispositiu remot</string>
     <string name="name_of_this_device">Nom d’aquest dispositiu: %1$s.</string>
-    <string name="pairing_from_a_remote_device_step_2_title">2. Aparelleu ambdós dispositius</string>
-    <string name="pairing_from_a_remote_device_step_2_content_1">Al dispositiu remot:</string>
     <string name="user_interface">Interfície</string>
     <string name="theme">Tema</string>
     <string name="theme_system">Del sistema</string>
@@ -43,7 +40,6 @@
     <string name="about">Quant a</string>
     <string name="language">Llengua</string>
     <string name="third_party_library">Biblioteques de tercers</string>
-    <string name="pairing_from_a_remote_device_step_4_title">4. Finalització</string>
     <string name="keyboard_and_input_field">Teclat i camp d’entrada</string>
     <string name="navigation_mode">Mode de navegació</string>
     <string name="source_code">Codi font</string>
@@ -90,7 +86,6 @@
     <string name="website">Lloc web</string>
     <string name="keyboard_language_info">Assegureu-vos que la llengua del teclat seleccionada coincideixi amb la que s’ha configurada al dispositiu remot.</string>
     <string name="connected_off">No s’ha connectat cap dispositiu</string>
-    <string name="pairing_from_a_remote_device_step_3_title">3. Desconnecteu els dispositius</string>
     <string name="bluetooth_device_connecting_message">S’està provant de connectar al dispositiu «%1$s»…</string>
     <string name="shift">Maj</string>
     <string name="meta">Meta</string>

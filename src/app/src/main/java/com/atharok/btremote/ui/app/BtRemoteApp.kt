@@ -39,7 +39,6 @@ import com.atharok.btremote.ui.screens.BluetoothNotSupportScreen
 import com.atharok.btremote.ui.screens.BluetoothPermissionsScreen
 import com.atharok.btremote.ui.screens.DeviceDiscoveryScreen
 import com.atharok.btremote.ui.screens.DevicesSelectionScreen
-import com.atharok.btremote.ui.screens.DistantDevicePairScreen
 import com.atharok.btremote.ui.screens.RemoteScreen
 import com.atharok.btremote.ui.screens.SettingsScreen
 import com.atharok.btremote.ui.screens.ThirdLibrariesScreen
@@ -175,9 +174,6 @@ fun BtRemoteApp(
                             navigateToDeviceDiscoveryScreen = {
                                 navController.navigateTo(AppNavDestination.DeviceDiscoveryDestination.route)
                             },
-                            navigateToDistantDevicePairScreen = {
-                                navController.navigateTo(AppNavDestination.DistantDevicePairDestination.route)
-                            },
                             navigateToSettings = navigateToSettings,
                             modifier = Modifier
                         )
@@ -197,16 +193,6 @@ fun BtRemoteApp(
                                 navController.navigateTo(AppNavDestination.RemoteDestination.route)
                             },
                             navigateToSettings = navigateToSettings,
-                            modifier = Modifier
-                        )
-                    },
-
-                    distantDevicePairScreen = {
-                        DistantDevicePairScreen(
-                            localDeviceName = appScopeViewModel.localDeviceName,
-                            navigateUp = {
-                                navController.navigateUp()
-                            },
                             modifier = Modifier
                         )
                     },

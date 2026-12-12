@@ -13,12 +13,6 @@ class BluetoothLocalData(
     private val adapter: BluetoothAdapter?
 ) {
 
-    // ---- About local device ----
-
-    fun getLocalDeviceName(): String = if(checkBluetoothConnectPermission(context)) {
-        adapter?.name ?: context.getString(R.string.unknown)
-    } else context.getString(R.string.unknown)
-
     // ---- Get Bonded Devices ----
 
     fun getBondedDevices(): List<DeviceEntity> {

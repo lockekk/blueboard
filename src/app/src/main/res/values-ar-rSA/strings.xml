@@ -34,18 +34,6 @@
     <string name="available_devices">الأجهزة المتاحة</string>
     <string name="bluetooth_pairing_device_not_found">لم يتم اكتشاف أي جهاز.</string>
     <string name="refresh">تحديث</string>
-    <string name="pairing_from_the_remote_device">الاقتران من الجهاز البعيد</string>
     <string name="name_of_this_device">اسم هذا الجهاز: %1$s.</string>
-    <string name="pairing_from_a_remote_device_intro_title">دليل إقران جهاز من الجهاز البعيد</string>
-    <string name="pairing_from_a_remote_device_intro_content">قد تكون خاصية رؤية البلوتوث معطلة في بعض الأجهزة، مما يمنع التطبيق من اكتشافها. سيساعدك هذا الدليل على حل المشكلة من خلال شرح كيفية إقران أجهزتك مباشرةً من الجهاز البعيد.</string>
-    <string name="pairing_from_a_remote_device_step_1_title">1. تفعيل رؤية البلوتوث</string>
-    <string name="pairing_from_a_remote_device_step_1_content_1">يجب عليك أولاً تفعيل خاصية رؤية البلوتوث على هذا الجهاز.</string>
-    <string name="pairing_from_a_remote_device_step_1_content_2">يجب أن يكون هذا الجهاز مرئيًا للأجهزة الأخرى تحت الاسم: %1$s.</string>
     <string name="enabled_bluetooth_visibility">تم تفعيل رؤية البلوتوث</string>
-    <string name="pairing_from_a_remote_device_step_2_title">2. قم بإقران الجهازين</string>
-    <string name="pairing_from_a_remote_device_step_2_content_1">على الجهاز البعيد:</string>
-    <string name="pairing_from_a_remote_device_step_2_content_2">- افتح إعدادات البلوتوث\n- اختر خيار إقران جهاز جديد\n- سيظهر الجهاز \"%1$s\" في قائمة الأجهزة المتاحة\n- اختر الجهاز \"%1$s\" لبدء عملية الإقران</string>
-    <string name="pairing_from_a_remote_device_step_2_content_3">يجب أن يظهر طلب تأكيد الاقتران على كلا الجهازين. يجب عليك قبول هذا الطلب على كلا الجهازين لإتمام عملية اقتران البلوتوث</string>
-    <string name="pairing_from_a_remote_device_step_2_content_4">إذا لم يظهر أي طلب تأكيد، فأعد تشغيل البلوتوث على الجهاز البعيد وكرر الخطوات السابقة.</string>
-    <string name="pairing_from_a_remote_device_step_3_title">3. افصل الأجهزة</string>
 </resources>

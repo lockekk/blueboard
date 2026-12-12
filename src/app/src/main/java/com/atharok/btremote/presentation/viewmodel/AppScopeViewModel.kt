@@ -15,10 +15,6 @@ class AppScopeViewModel(
 
     val appearanceSettingsFlow: Flow<AppearanceSettings> = useCase.appearanceSettingsFlow
 
-    // ---- Local Device Name ----
-
-    val localDeviceName: String get() = useCase.getLocalDeviceName()
-
     // ---- Connection States ----
 
     val isBluetoothSupported: Boolean get() = useCase.isBluetoothSupported()

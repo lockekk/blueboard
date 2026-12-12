@@ -43,7 +43,6 @@ class BluetoothRepositoryImpl(
 
     // ---- BluetoothLocalData ----
 
-    override fun getLocalDeviceName(): String = bluetoothLocalData.getLocalDeviceName()
 
     override fun getBondedDevices(): List<DeviceEntity> = bluetoothLocalData.getBondedDevices()
 

@@ -75,7 +75,6 @@ fun DevicesSelectionScreen(
     closeApp: () -> Unit,
     navigateToRemoteScreen: (deviceName: String) -> Unit,
     navigateToDeviceDiscoveryScreen: () -> Unit,
-    navigateToDistantDevicePairScreen: () -> Unit,
     navigateToSettings: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: DeviceSelectionViewModel = koinViewModel(),
@@ -140,7 +139,6 @@ fun DevicesSelectionScreen(
         topBarActions = {
             TopBarActions(
                 navigateToDeviceDiscoveryScreen = navigateToDeviceDiscoveryScreen,
-                navigateToDistantDevicePairScreen = navigateToDistantDevicePairScreen,
                 navigateToSettings = navigateToSettings,
                 onShowBluetoothAddressDialogChanged = { showBluetoothAddressDialog = it },
                 showHelpBottomSheet = showHelpBottomSheet,
@@ -401,7 +399,6 @@ private fun InfoView(
 @Composable
 private fun TopBarActions(
     navigateToDeviceDiscoveryScreen: () -> Unit,
-    navigateToDistantDevicePairScreen: () -> Unit,
     navigateToSettings: () -> Unit,
     onShowBluetoothAddressDialogChanged: (Boolean) -> Unit,
     showHelpBottomSheet: Boolean,
@@ -419,16 +416,6 @@ private fun TopBarActions(
             onClick = {
                 closeDropdownMenu()
                 navigateToDeviceDiscoveryScreen()
-            }
-        )
-
-        // Distant Device Pair
-        BasicDropdownMenuItem(
-            text = stringResource(id = R.string.pairing_from_the_remote_device),
-            icon = AppIcons.BluetoothPairing,
-            onClick = {
-                closeDropdownMenu()
-                navigateToDistantDevicePairScreen()
             }
         )
 

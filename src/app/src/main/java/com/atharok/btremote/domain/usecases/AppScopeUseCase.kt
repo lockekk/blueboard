@@ -16,10 +16,6 @@ class AppScopeUseCase(
 
     val appearanceSettingsFlow: Flow<AppearanceSettings> get() = dataStoreRepository.appearanceSettingsFlow
 
-    // ---- Local Device Name ----
-
-    fun getLocalDeviceName(): String = bluetoothRepository.getLocalDeviceName()
-
     // ---- Connection States ----
 
     fun isBluetoothSupported(): Boolean {
