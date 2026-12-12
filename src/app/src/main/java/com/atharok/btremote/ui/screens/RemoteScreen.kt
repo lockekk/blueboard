@@ -593,7 +593,7 @@ private fun TopBarActions(
 
         BasicDropdownMenuItem(
             text = stringResource(R.string.connected_device_os),
-            icon = AppIcons.Keyboard,
+            icon = AppIcons.Computer,
             onClick = {
                 closeDropdownMenu()
                 showOsPicker = true

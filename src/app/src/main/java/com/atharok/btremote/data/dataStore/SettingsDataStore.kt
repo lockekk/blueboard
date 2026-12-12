@@ -56,6 +56,7 @@ class SettingsDataStore(private val context: Context) {
         private const val KEYBOARD_LANGUAGE = "keyboard_language"
         private const val REMOTE_OS_TYPE_KEY = "remote_os_type_key"
         private const val REMOTE_OS_TYPE_DEVICE_PREFIX = "remote_os_type_device_"
+        private const val DIRECT_MODE_DEVICES_KEY = "direct_mode_devices"
         private const val DIRECT_INPUT_COMMIT_TRIGGERS_KEY = "direct_input_commit_triggers_key"
         private const val MUST_CLEAR_INPUT_FIELD_KEY = "must_clear_input_field_key"
         private const val USE_ADVANCED_KEYBOARD_KEY = "use_advanced_keyboard_key"
@@ -83,7 +84,7 @@ class SettingsDataStore(private val context: Context) {
     private val useGyroscopeKey = booleanPreferencesKey(USE_GYROSCOPE_KEY)
     private val keyboardLanguageKey = stringPreferencesKey(KEYBOARD_LANGUAGE)
     private val remoteOsTypeKey = stringPreferencesKey(REMOTE_OS_TYPE_KEY)
-    private val directModeDevicesKey = stringSetPreferencesKey("direct_mode_devices")
+    private val directModeDevicesKey = stringSetPreferencesKey(DIRECT_MODE_DEVICES_KEY)
     private val directInputCommitTriggersKey = stringSetPreferencesKey(DIRECT_INPUT_COMMIT_TRIGGERS_KEY)
     private val mustClearInputFieldKey = booleanPreferencesKey(MUST_CLEAR_INPUT_FIELD_KEY)
     private val useAdvancedKeyboardKey = booleanPreferencesKey(USE_ADVANCED_KEYBOARD_KEY)

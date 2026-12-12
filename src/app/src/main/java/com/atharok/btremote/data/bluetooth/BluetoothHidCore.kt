@@ -7,6 +7,7 @@ import android.bluetooth.BluetoothHidDeviceAppSdpSettings
 import android.bluetooth.BluetoothProfile
 import android.bluetooth.BluetoothProfile.ServiceListener
 import android.content.Context
+import android.util.Log
 import androidx.annotation.RequiresPermission
 import com.atharok.btremote.common.utils.DELAY_BETWEEN_KEY_PRESSES_IN_MILLIS
 import com.atharok.btremote.common.utils.KEYBOARD_REPORT_ID
@@ -159,7 +160,10 @@ class BluetoothHidCore(
         if (id != KEYBOARD_REPORT_ID) return hidDevice.sendReport(device, id, bytes)
 
         // Layouts and shortcut buttons supply one modifier byte and one keycode.
-        if (bytes.size != 2) return false
+        if (bytes.size != 2) {
+            Log.w("BluetoothHidCore", "Dropped keyboard report of ${bytes.size} bytes, expected 2")
+            return false
+        }
         val report = ByteArray(8)
         report[0] = bytes[0]
         report[2] = bytes[1]

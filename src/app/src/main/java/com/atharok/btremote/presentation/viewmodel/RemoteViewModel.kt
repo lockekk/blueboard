@@ -76,6 +76,7 @@ class RemoteViewModel(
     }
 
     fun saveDirectMode(deviceAddress: String, enabled: Boolean) {
+        if (deviceAddress.isEmpty()) return
         viewModelScope.launch { useCase.saveDirectMode(deviceAddress, enabled) }
     }
 
