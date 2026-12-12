@@ -10,6 +10,14 @@ A fork of the Bluetooth HID remote app for Android (BtRemote). The full app sour
 - `fastlane/metadata/`: store listing text and images.
 - `.github/workflows/apk.yml`: CI build.
 
+## Decisions (do not undo without asking the owner)
+
+- `src/` is plain, tracked source code in this repo. It is not a submodule and has no separate upstream checkout. It began as upstream BtRemote 1.12.1 and its full history, upstream commits included, is in this repo's git log.
+- Every change is an ordinary commit that edits files in `src/`. Do not create, generate or apply change-set files, do not use `git am` or `format-patch`, and do not add scripts that rewrite `src/` before a build.
+- The fork's application id, app name, links and version are set directly in `src/`. Do not add a build step that rewrites them.
+- Upstream is not tracked. Taking a newer upstream release means merging it by hand into `src/`, and only when the owner asks.
+- Do not rewrite or re-date commits that are already pushed.
+
 ## Working rules
 
 - Build: `cd src && ./gradlew assembleDefaultDebug`.
