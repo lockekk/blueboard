@@ -73,7 +73,7 @@
     <string name="mute">Stummschalten</string>
     <string name="home">Zuhause</string>
     <string name="back">Zurück</string>
-    <string name="app_name">Bluetooth HID</string>
+    <string name="app_name">Blueboard</string>
     <string name="bluetooth_failed_try_again">Bitte versuche es noch einmal.</string>
     <string name="theme_black_oled_info">Verbraucht weniger Energie auf OLED-Bildschirmen</string>
     <string name="third_party_library">Bibliotheken von Drittanbietern</string>

@@ -110,7 +110,7 @@
     <string name="mouse_click_middle">Клацніть середньою</string>
     <string name="connected_off">Немає під\'єднаних пристроїв</string>
     <string name="keyboard_hebrew">Іврит</string>
-    <string name="app_name">Bluetooth HID</string>
+    <string name="app_name">Blueboard</string>
     <string name="bluetooth_failed_to_register_app_message">Не вдалося зареєструвати додаток. Переконайтеся, що жодна інша служба Bluetooth не виконується у фоновому режимі. Якщо помилка не зникає, можливо, процес Bluetooth був несподівано перерваний. Щоб вирішити цю проблему, вимкніть Bluetooth на вашому пристрої, й увімкніть знову.</string>
     <string name="keyboard_ukrainian">Українська</string>
     <string name="keyboard_persian">Перська</string>

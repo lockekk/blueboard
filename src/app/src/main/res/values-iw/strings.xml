@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Bluetooth HID</string>
+    <string name="app_name">Blueboard</string>
     <string name="close">סגור</string>
     <string name="error">שגיאה</string>
     <string name="retry">נסה שנית</string>

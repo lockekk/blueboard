@@ -1,8 +1,8 @@
-# Bluetooth HID for Android
+# Blueboard for Android
 
 [![license](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 
-**Bluetooth HID** turns an Android phone into a Bluetooth (Classic) HID keyboard, mouse and trackpad. It is built for an iPad or Mac with no keyboard of its own, and works with any host that accepts generic Bluetooth input.
+**Blueboard** turns an Android phone into a Bluetooth (Classic) HID keyboard, mouse and trackpad. It is built for an iPad or Mac with no keyboard of its own, and works with any host that accepts generic Bluetooth input.
 
 Unlike network remote-control tools, it needs no companion app on the target. The phone presents itself as a Bluetooth Human Interface Device and sends HID reports directly over Bluetooth.
 

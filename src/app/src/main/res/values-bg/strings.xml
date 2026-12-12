@@ -82,7 +82,7 @@
     <string name="mouse_wheel_up">Плъзнете нагоре</string>
     <string name="mouse_wheel_down">Плъзнете надолу</string>
     <string name="connected_on">Свързан на %1$s</string>
-    <string name="app_name">Bluetooth HID</string>
+    <string name="app_name">Blueboard</string>
     <string name="bluetooth_permission_not_granted">Разрешението не е дадено</string>
     <string name="bluetooth_disabled_message">Bluetooth на вашето устройство трябва да е активиран, за да се свържете с отдалеченото устройство.</string>
     <string name="bluetooth_failed_to_register_app_message">Неуспешна регистрация на приложението. Моля, уверете се, че никоя друга Bluetooth услуга не работи във фонов режим. Ако грешката продължава, възможно е процесът на Bluetooth да е бил неочаквано прекъснат. За да коригирате този проблем, моля, деактивирайте Bluetooth на вашето устройство, след което го активирайте отново.</string>
