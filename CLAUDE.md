@@ -24,6 +24,7 @@ A fork of the Bluetooth HID remote app for Android (BtRemote). The full app sour
 - Debug builds (`assembleDefaultDebug`, app id `…blueboard.debug`, signed with the Android debug key) are for agent testing only. The README, the store text and any user-facing docs mention the release build only. The owner makes the signed release APK, locally or with the release workflow, and has an agent install it on the phone; do not create signing keys or sign releases on your own.
 
 - Build: `cd src && ./gradlew assembleDefaultDebug` for testing, `assembleDefaultRelease` for a signed release (needs `src/local.properties`).
+- Test on the real phone and iPad, not only by compiling: follow [docs/agent-testing.md](docs/agent-testing.md). It covers which build to install (only one Blueboard app at a time, or the Bluetooth HID registration fails), driving the phone with `adb`, reading the iPad, the traps (direct input remembered per device, adb taps bypassing TalkBack, quick taps), and the standard pass to run after any change to typing, keys or buttons.
 - Keep commits small and focused, one concern per commit.
 - Signing keys, keystores and `*.jks`, `local.properties` and `.env` files must never be committed. CI secrets are set in the repo settings, not in files.
 - Keep commit messages short and in the imperative, matching the existing history.
