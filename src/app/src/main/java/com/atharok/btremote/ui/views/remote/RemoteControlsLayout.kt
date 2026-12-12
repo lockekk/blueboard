@@ -36,9 +36,9 @@ private val mediaAndVolumeKeys = listOf(
     ControlKey(RemoteButtonProperties.PreviousTrackButton, ControlIcons.Previous),
     ControlKey(RemoteButtonProperties.PlayPauseButton, ControlIcons.PlayPause),
     ControlKey(RemoteButtonProperties.NextTrackButton, ControlIcons.Next),
-    ControlKey(RemoteButtonProperties.VolumeMuteButton, ControlIcons.Mute),
     ControlKey(RemoteButtonProperties.VolumeDownButton, ControlIcons.VolumeDown),
-    ControlKey(RemoteButtonProperties.VolumeUpButton, ControlIcons.VolumeUp)
+    ControlKey(RemoteButtonProperties.VolumeUpButton, ControlIcons.VolumeUp),
+    ControlKey(RemoteButtonProperties.VolumeMuteButton, ControlIcons.Mute)
 )
 
 private val brightnessKeys = listOf(
