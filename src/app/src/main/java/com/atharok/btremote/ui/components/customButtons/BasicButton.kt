@@ -35,7 +35,7 @@ private fun StatefulCustomButton(
         interactionSource.interactions.collect { interaction ->
             when (interaction) {
                 is PressInteraction.Press -> {
-                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    haptic.performHapticFeedback(HapticFeedbackType.VirtualKey)
                     touchDown()
                 }
                 is PressInteraction.Release -> touchUp()

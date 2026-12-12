@@ -1,5 +1,14 @@
 package com.atharok.btremote.ui.views.keyboard
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import com.atharok.btremote.common.utils.icons.ControlIcons
+import com.atharok.btremote.ui.components.customButtons.IconSurfaceButton
+import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -338,7 +347,7 @@ private fun StatelessKeyboardView(
                 onClick = { onDirectInputModeChange(!directInputMode) }
             ) {
                 Icon(
-                    imageVector = AppIcons.Input,
+                    imageVector = ControlIcons.DirectInput,
                     contentDescription = stringResource(id = R.string.direct_input),
                     tint = if (directInputMode) MaterialTheme.colorScheme.primary else LocalContentColor.current
                 )
@@ -354,21 +363,25 @@ private fun StatelessKeyboardView(
                 shape = CircleShape
             ) {
                 Icon(
-                    imageVector = AppIcons.Send,
+                    imageVector = ControlIcons.Send,
                     contentDescription = stringResource(id = R.string.send)
                 )
             }
 
             IconButton(onClick = { onShowHistoryChange(!showHistory) }) {
                 Icon(
-                    imageVector = AppIcons.History,
+                    imageVector = ControlIcons.History,
                     contentDescription = stringResource(id = R.string.keyboard_history),
                     tint = if (showHistory) MaterialTheme.colorScheme.primary else LocalContentColor.current
                 )
             }
         }
 
-        if (state.showKeys) {
+        AnimatedVisibility(
+            visible = state.showKeys,
+            enter = expandVertically(tween(150)) + fadeIn(tween(150)),
+            exit = shrinkVertically(tween(120)) + fadeOut(tween(120))
+        ) {
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                 MoreKeysPanel(
                     remoteOsType = remoteOsType,
@@ -400,7 +413,7 @@ private fun ToolsRow(
 
         IconButton(onClick = { onExpandedChange(!expanded) }) {
             Icon(
-                imageVector = AppIcons.ExpandMore,
+                imageVector = ControlIcons.ChevronDown,
                 contentDescription = stringResource(R.string.keyboard_more_keys),
                 modifier = Modifier.rotate(if (expanded) 180f else 0f)
             )
@@ -408,25 +421,29 @@ private fun ToolsRow(
     }
 }
 
+private class PanelKey(val shortcut: KeyboardShortcut, val icon: ImageVector)
+
 private val panelShortcuts = listOf(
-    KeyboardShortcut.COPY,
-    KeyboardShortcut.CUT,
-    KeyboardShortcut.PASTE,
-    KeyboardShortcut.SELECT_ALL,
-    KeyboardShortcut.UNDO,
-    KeyboardShortcut.REDO,
-    KeyboardShortcut.HOME,
-    KeyboardShortcut.END
+    PanelKey(KeyboardShortcut.COPY, ControlIcons.Copy),
+    PanelKey(KeyboardShortcut.CUT, ControlIcons.Cut),
+    PanelKey(KeyboardShortcut.PASTE, ControlIcons.Paste),
+    PanelKey(KeyboardShortcut.SELECT_ALL, ControlIcons.SelectAll),
+    PanelKey(KeyboardShortcut.UNDO, ControlIcons.Undo),
+    PanelKey(KeyboardShortcut.REDO, ControlIcons.Redo),
+    PanelKey(KeyboardShortcut.HOME, ControlIcons.LineStart),
+    PanelKey(KeyboardShortcut.END, ControlIcons.LineEnd)
 )
+
+private class PanelArrow(val properties: RemoteButtonProperties, val icon: ImageVector)
 
 private val panelArrows = listOf(
-    RemoteButtonProperties.KeyboardLeftButton,
-    RemoteButtonProperties.KeyboardUpButton,
-    RemoteButtonProperties.KeyboardDownButton,
-    RemoteButtonProperties.KeyboardRightButton
+    PanelArrow(RemoteButtonProperties.KeyboardLeftButton, ControlIcons.ArrowLeft),
+    PanelArrow(RemoteButtonProperties.KeyboardUpButton, ControlIcons.ArrowUp),
+    PanelArrow(RemoteButtonProperties.KeyboardDownButton, ControlIcons.ArrowDown),
+    PanelArrow(RemoteButtonProperties.KeyboardRightButton, ControlIcons.ArrowRight)
 )
 
-/** Arrows, then the edit shortcuts. The shortcuts use the keys of the remote OS. */
+/** Arrows, then the edit shortcuts, all icon keys of one size. Shortcuts use the keys of the remote OS. */
 @Composable
 private fun MoreKeysPanel(
     remoteOsType: RemoteOsType,
@@ -435,33 +452,35 @@ private fun MoreKeysPanel(
     modifier: Modifier = Modifier
 ) {
     val gap = dimensionResource(id = R.dimen.padding_medium)
+    val shape = RoundedCornerShape(14.dp)
+    val outline = MaterialTheme.colorScheme.outlineVariant
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(gap)) {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap)) {
-            panelArrows.forEach { properties ->
-                RemoteIconSurfaceButton(
-                    properties = properties,
-                    sendKeyReport = sendKeyboardKeyReport,
-                    modifier = Modifier.weight(1f).height(48.dp),
-                    shape = RoundedCornerShape(14.dp),
+            panelArrows.forEach { arrow ->
+                // Press and release are sent separately, so holding an arrow repeats it on the host.
+                IconSurfaceButton(
+                    image = arrow.icon,
+                    contentDescription = stringResource(id = arrow.properties.stringRes),
+                    touchDown = { sendKeyboardKeyReport(arrow.properties.input) },
+                    touchUp = { sendKeyboardKeyReport(REMOTE_INPUT_NONE) },
+                    modifier = Modifier.weight(1f).height(48.dp).border(1.dp, outline, shape),
+                    shape = shape,
                     iconFillFraction = 0.5f
                 )
             }
         }
 
-        panelShortcuts.chunked(4).forEach { rowShortcuts ->
+        panelShortcuts.chunked(4).forEach { rowKeys ->
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap)) {
-                rowShortcuts.forEach { shortcut ->
-                    AssistChip(
-                        onClick = { shortcutTap(shortcut.report(remoteOsType)) },
-                        label = {
-                            Text(
-                                text = stringResource(id = shortcut.label),
-                                maxLines = 1,
-                                modifier = Modifier.fillMaxWidth(),
-                                textAlign = TextAlign.Center
-                            )
-                        },
-                        modifier = Modifier.weight(1f)
+                rowKeys.forEach { key ->
+                    IconSurfaceButton(
+                        image = key.icon,
+                        contentDescription = stringResource(id = key.shortcut.label),
+                        touchDown = { shortcutTap(key.shortcut.report(remoteOsType)) },
+                        touchUp = {},
+                        modifier = Modifier.weight(1f).height(48.dp).border(1.dp, outline, shape),
+                        shape = shape,
+                        iconFillFraction = 0.5f
                     )
                 }
             }

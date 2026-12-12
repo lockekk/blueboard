@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.atharok.btremote.R
 import com.atharok.btremote.common.utils.AppIcons
+import com.atharok.btremote.common.utils.icons.ControlIcons
 import com.atharok.btremote.common.utils.getKeyboardLayout
 import com.atharok.btremote.domain.entities.DeviceHidConnectionState
 import com.atharok.btremote.domain.entities.remoteInput.PhysicalVolumeButtonAction
@@ -259,14 +260,14 @@ private fun TopBarActions(
     // Show or hide the iPad's own on-screen keyboard
     BasicIconButton(
         onClick = toggleIPadKeyboard,
-        icon = AppIcons.IPadKeyboardToggle,
+        icon = ControlIcons.Tablet,
         contentDescription = stringResource(id = R.string.toggle_ipad_keyboard)
     )
 
     // Typing sheet
     BasicIconButton(
         onClick = { onKeyboardVisibleChanged(!isKeyboardVisible) },
-        icon = AppIcons.Keyboard,
+        icon = ControlIcons.Keyboard,
         contentDescription = stringResource(id = R.string.keyboard)
     )
 

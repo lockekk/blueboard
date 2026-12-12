@@ -47,4 +47,35 @@ object ControlIcons {
     )
     val Home = stroke("Home", "M4 11l8-7 8 7v9h-5v-6H9v6H4z")
     val Apps = stroke("Apps", "M4 8h11v11H4zM9 4h11v11")
+
+    // Top bar and typing sheet
+    val Tablet = stroke("Tablet", "M7 3h10a2 2 0 012 2v14a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2z", "M12 18h.01")
+    val Keyboard = stroke("Keyboard", "M3 7h18v10H3zM7 11h.01M11 11h.01M15 11h.01M8 14h8")
+    val DirectInput = stroke("DirectInput", "M10 17l5-5-5-5M15 12H3M13 3h6a2 2 0 012 2v14a2 2 0 01-2 2h-6")
+    val Send = stroke("Send", "M21 3L3 10.5l7 3 3 7zM10 13.5L21 3")
+    val History = stroke("History", "M3 12a9 9 0 109-9 9 9 0 00-6.4 2.6L3 8M3 3v5h5M12 7v5l3 2")
+    val ChevronDown = stroke("ChevronDown", "M6 9l6 6 6-6")
+
+    // Arrows and edit shortcuts of the key panel
+    val ArrowLeft = stroke("ArrowLeft", "M15 5l-7 7 7 7")
+    val ArrowRight = stroke("ArrowRight", "M9 5l7 7-7 7")
+    val ArrowUp = stroke("ArrowUp", "M5 15l7-7 7 7")
+    val ArrowDown = stroke("ArrowDown", "M5 9l7 7 7-7")
+    val Copy = stroke("Copy", "M9 9h10v10H9zM5 15V5h10")
+    val Cut = stroke(
+        "Cut",
+        "M3.5 6a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0",
+        "M3.5 18a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0",
+        "M8 7.5l12 9M8 16.5l12-9"
+    )
+    val Paste = stroke("Paste", "M9 4h6v3H9zM7 5.5H5v15h14v-15h-2")
+    val SelectAll = stroke(
+        "SelectAll",
+        "M4 8V6a2 2 0 012-2h2M16 4h2a2 2 0 012 2v2M20 16v2a2 2 0 01-2 2h-2M8 20H6a2 2 0 01-2-2v-2",
+        "M9 9h6v6H9z"
+    )
+    val Undo = stroke("Undo", "M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3")
+    val Redo = stroke("Redo", "M15 14l5-5-5-5M20 9H10a6 6 0 000 12h3")
+    val LineStart = stroke("LineStart", "M5 5v14M20 12H9m4-5l-5 5 5 5")
+    val LineEnd = stroke("LineEnd", "M19 5v14M4 12h11m-4-5l5 5-5 5")
 }
