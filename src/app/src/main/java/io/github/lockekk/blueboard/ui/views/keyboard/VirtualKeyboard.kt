@@ -180,7 +180,15 @@ fun VirtualKeyboardModalBottomSheet(
             state = state,
             focusRequester = focusRequester,
             sendKeyboardKeyReport = toolbarSend,
-            sendTextReport = sendTextReport,
+            sendTextReport = { text, shouldSendEnter ->
+                // Refuse the whole batch if any character cannot be typed, so no text is
+                // silently lost and the draft stays for the user to fix.
+                if (text.all { virtualKeyboardLayout.canType(it) }) {
+                    sendTextReport(text, shouldSendEnter)
+                } else {
+                    Toast.makeText(context, R.string.batch_unsupported_characters, Toast.LENGTH_LONG).show()
+                }
+            },
             directInputMode = directInputMode,
             onDirectInputModeChange = {
                 if (!it) state.commitDirect()

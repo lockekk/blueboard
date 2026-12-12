@@ -21,4 +21,7 @@ abstract class VirtualKeyboardLayout {
     protected abstract val extraInputs: Map<Char, ByteArray>
 
     fun getKeyboardKey(key: Char): ByteArray = inputs[key] ?: REMOTE_INPUT_NONE
+
+    /** Whether the layout can type this character. Line breaks are skipped, not refused. */
+    fun canType(key: Char): Boolean = key == '\n' || key == '\r' || inputs.containsKey(key)
 }
