@@ -16,7 +16,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "io.github.lockekk.btremote"
+        applicationId = "io.github.lockekk.blueboard"
         minSdk = 28
         targetSdk = 36
         versionCode = 7

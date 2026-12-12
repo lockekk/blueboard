@@ -8,7 +8,7 @@ import com.atharok.btremote.domain.entities.settings.ThemeEntity
 const val NOTIFICATION_ID = 1
 const val NOTIFICATION_CHANNEL_ID = "notificationChannelId"
 
-const val SOURCE_CODE_LINK = "https://github.com/lockekk/android-hid"
+const val SOURCE_CODE_LINK = "https://github.com/lockekk/blueboard"
 const val UPSTREAM_LINK = "https://gitlab.com/Atharok/BtRemote"
 
 const val DATA_STORE_PREFERENCES_SETTINGS_NAME = "dataStoreSettings"
