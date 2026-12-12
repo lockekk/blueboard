@@ -81,14 +81,6 @@ class DataStoreRepositoryImpl(
         settingsDataStore.saveMustClearInputField(mustClearInputField)
     }
 
-    override suspend fun saveUseAdvancedKeyboard(useAdvancedKeyboard: Boolean) {
-        settingsDataStore.saveUseAdvancedKeyboard(useAdvancedKeyboard)
-    }
-
-    override suspend fun saveUseAdvancedKeyboardIntegrated(useAdvancedKeyboardIntegrated: Boolean) {
-        settingsDataStore.saveUseAdvancedKeyboardIntegrated(useAdvancedKeyboardIntegrated)
-    }
-
     override suspend fun savePhysicalVolumeUpButtonAction(physicalVolumeButtonAction: PhysicalVolumeButtonAction) {
         settingsDataStore.savePhysicalVolumeUpButtonAction(physicalVolumeButtonAction)
     }

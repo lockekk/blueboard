@@ -49,7 +49,6 @@
     <string name="about">Sobre</string>
     <string name="language">Idioma</string>
     <string name="third_party_library">Bibliotecas de terceiros</string>
-    <string name="website">Site</string>
     <string name="source_code">Código-fonte</string>
     <string name="keyboard">Teclado</string>
     <string name="keyboard_language">Idioma do teclado</string>
@@ -62,7 +61,6 @@
     <string name="keyboard_polish">Polonês</string>
     <string name="send">Enviar</string>
     <string name="enter">Enter</string>
-    <string name="escape">Esc</string>
     <string name="delete">Delete</string>
     <string name="up">Para cima</string>
     <string name="down">Para baixo</string>
@@ -91,14 +89,8 @@
     <string name="unpair_device_warning_message">Este dispositivo será completamente desemparelhado do seu dispositivo. Tem certeza que deseja continuar?</string>
     <string name="keyboard_portuguese_br">Português (Brasil)</string>
     <string name="power">Energia</string>
-    <string name="advanced_keyboard">Teclado avançado</string>
     <string name="space_bar">Barra de espaço</string>
     <string name="print_screen">Print Screen</string>
-    <string name="shift">Shift</string>
-    <string name="meta">Super</string>
-    <string name="ctrl">Ctrl</string>
-    <string name="alt">Alt</string>
-    <string name="alt_gr">Alt Gr</string>
     <string name="closed_captions">Legenda</string>
     <string name="menu">Menu</string>
     <string name="keyboard_greek">Grego</string>
@@ -120,7 +112,6 @@
     <string name="keyboard_bulgarian">Búlgaro</string>
     <string name="open">Abrir</string>
     <string name="connected_off">Não há nenhum dispositivo conectado</string>
-    <string name="integrate_advanced_keyboard_into_the_view">Integrar o teclado avançado com a tela</string>
     <string name="keyboard_ukrainian">Ucraniano</string>
     <string name="keyboard_persian">Persa</string>
     <string name="help_info_hid_service_not_initialized_message">O serviço de HID não foi inicializado. Por favor consulte a seção de ajuda.</string>
@@ -129,8 +120,6 @@
     <string name="advanced_options">Opções avançadas</string>
     <string name="hide_bluetooth_activation_button">Ocultar o botão de ativação do Bluetooth ao abrir o app</string>
     <string name="remove_from_favorites">Remover dos favoritos</string>
-    <string name="connect">Conectar</string>
-    <string name="media_controls">Controles de mídia</string>
     <string name="no_device_registered">Nenhum dispositivo está cadastrado neste dispositivo.</string>
     <string name="code_version">Versão %1$s</string>
     <string name="keyboard_tab">Tab</string>

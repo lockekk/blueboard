@@ -106,8 +106,6 @@ dependencies {
     implementation(libs.androidx.datastore)
     implementation(libs.koin.androidx.compose)
     implementation(libs.kotlinx.serialization.json)
-    implementation(libs.glance.appwidget)
-    implementation(libs.glance.material3)
     implementation(libs.androidx.work.runtime.ktx)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

@@ -12,19 +12,12 @@ import android.content.Intent
 import android.os.Binder
 import android.os.IBinder
 import androidx.core.app.NotificationCompat
-import androidx.glance.appwidget.updateAll
 import com.atharok.btremote.R
 import com.atharok.btremote.common.utils.NOTIFICATION_CHANNEL_ID
 import com.atharok.btremote.common.utils.NOTIFICATION_ID
 import com.atharok.btremote.domain.usecases.BluetoothHidServiceUseCase
 import com.atharok.btremote.presentation.activities.MainActivity
-import com.atharok.btremote.presentation.glance.MediaControlWidget
 import com.atharok.btremote.presentation.services.NotificationBroadcastReceiver.Companion.ACTION_DISCONNECT
-import com.atharok.btremote.presentation.services.NotificationBroadcastReceiver.Companion.ACTION_MULTIMEDIA_NEXT
-import com.atharok.btremote.presentation.services.NotificationBroadcastReceiver.Companion.ACTION_MULTIMEDIA_PLAY_PAUSE
-import com.atharok.btremote.presentation.services.NotificationBroadcastReceiver.Companion.ACTION_MULTIMEDIA_PREVIOUS
-import com.atharok.btremote.presentation.services.NotificationBroadcastReceiver.Companion.ACTION_VOLUME_DOWN
-import com.atharok.btremote.presentation.services.NotificationBroadcastReceiver.Companion.ACTION_VOLUME_UP
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -50,14 +43,12 @@ class BluetoothHidService : Service() {
                             updateNotificationForConnectedState(deviceName = it.deviceName)
                             currentConnectionState = STATE_CONNECTED
                         }
-                        MediaControlWidget().updateAll(this@BluetoothHidService)
                     }
                     STATE_DISCONNECTED -> {
                         if(currentConnectionState != STATE_DISCONNECTED) {
                             updateNotificationForDisconnectedState()
                             currentConnectionState = STATE_DISCONNECTED
                         }
-                        MediaControlWidget().updateAll(this@BluetoothHidService)
                     }
                 }
             }

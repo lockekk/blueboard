@@ -46,7 +46,7 @@ import com.atharok.btremote.common.extensions.getAppVersion
 import com.atharok.btremote.common.extensions.round
 import com.atharok.btremote.common.utils.AppIcons
 import com.atharok.btremote.common.utils.SOURCE_CODE_LINK
-import com.atharok.btremote.common.utils.WEB_SITE_LINK
+import com.atharok.btremote.common.utils.UPSTREAM_LINK
 import com.atharok.btremote.common.utils.isDynamicColorsAvailable
 import com.atharok.btremote.domain.entities.remoteInput.PhysicalVolumeButtonAction
 import com.atharok.btremote.domain.entities.remoteInput.keyboard.DirectInputCommitTrigger
@@ -325,10 +325,10 @@ fun SettingsScreen(
             )
 
             SettingsSwitch(
-                primaryText = stringResource(id = R.string.advanced_keyboard),
+                primaryText = stringResource(id = R.string.clear_input_field),
                 secondaryText = null,
-                checked = remoteSettings.useAdvancedKeyboard,
-                onCheckedChange = { settingsViewModel.saveUseAdvancedKeyboard(it) },
+                checked = remoteSettings.mustClearInputField,
+                onCheckedChange = { value -> settingsViewModel.saveMustClearInputField(value) },
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(
@@ -336,38 +336,6 @@ fun SettingsScreen(
                         vertical = verticalPadding
                     )
             )
-
-            FadeAnimatedContent(
-                targetState = remoteSettings.useAdvancedKeyboard
-            ) {
-                if(it) {
-                    SettingsSwitch(
-                        primaryText = stringResource(id = R.string.integrate_advanced_keyboard_into_the_view),
-                        secondaryText = null,
-                        checked = remoteSettings.useAdvancedKeyboardIntegrated,
-                        onCheckedChange = { value -> settingsViewModel.saveUseAdvancedKeyboardIntegrated(value) },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(
-                                horizontal = horizontalPadding,
-                                vertical = verticalPadding
-                            )
-                    )
-                } else {
-                    SettingsSwitch(
-                        primaryText = stringResource(id = R.string.clear_input_field),
-                        secondaryText = null,
-                        checked = remoteSettings.mustClearInputField,
-                        onCheckedChange = { value -> settingsViewModel.saveMustClearInputField(value) },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(
-                                horizontal = horizontalPadding,
-                                vertical = verticalPadding
-                            )
-                    )
-                }
-            }
 
             SettingsListDialog(
                 title = R.string.remote_os_type,
@@ -486,18 +454,21 @@ fun SettingsScreen(
                     )
             )
 
-            SettingsText(
-                text = stringResource(id = R.string.website),
+            Column(
                 modifier = Modifier
                     .clickable {
-                        uriHandler.openUri(WEB_SITE_LINK)
+                        uriHandler.openUri(UPSTREAM_LINK)
                     }
                     .fillMaxWidth()
                     .padding(
                         horizontal = horizontalPadding,
                         vertical = verticalPadding
-                    )
-            )
+                    ),
+                verticalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_min))
+            ) {
+                TextNormal(text = stringResource(id = R.string.thanks_upstream_title))
+                TextNormalSecondary(text = stringResource(id = R.string.thanks_upstream_summary))
+            }
 
             Column(
                 modifier = Modifier

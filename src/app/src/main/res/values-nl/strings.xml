@@ -49,7 +49,6 @@
     <string name="clear_input_field">Invoerveld wissen na versturen van tekst</string>
     <string name="about">Over</string>
     <string name="language">Taal</string>
-    <string name="website">Website</string>
     <string name="source_code">Broncode</string>
     <string name="keyboard">Toetsenbord</string>
     <string name="keyboard_language">Toetsenbordtaal</string>
@@ -64,7 +63,6 @@
     <string name="keyboard_portuguese">Portugees</string>
     <string name="send">Versturen</string>
     <string name="enter">Invoeren</string>
-    <string name="escape">Esc</string>
     <string name="delete">Wissen</string>
     <string name="pick">Kiezen</string>
     <string name="up">Omhoog</string>
@@ -91,14 +89,8 @@
     <string name="keyboard_portuguese_br">Braziliaans</string>
     <string name="bluetooth_failed_to_register_app_message">De appdienst kan niet worden gestart. Zorg ervoor dat bluetooth op de achtergrond actief is. Als de foutmelding blijft verschijnen, dan kan het zijn dat het bluetoothproces onverwacht onderbroken is. Schakel in dat geval bluetooth uit en weer in.</string>
     <string name="power">Energie</string>
-    <string name="advanced_keyboard">Uitgebreid toetsenbord</string>
     <string name="space_bar">Spatiebalk</string>
     <string name="print_screen">PrintScreen</string>
-    <string name="shift">Shift</string>
-    <string name="meta">Super</string>
-    <string name="ctrl">Ctrl</string>
-    <string name="alt">Alt</string>
-    <string name="alt_gr">AltGr</string>
     <string name="menu">Menu</string>
     <string name="closed_captions">Ondertiteling</string>
     <string name="keyboard_greek">Grieks</string>

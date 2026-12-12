@@ -65,13 +65,11 @@
     <string name="about">Σχετικά</string>
     <string name="language">Γλώσσα</string>
     <string name="third_party_library">Βιβλιοθήκες τρίτων</string>
-    <string name="website">Ιστότοπος</string>
     <string name="source_code">Πηγαίος κώδικας</string>
     <!-- Keyboard -->
     <string name="keyboard">Πληκτρολόγιο</string>
     <string name="keyboard_language">Γλώσσα πληκτρολογίου</string>
     <string name="keyboard_language_info">Βεβαιωθείτε ότι η επιλεγμένη γλώσσα πληκτρολογίου ταιριάζει με αυτήν που έχει διαμορφωθεί στην απομακρυσμένη συσκευή.</string>
-    <string name="advanced_keyboard">Προηγμένο πληκτρολόγιο</string>
     <string name="keyboard_english_us">Αγγλικά (ΗΠΑ)</string>
     <string name="keyboard_english_uk">Αγγλικά (ΗΒ)</string>
     <string name="keyboard_spanish">Ισπανικά</string>
@@ -86,15 +84,9 @@
     <string name="keyboard_turkish">Τουρκικά</string>
     <string name="send">Αποστολή</string>
     <string name="enter">Enter</string>
-    <string name="escape">Esc</string>
     <string name="delete">Delete</string>
     <string name="space_bar">Πλήκτρο Space Bar</string>
     <string name="print_screen">Πλήκτρο Print Screen</string>
-    <string name="shift">Shift</string>
-    <string name="meta">Meta</string>
-    <string name="ctrl">Ctrl</string>
-    <string name="alt">Alt</string>
-    <string name="alt_gr">Alt Gr</string>
     <!-- Remote button description -->
     <string name="pick">Επιλογή</string>
     <string name="up">Πάνω</string>
@@ -141,7 +133,6 @@
     <string name="keyboard_bulgarian">Βουλγαρικά</string>
     <string name="connected_off">Καμία συνδεδεμένη συσκευή</string>
     <string name="open">Άνοιγμα</string>
-    <string name="integrate_advanced_keyboard_into_the_view">Ενοποίησε το προχωρημένο πληκτρολόγιο μέσα στην άποψη</string>
     <string name="keyboard_ukrainian">Ουκρανικό</string>
     <string name="help_info_hid_service_not_initialized_message">Η υπηρεσία HID δεν έχει αρχικοποιηθεί. Συμβουλευτείτε την ενότητα βοήθειας.</string>
     <string name="keyboard_persian">Περσικά</string>
@@ -150,8 +141,6 @@
     <string name="add_to_favorites">Προσθήκη στα αγαπημένα</string>
     <string name="hide_bluetooth_activation_button">Απόκρυψη κουμπιού ενεργοποίησης Bluetooth κατά την εκκίνηση</string>
     <string name="advanced_options">Προχωρημένες ρυθμίσεις</string>
-    <string name="connect">Σύνδεση</string>
-    <string name="media_controls">Στοιχεία ελέγχου πολυμέσων</string>
     <string name="no_device_registered">Δεν έχει καταχωρηθεί συσκευή.</string>
     <string name="code_version">Έκδοση %1$s</string>
     <string name="yellow_menu_button">Κίτρινο</string>

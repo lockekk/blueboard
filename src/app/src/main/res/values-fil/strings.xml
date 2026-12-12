@@ -20,7 +20,6 @@
     <string name="mouse_click_middle">Mag-click sa gitna</string>
     <string name="mouse_wheel_down">Mag-swipe pababa</string>
     <string name="mouse_pad_tap">I-tap</string>
-    <string name="escape">Esc</string>
     <string name="bluetooth_permission_denied_message">Tinanggihan mo ang access sa Bluetooth.</string>
     <string name="activation">Pag-activate</string>
     <string name="bluetooth_disabled_info">Naka-disable ang Bluetooth</string>
@@ -70,7 +69,6 @@
     <string name="about">Tungkol sa</string>
     <string name="language">Wika</string>
     <string name="third_party_library">Mga third-party na library</string>
-    <string name="website">Website</string>
     <string name="source_code">Source code</string>
     <string name="keyboard">Keyboard</string>
     <string name="keyboard_language">Wika ng keyboard</string>
@@ -91,14 +89,8 @@
     <string name="keyboard_portuguese">Portuguese</string>
     <string name="keyboard_portuguese_br">Portuguese (Brazil)</string>
     <string name="power">Power</string>
-    <string name="advanced_keyboard">Advanced na keyboard</string>
     <string name="space_bar">Space Bar</string>
     <string name="print_screen">Print Screen</string>
-    <string name="shift">Shift</string>
-    <string name="meta">Meta</string>
-    <string name="ctrl">Ctrl</string>
-    <string name="alt">Alt</string>
-    <string name="alt_gr">Alt Gr</string>
     <string name="closed_captions">Mga closed caption</string>
     <string name="menu">Menu</string>
     <string name="keyboard_turkish">Turkish</string>
@@ -120,7 +112,6 @@
     <string name="keyboard_bulgarian">Bulgarian</string>
     <string name="open">Buksan</string>
     <string name="connected_off">Walang mga nakakonektang device</string>
-    <string name="integrate_advanced_keyboard_into_the_view">I-integrate ang advanced na keyboard sa view</string>
     <string name="keyboard_ukrainian">Ukrainian</string>
     <string name="help_info_hid_service_not_initialized_message">Hindi naka-initialize ang HID service. Mangyaring ikonsulta ang tulong.</string>
     <string name="keyboard_persian">Persian</string>
@@ -130,6 +121,4 @@
     <string name="add_to_favorites">Idagdag sa mga paborito</string>
     <string name="hide_bluetooth_activation_button">Itago ang button ng pag-activate ng Bluetooth sa pagsimula ng app</string>
     <string name="no_device_registered">Walang device ang nakarehistro sa device na ito.</string>
-    <string name="connect">Kumonekta</string>
-    <string name="media_controls">Mga kontrol ng media</string>
 </resources>

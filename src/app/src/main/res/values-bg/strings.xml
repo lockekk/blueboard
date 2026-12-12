@@ -43,11 +43,9 @@
     <string name="keyboard_and_input_field">Клавиатура и поле за въвеждане</string>
     <string name="clear_input_field">Изчистете полето за въвеждане след изпращане на текст</string>
     <string name="language">Език</string>
-    <string name="website">Уебсайт</string>
     <string name="source_code">Изходен код</string>
     <string name="keyboard">Клавиатура</string>
     <string name="keyboard_language">Език на клавиатурата</string>
-    <string name="advanced_keyboard">Разширена клавиатура</string>
     <string name="keyboard_english_us">Английски (Съединени щати)</string>
     <string name="keyboard_french">Френски</string>
     <string name="keyboard_german">Немски</string>
@@ -58,15 +56,10 @@
     <string name="keyboard_spanish">Испански</string>
     <string name="send">Изпрати</string>
     <string name="keyboard_hebrew">Иврит</string>
-    <string name="shift">Shift</string>
-    <string name="meta">Meta</string>
     <string name="enter">Enter</string>
-    <string name="escape">Esc</string>
     <string name="delete">Delete</string>
     <string name="space_bar">Space Bar</string>
     <string name="keyboard_turkish">Турски</string>
-    <string name="alt">Alt</string>
-    <string name="alt_gr">Alt Gr</string>
     <string name="up">Нагоре</string>
     <string name="down">Надолу</string>
     <string name="left">Наляво</string>
@@ -99,7 +92,6 @@
     <string name="third_party_library">Библиотеки на трети страни</string>
     <string name="notification_channel_name">Bluetooth HID връзка</string>
     <string name="about">Относно</string>
-    <string name="ctrl">Ctrl</string>
     <string name="pick">Изберете</string>
     <string name="mouse_click_left">Кликнете с левия бутон</string>
     <string name="mouse_pad_tap">Докоснете</string>
@@ -120,7 +112,6 @@
     <string name="keyboard_bulgarian">Български</string>
     <string name="connected_off">Няма свързани устройства</string>
     <string name="open">Отвори</string>
-    <string name="integrate_advanced_keyboard_into_the_view">Интегриране на разширената клавиатура в изгледа</string>
     <string name="keyboard_ukrainian">Украински</string>
     <string name="keyboard_persian">Персийски</string>
     <string name="help_info_hid_service_not_initialized_message">Услугата HID не е инициализирана. Моля, вижте раздела за помощ.</string>
@@ -129,8 +120,6 @@
     <string name="advanced_options">Разширени опции</string>
     <string name="hide_bluetooth_activation_button">Скриване на бутона за активиране на Bluetooth при стартиране на приложението</string>
     <string name="add_to_favorites">Добави към любими</string>
-    <string name="connect">Свържете се</string>
-    <string name="media_controls">Контроли за медии</string>
     <string name="no_device_registered">На това устройство не е регистрирано нито едно устройство.</string>
     <string name="code_version">Версия %1$s</string>
     <string name="stop">Стоп</string>

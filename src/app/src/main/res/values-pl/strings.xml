@@ -6,7 +6,6 @@
     <string name="bluetooth_permission_button">Autoryzuj</string>
     <string name="activation">Aktywacja</string>
     <string name="about">O aplikacji</string>
-    <string name="website">Strona internetowa</string>
     <string name="keyboard">Klawiatura</string>
     <string name="connection">Połączenie</string>
     <string name="pick">Wybierz</string>
@@ -61,7 +60,6 @@
     <string name="mouse_pointer_speed">Szybkość kursora</string>
     <string name="invert_mouse_scrolling_direction">Odwróć kierunek przewijania</string>
     <string name="keyboard_and_input_field">Klawiatura i pole wprowadzania</string>
-    <string name="escape">Esc</string>
     <string name="play">Odtwórz</string>
     <string name="previous">Poprzedni</string>
     <string name="next">Następny</string>
@@ -99,14 +97,8 @@
     <string name="keyboard_bulgarian">Bułgarski</string>
     <string name="keyboard_ukrainian">Ukraiński</string>
     <string name="connected_off">Brak podłączonych urządzeń</string>
-    <string name="shift">Shift</string>
-    <string name="integrate_advanced_keyboard_into_the_view">Zintegruj zaawansowaną klawiaturę z widokiem</string>
-    <string name="advanced_keyboard">Zaawansowana klawiatura</string>
     <string name="space_bar">Spacja</string>
     <string name="print_screen">Print Screen</string>
-    <string name="ctrl">Ctrl</string>
-    <string name="alt">Alt</string>
-    <string name="alt_gr">Alt Gr</string>
     <string name="enabled_automatic_connection_message">Czy chcesz automatycznie łączyć się z tym urządzeniem po uruchomieniu aplikacji?</string>
     <string name="unpair_device_failure">Niepowodzenie! Urządzenie nie mogło zostać odłączone.</string>
     <string name="power">Zasilanie</string>

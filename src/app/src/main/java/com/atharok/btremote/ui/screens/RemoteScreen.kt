@@ -48,11 +48,9 @@ import com.atharok.btremote.ui.components.LoadingDialog
 import com.atharok.btremote.ui.components.MoreOverflowMenu
 import com.atharok.btremote.ui.components.PhysicalVolumeButtonsHandler
 import com.atharok.btremote.ui.theme.surfaceElevationMedium
-import com.atharok.btremote.ui.views.keyboard.AdvancedKeyboard
 import com.atharok.btremote.domain.entities.remoteInput.keyboard.DirectInputCommitTrigger
 import com.atharok.btremote.domain.entities.remoteInput.keyboard.RemoteOsType
 import com.atharok.btremote.presentation.viewmodel.KeyboardInputState
-import com.atharok.btremote.ui.views.keyboard.AdvancedKeyboardModalBottomSheet
 import com.atharok.btremote.ui.views.keyboard.VirtualKeyboardModalBottomSheet
 import com.atharok.btremote.ui.views.mouse.MousePadLayout
 import com.atharok.btremote.ui.views.remote.RemoteControlsLayout
@@ -94,15 +92,12 @@ fun RemoteScreen(
                 disconnectDevice = {
                     remoteViewModel.disconnectDevice()
                 },
-                useAdvancedKeyboardIntegrated = remoteSettings.useAdvancedKeyboard && remoteSettings.useAdvancedKeyboardIntegrated,
                 isKeyboardVisible = isKeyboardVisible,
                 onKeyboardVisibleChanged = { isKeyboardVisible = it }
             )
         },
         remoteLayout = {
             RemoteLayout(
-                isAdvancedKeyboardVisible = remoteSettings.useAdvancedKeyboard && remoteSettings.useAdvancedKeyboardIntegrated && isKeyboardVisible,
-                keyboardLanguage = remoteSettings.keyboardLanguage,
                 remoteOsType = remoteOsType,
                 sendRemoteKeyReport = remoteViewModel.sendRemoteReport,
                 sendKeyboardKeyReport = remoteViewModel.sendKeyboardReport,
@@ -133,9 +128,8 @@ fun RemoteScreen(
                         }
                     )
                 }
-                isKeyboardVisible && (!remoteSettings.useAdvancedKeyboard || !remoteSettings.useAdvancedKeyboardIntegrated) -> {
+                isKeyboardVisible -> {
                     KeyboardModalBottomSheet(
-                        useAdvancedKeyboard = remoteSettings.useAdvancedKeyboard,
                         keyboardLanguage = remoteSettings.keyboardLanguage,
                         mustClearInputField = remoteSettings.mustClearInputField,
                         keyboardInput = remoteViewModel.keyboardInput,
@@ -205,36 +199,22 @@ private fun StatelessRemoteScreen(
 
 @Composable
 private fun RemoteLayout(
-    isAdvancedKeyboardVisible: Boolean,
-    keyboardLanguage: KeyboardLanguage,
     remoteOsType: RemoteOsType,
     sendRemoteKeyReport: (ByteArray) -> Unit,
     sendKeyboardKeyReport: (ByteArray) -> Unit,
     toggleIPadKeyboard: () -> Unit
 ) {
-    FadeAnimatedContent(targetState = isAdvancedKeyboardVisible) {
-        if (it) {
-            AdvancedKeyboard(
-                keyboardLanguage = keyboardLanguage,
-                sendKeyboardKeyReport = sendKeyboardKeyReport,
-                modifier = Modifier.fillMaxWidth(),
-                keyElevation = surfaceElevationMedium()
-            )
-        } else {
-            RemoteControlsLayout(
-                remoteOsType = remoteOsType,
-                sendRemoteKeyReport = sendRemoteKeyReport,
-                sendKeyboardKeyReport = sendKeyboardKeyReport,
-                toggleIPadKeyboard = toggleIPadKeyboard,
-                modifier = Modifier.fillMaxWidth()
-            )
-        }
-    }
+    RemoteControlsLayout(
+        remoteOsType = remoteOsType,
+        sendRemoteKeyReport = sendRemoteKeyReport,
+        sendKeyboardKeyReport = sendKeyboardKeyReport,
+        toggleIPadKeyboard = toggleIPadKeyboard,
+        modifier = Modifier.fillMaxWidth()
+    )
 }
 
 @Composable
 private fun KeyboardModalBottomSheet(
-    useAdvancedKeyboard: Boolean,
     keyboardLanguage: KeyboardLanguage,
     mustClearInputField: Boolean,
     keyboardInput: KeyboardInputState,
@@ -247,36 +227,28 @@ private fun KeyboardModalBottomSheet(
     sendTextReport: (String, VirtualKeyboardLayout, Boolean, Boolean) -> Unit,
     onShowKeyboardChanged: (Boolean) -> Unit,
 ) {
-    if (useAdvancedKeyboard) {
-        AdvancedKeyboardModalBottomSheet(
-            keyboardLanguage = keyboardLanguage,
-            sendKeyboardKeyReport = sendKeyboardKeyReport,
-            onShowKeyboardBottomSheetChanged = onShowKeyboardChanged
-        )
-    } else {
-        var virtualKeyboardLayout: VirtualKeyboardLayout by remember {
-            mutableStateOf(getKeyboardLayout(keyboardLanguage))
-        }
-
-        LaunchedEffect(keyboardLanguage) {
-            virtualKeyboardLayout = getKeyboardLayout(keyboardLanguage)
-        }
-
-        VirtualKeyboardModalBottomSheet(
-            state = keyboardInput,
-            sendKeyboardKeyReport = sendKeyboardKeyReport,
-            sendTextReport = { text: String, shouldSendEnter: Boolean ->
-                sendTextReport(text, virtualKeyboardLayout, shouldSendEnter, mustClearInputField)
-            },
-            onShowKeyboardBottomSheetChanged = onShowKeyboardChanged,
-            virtualKeyboardLayout = virtualKeyboardLayout,
-            remoteOsType = remoteOsType,
-            directInputMode = directInputMode,
-            onDirectInputModeChange = onDirectInputModeChange,
-            toggleIPadKeyboard = toggleIPadKeyboard,
-            directInputCommitTriggers = directInputCommitTriggers
-        )
+    var virtualKeyboardLayout: VirtualKeyboardLayout by remember {
+        mutableStateOf(getKeyboardLayout(keyboardLanguage))
     }
+
+    LaunchedEffect(keyboardLanguage) {
+        virtualKeyboardLayout = getKeyboardLayout(keyboardLanguage)
+    }
+
+    VirtualKeyboardModalBottomSheet(
+        state = keyboardInput,
+        sendKeyboardKeyReport = sendKeyboardKeyReport,
+        sendTextReport = { text: String, shouldSendEnter: Boolean ->
+            sendTextReport(text, virtualKeyboardLayout, shouldSendEnter, mustClearInputField)
+        },
+        onShowKeyboardBottomSheetChanged = onShowKeyboardChanged,
+        virtualKeyboardLayout = virtualKeyboardLayout,
+        remoteOsType = remoteOsType,
+        directInputMode = directInputMode,
+        onDirectInputModeChange = onDirectInputModeChange,
+        toggleIPadKeyboard = toggleIPadKeyboard,
+        directInputCommitTriggers = directInputCommitTriggers
+    )
 }
 
 @Composable
@@ -285,40 +257,15 @@ private fun TopBarActions(
     onRemoteOsTypeChange: (RemoteOsType) -> Unit,
     navigateToSettings: () -> Unit,
     disconnectDevice: () -> Unit,
-    useAdvancedKeyboardIntegrated: Boolean,
     isKeyboardVisible: Boolean,
     onKeyboardVisibleChanged: (Boolean) -> Unit,
 ) {
-    if(useAdvancedKeyboardIntegrated) {
-        FadeAnimatedContent(targetState = isKeyboardVisible) {
-            when (it) {
-                true -> {
-                    // Remote
-                    BasicIconButton(
-                        onClick = { onKeyboardVisibleChanged(false) },
-                        icon = AppIcons.RemoteControl,
-                        contentDescription = stringResource(id = R.string.remote)
-                    )
-                }
-
-                false -> {
-                    // Keyboard
-                    BasicIconButton(
-                        onClick = { onKeyboardVisibleChanged(true) },
-                        icon = AppIcons.Keyboard,
-                        contentDescription = stringResource(id = R.string.keyboard)
-                    )
-                }
-            }
-        }
-    } else {
-        // Keyboard
-        BasicIconButton(
-            onClick = { onKeyboardVisibleChanged(!isKeyboardVisible) },
-            icon = AppIcons.Keyboard,
-            contentDescription = stringResource(id = R.string.keyboard)
-        )
-    }
+    // Keyboard
+    BasicIconButton(
+        onClick = { onKeyboardVisibleChanged(!isKeyboardVisible) },
+        icon = AppIcons.Keyboard,
+        contentDescription = stringResource(id = R.string.keyboard)
+    )
 
     var showOsPicker by rememberSaveable { mutableStateOf(false) }
     if (showOsPicker) {

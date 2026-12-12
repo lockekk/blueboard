@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="website">Web sitesi</string>
     <string name="keyboard_language_info">Seçtiğiniz klavye dilinin uzak cihazda yapılandırılan dille eşleştiğinden emin olun.</string>
     <string name="close">Kapalı</string>
     <string name="error">Hata</string>
@@ -52,7 +51,6 @@
     <string name="third_party_library">Üçüncü taraf kütüphaneler</string>
     <string name="source_code">Kaynak kodu</string>
     <string name="keyboard">Klavye</string>
-    <string name="advanced_keyboard">Gelişmiş klavye</string>
     <string name="keyboard_english_us">İngilizce (Amerika Birleşik Devletleri)</string>
     <string name="keyboard_english_uk">İngilizce (Birleşik Krallık)</string>
     <string name="keyboard_spanish">İspanyolca</string>
@@ -65,15 +63,9 @@
     <string name="keyboard_portuguese_br">Portekizce (Brezilya)</string>
     <string name="send">Gönder</string>
     <string name="enter">Giriş</string>
-    <string name="escape">Esc</string>
     <string name="delete">Sil</string>
     <string name="print_screen">Ekran Görüntüsü</string>
-    <string name="shift">Shift ↑</string>
-    <string name="meta">Meta</string>
-    <string name="ctrl">Ctrl</string>
     <string name="space_bar">Boşluk</string>
-    <string name="alt">Alt</string>
-    <string name="alt_gr">Alt Gr</string>
     <string name="pick">Seç</string>
     <string name="up">Yukarı</string>
     <string name="down">Aşağı</string>
@@ -116,7 +108,6 @@
     <string name="connected_off">Bağlı cihaz yok</string>
     <string name="enabled_bluetooth_visibility">Etkin Bluetooth görünürlüğü</string>
     <string name="unpair_device_successful">Cihaz başarıyla ayrıştırıldı.</string>
-    <string name="integrate_advanced_keyboard_into_the_view">Gelişmiş klavyeyi görünüme entegre edin</string>
     <string name="unknown">Bilinmiyor</string>
     <string name="use_the_gyroscope_to_control_the_mouse">Fareyi kontrol etmek için jiroskopu kullanın</string>
     <string name="open">Açık</string>

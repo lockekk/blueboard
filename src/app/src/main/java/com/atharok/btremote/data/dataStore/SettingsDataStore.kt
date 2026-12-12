@@ -17,8 +17,6 @@ import com.atharok.btremote.common.utils.DEFAULT_MOUSE_SPEED
 import com.atharok.btremote.common.utils.DEFAULT_MUST_CLEAR_INPUT_FIELD
 import com.atharok.btremote.common.utils.DEFAULT_SHOULD_INVERT_MOUSE_SCROLLING_DIRECTION
 import com.atharok.btremote.common.utils.DEFAULT_THEME
-import com.atharok.btremote.common.utils.DEFAULT_USE_ADVANCED_KEYBOARD
-import com.atharok.btremote.common.utils.DEFAULT_USE_ADVANCED_KEYBOARD_INTEGRATED
 import com.atharok.btremote.common.utils.DEFAULT_USE_BLACK_COLOR_FOR_DARK_THEME
 import com.atharok.btremote.common.utils.DEFAULT_USE_FULL_SCREEN
 import com.atharok.btremote.common.utils.DEFAULT_USE_GYROSCOPE
@@ -54,8 +52,6 @@ class SettingsDataStore(private val context: Context) {
         private const val DIRECT_MODE_DEVICES_KEY = "direct_mode_devices"
         private const val DIRECT_INPUT_COMMIT_TRIGGERS_KEY = "direct_input_commit_triggers_key"
         private const val MUST_CLEAR_INPUT_FIELD_KEY = "must_clear_input_field_key"
-        private const val USE_ADVANCED_KEYBOARD_KEY = "use_advanced_keyboard_key"
-        private const val USE_ADVANCED_KEYBOARD_INTEGRATED_KEY = "use_advanced_keyboard_integrated_key"
         private const val PHYSICAL_VOLUME_BUTTON_UP_ACTION_KEY = "physical_volume_button_up_action_key"
         private const val PHYSICAL_VOLUME_BUTTON_DOWN_ACTION_KEY = "physical_volume_button_down_action_key"
 
@@ -77,8 +73,6 @@ class SettingsDataStore(private val context: Context) {
     private val directModeDevicesKey = stringSetPreferencesKey(DIRECT_MODE_DEVICES_KEY)
     private val directInputCommitTriggersKey = stringSetPreferencesKey(DIRECT_INPUT_COMMIT_TRIGGERS_KEY)
     private val mustClearInputFieldKey = booleanPreferencesKey(MUST_CLEAR_INPUT_FIELD_KEY)
-    private val useAdvancedKeyboardKey = booleanPreferencesKey(USE_ADVANCED_KEYBOARD_KEY)
-    private val useAdvancedKeyboardIntegratedKey  = booleanPreferencesKey(USE_ADVANCED_KEYBOARD_INTEGRATED_KEY)
     private val physicalVolumeUpButtonActionKey = stringPreferencesKey(PHYSICAL_VOLUME_BUTTON_UP_ACTION_KEY)
     private val physicalVolumeDownButtonActionKey = stringPreferencesKey(PHYSICAL_VOLUME_BUTTON_DOWN_ACTION_KEY)
     private val favoriteDevicesKey = stringPreferencesKey(FAVORITE_DEVICES_KEY)
@@ -154,8 +148,6 @@ class SettingsDataStore(private val context: Context) {
                     DEFAULT_KEYBOARD_LANGUAGE
                 },
                 mustClearInputField = preferences[mustClearInputFieldKey] ?: DEFAULT_MUST_CLEAR_INPUT_FIELD,
-                useAdvancedKeyboard = preferences[useAdvancedKeyboardKey] ?: DEFAULT_USE_ADVANCED_KEYBOARD,
-                useAdvancedKeyboardIntegrated = preferences[useAdvancedKeyboardIntegratedKey] ?: DEFAULT_USE_ADVANCED_KEYBOARD_INTEGRATED,
                 remoteOsType = try {
                     RemoteOsType.valueOf(preferences[remoteOsTypeKey] ?: DEFAULT_REMOTE_OS_TYPE.name)
                 } catch (_: IllegalArgumentException) {
@@ -252,18 +244,6 @@ class SettingsDataStore(private val context: Context) {
     suspend fun saveMustClearInputField(mustClearInputField: Boolean) {
         context.dataStore.edit {
             it[mustClearInputFieldKey] = mustClearInputField
-        }
-    }
-
-    suspend fun saveUseAdvancedKeyboard(useAdvancedKeyboard: Boolean) {
-        context.dataStore.edit {
-            it[useAdvancedKeyboardKey] = useAdvancedKeyboard
-        }
-    }
-
-    suspend fun saveUseAdvancedKeyboardIntegrated(useAdvancedKeyboardIntegrated: Boolean) {
-        context.dataStore.edit {
-            it[useAdvancedKeyboardIntegratedKey] = useAdvancedKeyboardIntegrated
         }
     }
 

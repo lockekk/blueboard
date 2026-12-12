@@ -39,7 +39,6 @@
     <string name="keyboard_and_input_field">Teclat i camp d’entrada</string>
     <string name="source_code">Codi font</string>
     <string name="keyboard_language">Llengua del teclat</string>
-    <string name="advanced_keyboard">Teclat avançat</string>
     <string name="send">Envia</string>
     <string name="up">Amunt</string>
     <string name="down">Avall</string>
@@ -75,13 +74,7 @@
     <string name="app_name">Bluetooth Remote</string>
     <string name="automatic_connect">Connexió automàtica</string>
     <string name="bluetooth_failed_try_again">Torneu-ho a intentar.</string>
-    <string name="website">Lloc web</string>
     <string name="keyboard_language_info">Assegureu-vos que la llengua del teclat seleccionada coincideixi amb la que s’ha configurada al dispositiu remot.</string>
     <string name="connected_off">No s’ha connectat cap dispositiu</string>
     <string name="bluetooth_device_connecting_message">S’està provant de connectar al dispositiu «%1$s»…</string>
-    <string name="shift">Maj</string>
-    <string name="meta">Meta</string>
-    <string name="ctrl">Ctrl</string>
-    <string name="alt">Alt</string>
-    <string name="escape">Esc</string>
 </resources>

@@ -60,7 +60,6 @@
     <string name="about">О приложении</string>
     <string name="language">Язык</string>
     <string name="third_party_library">Сторонние библиотеки</string>
-    <string name="website">Сайт</string>
     <string name="source_code">Исходный код</string>
     <!-- Keyboard -->
     <string name="keyboard">Клавиатура</string>
@@ -75,7 +74,6 @@
     <string name="keyboard_czech">Чешский</string>
     <string name="send">Отправить</string>
     <string name="enter">Войти</string>
-    <string name="escape">Выйти</string>
     <string name="delete">Удалить</string>
     <!-- Remote button description -->
     <string name="pick">Выбрать</string>
@@ -125,23 +123,16 @@
     <string name="unpair_device">Отсоединить устройство</string>
     <string name="keyboard_polish">Польский</string>
     <string name="space_bar">Пробел</string>
-    <string name="advanced_keyboard">Расширенная клавиатура</string>
     <string name="closed_captions">Субтитры</string>
     <string name="menu">Меню</string>
-    <string name="meta">Meta</string>
-    <string name="ctrl">Ctrl</string>
-    <string name="alt">Alt</string>
-    <string name="alt_gr">Alt Gr</string>
     <string name="keyboard_turkish">Турецкий</string>
     <string name="use_the_gyroscope_to_control_the_mouse">Использовать гироскоп для управления мышью</string>
     <string name="print_screen">Снимок экрана</string>
-    <string name="shift">Shift</string>
     <string name="unpair_device_successful">Устройство успешно отсоединено.</string>
     <string name="enabled_automatic_connection_message">Хотите ли вы автоматически подключаться к этому устройству при запуске приложения?</string>
     <string name="open_bluetooth_settings">Откройте настройки Bluetooth</string>
     <string name="open">Открыть</string>
     <string name="connected_off">Нет подключенных устройств</string>
-    <string name="integrate_advanced_keyboard_into_the_view">Интегрировать расширенную клавиатуру в представление</string>
     <string name="keyboard_ukrainian">Украинский</string>
     <string name="keyboard_persian">Персидский</string>
     <string name="help_info_hid_service_not_initialized_message">Служба HID не инициализирована. Пожалуйста, ознакомьтесь со справкой.</string>
@@ -151,8 +142,6 @@
     <string name="advanced_options">Расширенные опции</string>
     <string name="add_to_favorites">Добавить в избранное</string>
     <string name="no_device_registered">На этом устройстве не зарегистрировано ни одного устройства.</string>
-    <string name="connect">Подключиться</string>
-    <string name="media_controls">Управление медиа</string>
     <string name="code_version">Версия %1$s</string>
     <string name="stop">Cтоп</string>
     <string name="screenshot">Скриншот</string>

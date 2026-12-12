@@ -64,9 +64,6 @@
     <string name="remote">Télécommande</string>
     <string name="more">Plus</string>
     <string name="disconnect">Se déconnecter</string>
-    <!-- Widgets -->
-    <string name="connect">Se connecter</string>
-    <string name="media_controls">Contrôles multimédia</string>
     <!-- Settings -->
     <string name="settings">Paramètres</string>
     <string name="appearance">Apparence</string>
@@ -84,7 +81,6 @@
     <string name="use_the_gyroscope_to_control_the_mouse">Utiliser le gyroscope pour contrôler la souris</string>
     <string name="keyboard_and_input_field">Clavier et champ de saisie</string>
     <string name="clear_input_field">Effacer le champ de saisie après l\'envoi du texte</string>
-    <string name="integrate_advanced_keyboard_into_the_view">Intégrer le clavier avancé à la vue</string>
     <string name="assign_action_volume_up_button">Attribuer une action au bouton volume haut</string>
     <string name="assign_action_volume_down_button">Attribuer une action au bouton volume bas</string>
     <string name="advanced_options">Options avancées</string>
@@ -92,7 +88,6 @@
     <string name="about">À propos</string>
     <string name="language">Langue</string>
     <string name="third_party_library">Bibliothèques tierces</string>
-    <string name="website">Site web</string>
     <string name="source_code">Code source</string>
     <string name="code_version">Version %1$s</string>
     <string name="default_option">Par défaut</string>
@@ -100,7 +95,6 @@
     <string name="keyboard">Clavier</string>
     <string name="keyboard_language">Langue du clavier</string>
     <string name="keyboard_language_info">Assurez-vous que la langue du clavier choisie soit identique à celle configurée sur l\'appareil distant.</string>
-    <string name="advanced_keyboard">Clavier avancé</string>
     <string name="keyboard_english_us">Anglais (États-Unis)</string>
     <string name="keyboard_english_uk">Anglais (Royaume-Uni)</string>
     <string name="keyboard_spanish">Espagnol</string>
@@ -120,16 +114,10 @@
     <string name="keyboard_arabic">Arabe</string>
     <string name="send">Envoyer</string>
     <string name="enter">Entrer</string>
-    <string name="escape">Echap</string>
     <string name="delete">Supprimer</string>
     <string name="keyboard_tab">Tab</string>
     <string name="space_bar">Barre espace</string>
     <string name="print_screen">Impression d\'écran</string>
-    <string name="shift">Shift</string>
-    <string name="meta">Meta</string>
-    <string name="ctrl">Ctrl</string>
-    <string name="alt">Alt</string>
-    <string name="alt_gr">Alt Gr</string>
     <string name="page_up">Page Up</string>
     <string name="page_down">Page Down</string>
     <!-- Remote button description -->

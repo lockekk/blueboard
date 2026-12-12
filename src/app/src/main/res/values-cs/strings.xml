@@ -60,7 +60,6 @@
     <string name="about">O aplikaci</string>
     <string name="language">Jazyk</string>
     <string name="third_party_library">Knihovny třetích stran</string>
-    <string name="website">Webové stránky</string>
     <string name="source_code">Zdrojový kód</string>
     <!-- Keyboard -->
     <string name="keyboard">Klávesnice</string>
@@ -76,7 +75,6 @@
     <string name="keyboard_polish">Polština</string>
     <string name="send">Odeslat</string>
     <string name="enter">Zadat</string>
-    <string name="escape">Escape</string>
     <string name="delete">Delete</string>
     <!-- Remote button description -->
     <string name="pick">Vybrat</string>

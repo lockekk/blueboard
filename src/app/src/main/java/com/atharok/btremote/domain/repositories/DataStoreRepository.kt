@@ -46,10 +46,6 @@ interface DataStoreRepository {
 
     suspend fun saveDirectInputCommitTriggers(triggers: Set<DirectInputCommitTrigger>)
 
-    suspend fun saveUseAdvancedKeyboard(useAdvancedKeyboard: Boolean)
-
-    suspend fun saveUseAdvancedKeyboardIntegrated(useAdvancedKeyboardIntegrated: Boolean)
-
     suspend fun savePhysicalVolumeUpButtonAction(physicalVolumeButtonAction: PhysicalVolumeButtonAction)
 
     suspend fun savePhysicalVolumeDownButtonAction(physicalVolumeButtonAction: PhysicalVolumeButtonAction)

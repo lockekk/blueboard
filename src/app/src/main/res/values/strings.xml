@@ -74,9 +74,6 @@
     <string name="more">More</string>
     <string name="disconnect">Disconnect</string>
 
-    <!-- Widgets -->
-    <string name="connect">Connect</string>
-    <string name="media_controls">Media controls</string>
 
     <!-- Settings -->
     <string name="settings">Settings</string>
@@ -95,7 +92,6 @@
     <string name="use_the_gyroscope_to_control_the_mouse">Use the gyroscope to control the mouse</string>
     <string name="keyboard_and_input_field">Keyboard and input field</string>
     <string name="clear_input_field">Clear input field after sending text</string>
-    <string name="integrate_advanced_keyboard_into_the_view">Integrate the advanced keyboard into the view</string>
     <string name="assign_action_volume_up_button">Assign an action to the volume up button</string>
     <string name="assign_action_volume_down_button">Assign an action to the volume down button</string>
     <string name="advanced_options">Advanced Options</string>
@@ -103,7 +99,8 @@
     <string name="about">About</string>
     <string name="language">Language</string>
     <string name="third_party_library">Third-party libraries</string>
-    <string name="website">Website</string>
+    <string name="thanks_upstream_title">Thanks to BtRemote</string>
+    <string name="thanks_upstream_summary">This app began as a fork of BtRemote by Atharok and its contributors, and is now developed separately. Thank you for the original work.</string>
     <string name="source_code">Source code</string>
     <string name="code_version">Version %1$s</string>
     <string name="default_option">Default</string>
@@ -112,7 +109,6 @@
     <string name="keyboard">Keyboard</string>
     <string name="keyboard_language">Keyboard language</string>
     <string name="keyboard_language_info">Ensure that the selected keyboard language matches the one configured on the remote device.</string>
-    <string name="advanced_keyboard">Advanced keyboard</string>
     <string name="keyboard_english_us">English (United States)</string>
     <string name="keyboard_english_uk">English (United Kingdom)</string>
     <string name="keyboard_spanish">Spanish</string>
@@ -180,16 +176,10 @@
     <string name="direct_input_commit_none">Only when leaving direct input</string>
     <string name="send">Send</string>
     <string name="enter">Enter</string>
-    <string name="escape">Esc</string>
     <string name="delete">Delete</string>
     <string name="keyboard_tab">Tab</string>
     <string name="space_bar">Space Bar</string>
     <string name="print_screen">Print Screen</string>
-    <string name="shift">Shift</string>
-    <string name="meta">Meta</string>
-    <string name="ctrl">Ctrl</string>
-    <string name="alt">Alt</string>
-    <string name="alt_gr">Alt Gr</string>
     <string name="page_up">Page Up</string>
     <string name="page_down">Page Down</string>
 

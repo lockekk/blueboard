@@ -7,8 +7,6 @@ import com.atharok.btremote.common.utils.DEFAULT_MOUSE_SPEED
 import com.atharok.btremote.common.utils.DEFAULT_MUST_CLEAR_INPUT_FIELD
 import com.atharok.btremote.common.utils.DEFAULT_REMOTE_OS_TYPE
 import com.atharok.btremote.common.utils.DEFAULT_SHOULD_INVERT_MOUSE_SCROLLING_DIRECTION
-import com.atharok.btremote.common.utils.DEFAULT_USE_ADVANCED_KEYBOARD
-import com.atharok.btremote.common.utils.DEFAULT_USE_ADVANCED_KEYBOARD_INTEGRATED
 import com.atharok.btremote.common.utils.DEFAULT_USE_GYROSCOPE
 import com.atharok.btremote.domain.entities.remoteInput.PhysicalVolumeButtonAction
 import com.atharok.btremote.domain.entities.remoteInput.keyboard.DirectInputCommitTrigger
@@ -25,8 +23,6 @@ data class RemoteSettings(
     // ---- Keyboard ----
     val keyboardLanguage: KeyboardLanguage = DEFAULT_KEYBOARD_LANGUAGE,
     val mustClearInputField: Boolean = DEFAULT_MUST_CLEAR_INPUT_FIELD,
-    val useAdvancedKeyboard: Boolean = DEFAULT_USE_ADVANCED_KEYBOARD,
-    val useAdvancedKeyboardIntegrated: Boolean = DEFAULT_USE_ADVANCED_KEYBOARD_INTEGRATED,
     val remoteOsType: RemoteOsType = DEFAULT_REMOTE_OS_TYPE,
     val directModeDevices: Set<String> = emptySet(),
     val remoteOsTypeByDevice: Map<String, RemoteOsType> = emptyMap(),

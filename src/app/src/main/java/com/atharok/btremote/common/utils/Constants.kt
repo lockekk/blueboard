@@ -9,7 +9,7 @@ const val NOTIFICATION_ID = 1
 const val NOTIFICATION_CHANNEL_ID = "notificationChannelId"
 
 const val SOURCE_CODE_LINK = "https://github.com/lockekk/android-hid"
-const val WEB_SITE_LINK = "https://github.com/lockekk/android-hid"
+const val UPSTREAM_LINK = "https://gitlab.com/Atharok/BtRemote"
 
 const val DATA_STORE_PREFERENCES_SETTINGS_NAME = "dataStoreSettings"
 
@@ -31,8 +31,6 @@ const val TAP_DRIFT_MAX_PX: Float = 5f
 // ---- Keyboard ----
 val DEFAULT_KEYBOARD_LANGUAGE: KeyboardLanguage = KeyboardLanguage.ENGLISH_US
 const val DEFAULT_MUST_CLEAR_INPUT_FIELD: Boolean = true
-const val DEFAULT_USE_ADVANCED_KEYBOARD: Boolean = false
-const val DEFAULT_USE_ADVANCED_KEYBOARD_INTEGRATED: Boolean = false
 val DEFAULT_REMOTE_OS_TYPE: RemoteOsType = RemoteOsType.IOS
 val DEFAULT_DIRECT_INPUT_COMMIT_TRIGGERS: Set<DirectInputCommitTrigger> = DirectInputCommitTrigger.entries.toSet()
 const val DIRECT_INPUT_IDLE_TIMEOUT_IN_MILLIS = 10_000L

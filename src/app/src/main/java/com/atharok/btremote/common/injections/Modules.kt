@@ -17,23 +17,6 @@ import com.atharok.btremote.data.repositories.BluetoothRepositoryImpl
 import com.atharok.btremote.data.repositories.DataStoreRepositoryImpl
 import com.atharok.btremote.data.repositories.GyroscopeSensorRepositoryImpl
 import com.atharok.btremote.data.sensor.GyroscopeSensor
-import com.atharok.btremote.domain.entities.remoteInput.keyboard.advancedKeyboard.ArabicAdvancedKeyboardLayout
-import com.atharok.btremote.domain.entities.remoteInput.keyboard.advancedKeyboard.BulgarianAdvancedKeyboardLayout
-import com.atharok.btremote.domain.entities.remoteInput.keyboard.advancedKeyboard.CzechAdvancedKeyboardLayout
-import com.atharok.btremote.domain.entities.remoteInput.keyboard.advancedKeyboard.EnglishUKAdvancedKeyboardLayout
-import com.atharok.btremote.domain.entities.remoteInput.keyboard.advancedKeyboard.EnglishUSAdvancedKeyboardLayout
-import com.atharok.btremote.domain.entities.remoteInput.keyboard.advancedKeyboard.FrenchAdvancedKeyboardLayout
-import com.atharok.btremote.domain.entities.remoteInput.keyboard.advancedKeyboard.GermanAdvancedKeyboardLayout
-import com.atharok.btremote.domain.entities.remoteInput.keyboard.advancedKeyboard.GreekAdvancedKeyboardLayout
-import com.atharok.btremote.domain.entities.remoteInput.keyboard.advancedKeyboard.HebrewAdvancedKeyboardLayout
-import com.atharok.btremote.domain.entities.remoteInput.keyboard.advancedKeyboard.PersianAdvancedKeyboardLayout
-import com.atharok.btremote.domain.entities.remoteInput.keyboard.advancedKeyboard.PolishAdvancedKeyboardLayout
-import com.atharok.btremote.domain.entities.remoteInput.keyboard.advancedKeyboard.PortugueseAdvancedKeyboardLayout
-import com.atharok.btremote.domain.entities.remoteInput.keyboard.advancedKeyboard.PortugueseBRAdvancedKeyboardLayout
-import com.atharok.btremote.domain.entities.remoteInput.keyboard.advancedKeyboard.RussianAdvancedKeyboardLayout
-import com.atharok.btremote.domain.entities.remoteInput.keyboard.advancedKeyboard.SpanishAdvancedKeyboardLayout
-import com.atharok.btremote.domain.entities.remoteInput.keyboard.advancedKeyboard.TurkishAdvancedKeyboardLayout
-import com.atharok.btremote.domain.entities.remoteInput.keyboard.advancedKeyboard.UkrainianAdvancedKeyboardLayout
 import com.atharok.btremote.domain.entities.remoteInput.keyboard.virtualKeyboard.ArabicVirtualKeyboardLayout
 import com.atharok.btremote.domain.entities.remoteInput.keyboard.virtualKeyboard.BulgarianVirtualKeyboardLayout
 import com.atharok.btremote.domain.entities.remoteInput.keyboard.virtualKeyboard.CzechVirtualKeyboardLayout
@@ -120,23 +103,6 @@ private val androidModule: Module = module {
     single { PersianVirtualKeyboardLayout() }
     single { ArabicVirtualKeyboardLayout() }
 
-    single { EnglishUSAdvancedKeyboardLayout(context = androidContext()) }
-    single { EnglishUKAdvancedKeyboardLayout(context = androidContext()) }
-    single { SpanishAdvancedKeyboardLayout(context = androidContext()) }
-    single { FrenchAdvancedKeyboardLayout(context = androidContext()) }
-    single { GermanAdvancedKeyboardLayout(context = androidContext()) }
-    single { RussianAdvancedKeyboardLayout(context = androidContext()) }
-    single { CzechAdvancedKeyboardLayout(context = androidContext()) }
-    single { PolishAdvancedKeyboardLayout(context = androidContext()) }
-    single { PortugueseAdvancedKeyboardLayout(context = androidContext()) }
-    single { PortugueseBRAdvancedKeyboardLayout(context = androidContext()) }
-    single { GreekAdvancedKeyboardLayout(context = androidContext()) }
-    single { TurkishAdvancedKeyboardLayout(context = androidContext()) }
-    single { HebrewAdvancedKeyboardLayout(context = androidContext()) }
-    single { BulgarianAdvancedKeyboardLayout(context = androidContext()) }
-    single { UkrainianAdvancedKeyboardLayout(context = androidContext()) }
-    single { PersianAdvancedKeyboardLayout(context = androidContext()) }
-    single { ArabicAdvancedKeyboardLayout(context = androidContext()) }
 
     factory<Locale> {
         androidContext().resources.configuration.locales[0]

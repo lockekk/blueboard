@@ -73,14 +73,6 @@ class SettingsViewModel(
         useCase.saveMustClearInputField(mustClearInputField)
     }
 
-    fun saveUseAdvancedKeyboard(useAdvancedKeyboard: Boolean) = viewModelScope.launch {
-        useCase.saveUseAdvancedKeyboard(useAdvancedKeyboard)
-    }
-
-    fun saveUseAdvancedKeyboardIntegrated(useAdvancedKeyboardIntegrated: Boolean) = viewModelScope.launch {
-        useCase.saveUseAdvancedKeyboardIntegrated(useAdvancedKeyboardIntegrated)
-    }
-
     fun savePhysicalVolumeUpButtonAction(physicalVolumeButtonAction: PhysicalVolumeButtonAction) = viewModelScope.launch {
         useCase.savePhysicalVolumeUpButtonAction(physicalVolumeButtonAction)
     }

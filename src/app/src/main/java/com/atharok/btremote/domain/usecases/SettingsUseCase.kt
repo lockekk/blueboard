@@ -70,14 +70,6 @@ class SettingsUseCase(private val dataStoreRepository: DataStoreRepository) {
         dataStoreRepository.saveMustClearInputField(mustClearInputField)
     }
 
-    suspend fun saveUseAdvancedKeyboard(useAdvancedKeyboard: Boolean) {
-        dataStoreRepository.saveUseAdvancedKeyboard(useAdvancedKeyboard)
-    }
-
-    suspend fun saveUseAdvancedKeyboardIntegrated(useAdvancedKeyboardIntegrated: Boolean) {
-        dataStoreRepository.saveUseAdvancedKeyboardIntegrated(useAdvancedKeyboardIntegrated)
-    }
-
     suspend fun savePhysicalVolumeUpButtonAction(physicalVolumeButtonAction: PhysicalVolumeButtonAction) {
         dataStoreRepository.savePhysicalVolumeUpButtonAction(physicalVolumeButtonAction)
     }
