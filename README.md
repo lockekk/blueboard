@@ -38,7 +38,7 @@ An iPad on a stand, a Mac on the other side of the room, a laptop you are presen
 
 ## Install
 
-Blueboard is not on an app store and has no packaged release yet, so for now you build it yourself (see [Building](#building)).
+Blueboard is not on an app store yet. Until a release APK is published here, build it yourself (see [Building](#building)).
 
 You need:
 
@@ -67,14 +67,23 @@ Blueboard is free and has no ads. If it saves you a trip to a keyboard and you w
 
 ## Building
 
-The app is in [`src`](src). You need JDK 21 and the Android SDK.
+The app is in [`src`](src). You need JDK 21 and the Android SDK. Releases are signed with your own key, so first create a keystore and tell Gradle about it in `src/local.properties` (keep that file and the keystore out of git):
+
+```properties
+storeFile=/path/to/your.keystore
+storePassword=...
+keyAlias=...
+keyPassword=...
+```
+
+Then build the release APK:
 
 ```shell
 cd src
-./gradlew assembleDefaultDebug
+./gradlew assembleDefaultRelease
 ```
 
-The APK ends up in `src/app/build/outputs/apk/default/debug/`. The [CI workflow](.github/workflows/apk.yml) shows the same build on GitHub Actions.
+The signed APK ends up in `src/app/build/outputs/apk/default/release/`. Copy it to your phone and open it, or install it with `adb install`.
 
 ## Thanks
 
