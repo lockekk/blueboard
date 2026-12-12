@@ -34,7 +34,6 @@
     <string name="remote">遥控</string>
     <string name="more">更多</string>
     <string name="disconnect">断开连接</string>
-    <string name="direction_arrows">方向箭头</string>
     <string name="settings">设置</string>
     <string name="appearance">外观</string>
     <string name="theme">主题</string>
@@ -84,7 +83,6 @@
     <string name="mouse_click_right">单击右键</string>
     <string name="mouse_click_middle">单击中键</string>
     <string name="connection">连接</string>
-    <string name="standby">待机</string>
     <string name="next_channel">下一个频道</string>
     <string name="bluetooth_device_connecting_message">正在连接到“%1$s”设备…</string>
     <string name="bluetooth_failed_to_connect_to_device">尝试连接到远程设备失败。</string>
@@ -115,7 +113,6 @@
     <string name="use_the_gyroscope_to_control_the_mouse">使用陀螺仪控制鼠标</string>
     <string name="keyboard_turkish">土耳其语</string>
     <string name="keyboard_hebrew">希伯来语</string>
-    <string name="use_minimalist_interface">使用简约的界面</string>
     <string name="automatic_connect">自动连接</string>
     <string name="enabled_automatic_connection_message">是否要在应用启动时自动连接到此设备？</string>
     <string name="disabled_automatic_connection_message">是否要禁用自动连接？</string>
@@ -124,18 +121,10 @@
     <string name="open_bluetooth_settings">打开蓝牙设置</string>
     <string name="done">完成</string>
     <string name="unknown">未知</string>
-    <string name="minimalist_interface_info">不显示电视频道按钮</string>
-    <string name="navigation_mode">导航模式</string>
-    <string name="d_pad">方向键</string>
-    <string name="d_pad_description">通过方向控制进行导航</string>
-    <string name="touchpad">触摸板</string>
     <string name="name_of_this_device">此设备的名称：%1$s。</string>
     <string name="unpair_device_successful">设备已成功取消配对。</string>
     <string name="unpair_device_failure">失败 ！设备无法取消配对。</string>
     <string name="full_screen">全屏</string>
-    <string name="user_interface">界面</string>
-    <string name="touchpad_description">通过触摸手势进行导航</string>
-    <string name="tv">电视</string>
     <string name="keyboard_bulgarian">保加利亚语</string>
     <string name="connected_off">未连接设备</string>
     <string name="open">打开</string>
@@ -143,8 +132,6 @@
     <string name="keyboard_ukrainian">乌克兰语</string>
     <string name="help_info_hid_service_not_initialized_message">HID 服务尚未初始化。请参阅帮助部分。</string>
     <string name="keyboard_persian">波斯语</string>
-    <string name="use_enter_for_selection_summary">仅在选择按钮不起作用时启用此选项</string>
-    <string name="use_enter_for_selection_title">使用 Enter 键进行选择</string>
     <string name="remove_from_favorites">从收藏中移除</string>
     <string name="hide_bluetooth_activation_button">在应用启动时隐藏蓝牙激活按钮</string>
     <string name="favorites">收藏</string>
@@ -154,7 +141,6 @@
     <string name="media_controls">媒体控制</string>
     <string name="no_device_registered">此设备上未注册任何设备。</string>
     <string name="code_version">版本 %1$s</string>
-    <string name="more_buttons">更多按钮</string>
     <string name="stop">停止</string>
     <string name="repeat">重复</string>
     <string name="previous_track">上一首</string>
@@ -170,7 +156,6 @@
     <string name="green_menu_button">绿</string>
     <string name="blue_menu_button">蓝</string>
     <string name="yellow_menu_button">黄</string>
-    <string name="use_mouse_navigation_by_default">默认使用鼠标导航</string>
     <string name="keyboard_tab">Tab</string>
     <string name="play_pause">播放/暂停</string>
     <string name="assign_action_volume_up_button">为音量调高按钮分配操作</string>
@@ -179,6 +164,5 @@
     <string name="page_up">向上翻页</string>
     <string name="page_down">向下翻页</string>
     <string name="mouse_scroll_speed">滚动速度</string>
-    <string name="show_remote_buttons_in_notification">在通知中显示遥控按钮</string>
     <string name="keyboard_arabic">阿拉伯语</string>
 </resources>

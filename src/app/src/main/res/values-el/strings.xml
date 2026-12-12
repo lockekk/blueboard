@@ -47,7 +47,6 @@
     <string name="remote">Χειριστήριο</string>
     <string name="more">Περισσότερα</string>
     <string name="disconnect">Αποσύνδεση</string>
-    <string name="direction_arrows">Βέλη κατεύθυνσης</string>
     <!-- Settings -->
     <string name="settings">Ρυθμίσεις</string>
     <string name="appearance">Εμφάνιση</string>
@@ -109,7 +108,6 @@
     <string name="mute">Σίγαση</string>
     <string name="home">Αρχική</string>
     <string name="back">Πίσω</string>
-    <string name="standby">Αναμονή</string>
     <string name="next_channel">Επόμενο κανάλι</string>
     <string name="previous_channel">Προηγούμενο κανάλι</string>
     <string name="power">Ισχύς</string>
@@ -135,19 +133,10 @@
     <string name="open_bluetooth_settings">Άνοιγμα ρυθμίσεων Bluetooth</string>
     <string name="done">Ολοκληρώθηκε</string>
     <string name="unknown">άγνωστο</string>
-    <string name="user_interface">Διεπαφή</string>
-    <string name="minimalist_interface_info">Δεν εμφανίζει τα κουμπιά των τηλεοπτικών καναλιών</string>
-    <string name="navigation_mode">Λειτουργία Πλοήγησης</string>
-    <string name="d_pad">Χειριστήριο D-pad</string>
-    <string name="touchpad">Επιφάνεια αφής</string>
-    <string name="touchpad_description">Πλοήγηση μέσω χειρονομιών αφής</string>
     <string name="full_screen">Πλήρης οθόνη</string>
-    <string name="d_pad_description">Πλοήγηση μέσω χειριστηρίων κατεύθυνσης</string>
-    <string name="tv">TV</string>
     <string name="unpair_device_successful">Η συσκευή έχει αποσυνδεθεί επιτυχώς.</string>
     <string name="enabled_automatic_connection_message">Θέλετε να συνδέεστε αυτόματα σε αυτήν τη συσκευή κατά την εκκίνηση της εφαρμογής;</string>
     <string name="unpair_device_failure">Αποτυχία! Δεν ήταν δυνατή η αποσύνδεση της συσκευής.</string>
-    <string name="use_minimalist_interface">Χρήση μινιμαλιστικής διεπαφής</string>
     <string name="keyboard_hebrew">Εβραϊκά</string>
     <string name="keyboard_bulgarian">Βουλγαρικά</string>
     <string name="connected_off">Καμία συνδεδεμένη συσκευή</string>
@@ -156,8 +145,6 @@
     <string name="keyboard_ukrainian">Ουκρανικό</string>
     <string name="help_info_hid_service_not_initialized_message">Η υπηρεσία HID δεν έχει αρχικοποιηθεί. Συμβουλευτείτε την ενότητα βοήθειας.</string>
     <string name="keyboard_persian">Περσικά</string>
-    <string name="use_enter_for_selection_title">Χρήση του κουμπιού Enter για επιλογή</string>
-    <string name="use_enter_for_selection_summary">Ενεργοποιήσετε το μόνο αν το κουμπί επιλογής δεν λειτουργεί</string>
     <string name="favorites">Αγαπημένα</string>
     <string name="remove_from_favorites">Διαγραφή από τα αγαπημένα</string>
     <string name="add_to_favorites">Προσθήκη στα αγαπημένα</string>
@@ -171,7 +158,6 @@
     <string name="blue_menu_button">Μπλε</string>
     <string name="green_menu_button">Πράσινο</string>
     <string name="red_menu_button">Κόκκινο</string>
-    <string name="more_buttons">Περισσότερα κουμπιά</string>
     <string name="stop">Τερματισμός</string>
     <string name="repeat">Επανάληψη</string>
     <string name="previous_track">Προηγούμενο κομμάτι</string>
@@ -183,7 +169,6 @@
     <string name="brightness_up">Φωτεινότητα +</string>
     <string name="brightness_down">Φωτεινότητα -</string>
     <string name="screenshot">Στιγμιότυπο οθόνης</string>
-    <string name="use_mouse_navigation_by_default">Χρήση πλοήγησης με ποντίκι από προεπιλογή</string>
     <string name="keyboard_tab">Καρτέλα</string>
     <string name="play_pause">Αναπαραγωγή / Παύση</string>
     <string name="page_down">Σελίδα κάτω</string>
@@ -192,6 +177,5 @@
     <string name="assign_action_volume_down_button">Αντιστοίχιση ενέργειας στο κουμπί μείωσης έντασης ήχου</string>
     <string name="assign_action_volume_up_button">Αντιστοίχιση ενέργειας στο κουμπί αύξησης έντασης ήχου</string>
     <string name="mouse_scroll_speed">Ταχύτητα κύλισης</string>
-    <string name="show_remote_buttons_in_notification">Εμφάνιση κουμπιών τηλεχειριστηρίου στην ειδοποίηση</string>
     <string name="keyboard_arabic">Αραβικά</string>
 </resources>

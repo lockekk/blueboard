@@ -79,14 +79,12 @@
     <string name="connected_on">Połączono z %1$s</string>
     <string name="clear_input_field">Wyczyść pole wprowadzania po wysłaniu tekstu</string>
     <string name="keyboard_english_us">Angielski (Stany Zjednoczone)</string>
-    <string name="direction_arrows">Strzałki kierunkowe</string>
     <string name="enter">Enter</string>
     <string name="up">Góra</string>
     <string name="down">Dół</string>
     <string name="left">Lewo</string>
     <string name="right">Prawo</string>
     <string name="home">Strona główna</string>
-    <string name="standby">Stan spoczynku</string>
     <string name="mouse_pad_tap">Kliknięcie</string>
     <string name="unpair">Rozparuj</string>
     <string name="keyboard_portuguese">Portugalski</string>
@@ -100,18 +98,9 @@
     <string name="keyboard_hebrew">Hebrajski</string>
     <string name="keyboard_bulgarian">Bułgarski</string>
     <string name="keyboard_ukrainian">Ukraiński</string>
-    <string name="tv">TV</string>
     <string name="connected_off">Brak podłączonych urządzeń</string>
     <string name="shift">Shift</string>
     <string name="integrate_advanced_keyboard_into_the_view">Zintegruj zaawansowaną klawiaturę z widokiem</string>
-    <string name="user_interface">Interfejs</string>
-    <string name="use_minimalist_interface">Używaj minimalistycznego interfejsu</string>
-    <string name="minimalist_interface_info">Nie wyświetla przycisków kanałów telewizyjnych</string>
-    <string name="navigation_mode">Tryb nawigacji</string>
-    <string name="d_pad">D-pad</string>
-    <string name="d_pad_description">Nawigacja za pomocą przycisków kierunkowych</string>
-    <string name="touchpad">Touchpad</string>
-    <string name="touchpad_description">Nawigacja poprzez gesty dotykowe</string>
     <string name="advanced_keyboard">Zaawansowana klawiatura</string>
     <string name="space_bar">Spacja</string>
     <string name="print_screen">Print Screen</string>
@@ -132,8 +121,6 @@
     <string name="done">Gotowe</string>
     <string name="unknown">nieznane</string>
     <string name="full_screen">Pełny ekran</string>
-    <string name="use_enter_for_selection_summary">Włącz tę opcję tylko wtedy, gdy przycisk wyboru nie działa</string>
-    <string name="use_enter_for_selection_title">Używaj klawisza Enter do wyboru</string>
     <string name="help_info_hid_service_not_initialized_message">Usługa HID nie została zainicjowana. Proszę zapoznać się z sekcją pomocy.</string>
     <string name="keyboard_persian">Perski</string>
 </resources>

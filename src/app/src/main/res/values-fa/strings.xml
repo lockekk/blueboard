@@ -45,7 +45,6 @@
     <string name="remote">دستگاه راه دور</string>
     <string name="more">بیشتر</string>
     <string name="disconnect">جدا شدن</string>
-    <string name="direction_arrows">پیکان‌های جهت</string>
     <string name="settings">تنظیمات</string>
     <string name="appearance">نما</string>
     <string name="theme">پوسته</string>
@@ -61,13 +60,6 @@
     <string name="keyboard_and_input_field">صفحه‌کلید و بخش ورودی متن</string>
     <string name="clear_input_field">پاک کردن متن ورودی پس از فرستادن متن</string>
     <string name="integrate_advanced_keyboard_into_the_view">یکپارچه‌سازی صفحه‌کلید پیشرفته در نما</string>
-    <string name="user_interface">رابط کاربری</string>
-    <string name="minimalist_interface_info">دکمه‌های کانال‌های تلویزیونی را نمایش نمی‌دهد</string>
-    <string name="navigation_mode">حالت ناوبری</string>
-    <string name="d_pad">کلیدهای جهت</string>
-    <string name="d_pad_description">ناوبری با کنترل‌های جهت‌دار</string>
-    <string name="touchpad">صفحه لمسی</string>
-    <string name="touchpad_description">ناوبری با حرکات لمسی</string>
     <string name="about">درباره</string>
     <string name="language">زبان</string>
     <string name="website">وبگاه</string>
@@ -94,7 +86,6 @@
     <string name="send">فرستادن</string>
     <string name="enter">واردکردن</string>
     <string name="escape">خروج</string>
-    <string name="use_minimalist_interface">به‌کار بردن سبک ساده</string>
     <string name="third_party_library">کتابخانه های شخص ثالث</string>
     <string name="delete">پاک‌کردن</string>
     <string name="space_bar">فاصله</string>
@@ -116,13 +107,11 @@
     <string name="mute">بی‌صدا</string>
     <string name="home">خانه</string>
     <string name="back">بازگشت</string>
-    <string name="standby">آماده‌به‌کار</string>
     <string name="next_channel">کانال بعدی</string>
     <string name="previous_channel">کانال پیشین</string>
     <string name="power">نیرو</string>
     <string name="menu">فهرست</string>
     <string name="closed_captions">زیرنویس بسته</string>
-    <string name="tv">تلویزیون</string>
     <string name="mouse">موشواره</string>
     <string name="mouse_click_left">کلیک چپ</string>
     <string name="mouse_click_right">کلیک راست</string>

@@ -42,12 +42,6 @@
     <string name="invert_mouse_scrolling_direction">Обърнете посоката на превъртане</string>
     <string name="keyboard_and_input_field">Клавиатура и поле за въвеждане</string>
     <string name="clear_input_field">Изчистете полето за въвеждане след изпращане на текст</string>
-    <string name="user_interface">Интерфейс</string>
-    <string name="use_minimalist_interface">Използвайте минималистичен интерфейс</string>
-    <string name="navigation_mode">Режим на управление</string>
-    <string name="d_pad">D-pad</string>
-    <string name="touchpad">Сензорен панел</string>
-    <string name="touchpad_description">Управление чрез жестове с докосване</string>
     <string name="language">Език</string>
     <string name="website">Уебсайт</string>
     <string name="source_code">Изходен код</string>
@@ -89,7 +83,6 @@
     <string name="power">Захранване</string>
     <string name="menu">Меню</string>
     <string name="closed_captions">Затворени надписи</string>
-    <string name="tv">TV</string>
     <string name="mouse">Мишка</string>
     <string name="mouse_click_right">Кликнете с десен бутон</string>
     <string name="mouse_click_middle">Кликнете в средата</string>
@@ -105,12 +98,9 @@
     <string name="use_the_gyroscope_to_control_the_mouse">Използвайте жироскопа, за да управлявате мишката</string>
     <string name="third_party_library">Библиотеки на трети страни</string>
     <string name="notification_channel_name">Bluetooth HID връзка</string>
-    <string name="d_pad_description">Управление чрез контроли за посока</string>
-    <string name="minimalist_interface_info">Не показва бутоните на телевизионните канали</string>
     <string name="about">Относно</string>
     <string name="ctrl">Ctrl</string>
     <string name="pick">Изберете</string>
-    <string name="standby">В режим на готовност</string>
     <string name="mouse_click_left">Кликнете с левия бутон</string>
     <string name="mouse_pad_tap">Докоснете</string>
     <string name="keyboard_greek">Гръцки</string>
@@ -127,7 +117,6 @@
     <string name="keyboard_language_info">Уверете се, че избраният език на клавиатурата съвпада с този, конфигуриран на отдалеченото устройство.</string>
     <string name="print_screen">PrtScr</string>
     <string name="connection">Свързване</string>
-    <string name="direction_arrows">Стрелки за посока</string>
     <string name="keyboard_bulgarian">Български</string>
     <string name="connected_off">Няма свързани устройства</string>
     <string name="open">Отвори</string>
@@ -135,8 +124,6 @@
     <string name="keyboard_ukrainian">Украински</string>
     <string name="keyboard_persian">Персийски</string>
     <string name="help_info_hid_service_not_initialized_message">Услугата HID не е инициализирана. Моля, вижте раздела за помощ.</string>
-    <string name="use_enter_for_selection_summary">Активирайте тази опция само ако бутонът за избор не работи</string>
-    <string name="use_enter_for_selection_title">Използвайте клавиша Enter за избор</string>
     <string name="favorites">Любими</string>
     <string name="remove_from_favorites">Премахни от любими</string>
     <string name="advanced_options">Разширени опции</string>
@@ -146,7 +133,6 @@
     <string name="media_controls">Контроли за медии</string>
     <string name="no_device_registered">На това устройство не е регистрирано нито едно устройство.</string>
     <string name="code_version">Версия %1$s</string>
-    <string name="more_buttons">Още бутони</string>
     <string name="stop">Стоп</string>
     <string name="repeat">Повторение</string>
     <string name="previous_track">Предишна песен</string>
@@ -162,7 +148,6 @@
     <string name="green_menu_button">Зелено</string>
     <string name="blue_menu_button">Синьо</string>
     <string name="yellow_menu_button">Жълто</string>
-    <string name="use_mouse_navigation_by_default">Използване на навигация с мишката по подразбиране</string>
     <string name="keyboard_tab">Раздел</string>
     <string name="play_pause">Възпроизвеждане / Пауза</string>
     <string name="assign_action_volume_up_button">Присвояване на действие на бутона за увеличаване на звука</string>
@@ -171,6 +156,5 @@
     <string name="page_up">Страница нагоре</string>
     <string name="page_down">Страница надолу</string>
     <string name="mouse_scroll_speed">Скорост на превъртане</string>
-    <string name="show_remote_buttons_in_notification">Показване на бутоните на дистанционното управление в известията</string>
     <string name="keyboard_arabic">Арабски</string>
 </resources>

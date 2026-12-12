@@ -34,7 +34,6 @@
     <string name="remote">Extern apparaat</string>
     <string name="more">Meer</string>
     <string name="disconnect">Verbinding verbreken</string>
-    <string name="direction_arrows">Navigatietoetsen</string>
     <string name="settings">Instellingen</string>
     <string name="appearance">Vormgeving</string>
     <string name="theme">Thema</string>
@@ -79,7 +78,6 @@
     <string name="mute">Dempen</string>
     <string name="home">Startscherm</string>
     <string name="back">Terug</string>
-    <string name="standby">Slaapstand</string>
     <string name="previous_channel">Vorig kanaal</string>
     <string name="mouse">Muis</string>
     <string name="mouse_click_left">Linksklikken</string>

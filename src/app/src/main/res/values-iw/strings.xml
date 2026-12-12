@@ -32,7 +32,6 @@
     <string name="remote">שלט</string>
     <string name="more">עוד</string>
     <string name="disconnect">התנתק</string>
-    <string name="direction_arrows">חצי כיוון</string>
     <string name="settings">הגדרות</string>
     <string name="appearance">מראה</string>
     <string name="theme">ערכת נושא</string>
@@ -86,7 +85,6 @@
     <string name="mute">השתק</string>
     <string name="home">בית</string>
     <string name="back">חזרה</string>
-    <string name="standby">המתנה</string>
     <string name="next_channel">ערוץ הבא</string>
     <string name="previous_channel">ערוץ הקודם</string>
     <string name="power">הפעלה</string>
@@ -112,18 +110,9 @@
     <string name="open_bluetooth_settings">פתחו את ההגדרות Bluetooth</string>
     <string name="unknown">לא ידוע</string>
     <string name="full_screen">מסך מלא</string>
-    <string name="user_interface">ממשק</string>
-    <string name="use_minimalist_interface">השתמש בממשק המינימליסטי</string>
-    <string name="minimalist_interface_info">אינו מציג את לחצני ערוץ הטלוויזיה</string>
-    <string name="navigation_mode">מצב ניווט</string>
-    <string name="d_pad">D-pad</string>
-    <string name="d_pad_description">ניווט באמצעות בקרות כיווניות</string>
-    <string name="touchpad">משטח נגיעה</string>
-    <string name="touchpad_description">ניווט באמצעות מחוות מגע</string>
     <string name="shift">Shift</string>
     <string name="meta">Meta</string>
     <string name="ctrl">Ctrl</string>
-    <string name="tv">טלוויזיה</string>
     <string name="escape">Esc</string>
     <string name="keyboard_bulgarian">בולגרית</string>
     <string name="alt">Alt</string>
@@ -137,8 +126,6 @@
     <string name="favorites">מועדפים</string>
     <string name="advanced_options">אפשרויות מתקדמות</string>
     <string name="keyboard_persian">פרסית</string>
-    <string name="use_enter_for_selection_title">השתמש במקש Enter עבור בחירה</string>
-    <string name="use_enter_for_selection_summary">אפשר אפשרות זו רק אם לחצן הבחירה אינו פועל</string>
     <string name="add_to_favorites">הוספה למועדפים</string>
     <string name="remove_from_favorites">הסרה מהמועדפים</string>
     <string name="hide_bluetooth_activation_button">הסתר לחצן הפעלת Bluetooth בעת פתיחת היישום</string>

@@ -43,7 +43,6 @@
     <string name="remote">Ovladač</string>
     <string name="more">Více</string>
     <string name="disconnect">Odpojit</string>
-    <string name="direction_arrows">Šipky</string>
     <!-- Settings -->
     <string name="settings">Nastavení</string>
     <string name="appearance">Vzhled</string>
@@ -92,7 +91,6 @@
     <string name="mute">Ztišit</string>
     <string name="home">Domů</string>
     <string name="back">Zpět</string>
-    <string name="standby">Standby</string>
     <string name="next_channel">Další kanál</string>
     <string name="previous_channel">Předchozí kanál</string>
     <!-- Mouse -->

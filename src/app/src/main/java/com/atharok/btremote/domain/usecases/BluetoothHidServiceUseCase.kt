@@ -37,6 +37,4 @@ class BluetoothHidServiceUseCase(
     fun sendRemoteReport(bytes: ByteArray): Boolean {
         return bluetoothRepository.sendReport(REMOTE_REPORT_ID, bytes)
     }
-
-    fun showRemoteButtonsInNotification(): Flow<Boolean> = dataStoreRepository.showRemoteButtonsInNotification()
 }

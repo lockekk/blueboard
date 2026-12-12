@@ -25,7 +25,6 @@
     <string name="remote">Remoto</string>
     <string name="more">Más</string>
     <string name="disconnect">Desconectar</string>
-    <string name="direction_arrows">Flechas de dirección</string>
     <string name="settings">Ajustes</string>
     <string name="appearance">Apariencia</string>
     <string name="theme">Tema</string>
@@ -70,7 +69,6 @@
     <string name="mute">Silenciar</string>
     <string name="home">Inicio</string>
     <string name="back">Atrás</string>
-    <string name="standby">En espera</string>
     <string name="next_channel">Siguiente canal</string>
     <string name="previous_channel">Canal anterior</string>
     <string name="mouse">Mouse</string>
@@ -118,27 +116,16 @@
     <string name="unknown">desconocido</string>
     <string name="open_bluetooth_settings">Abrir configuración del Bluetooth</string>
     <string name="full_screen">Pantalla completa</string>
-    <string name="user_interface">Interfaz</string>
-    <string name="d_pad_description">Navegación mediante los controles direccionales</string>
     <string name="keyboard_hebrew">Hebreo</string>
     <string name="open">Abrir</string>
-    <string name="minimalist_interface_info">No mostrar los botones del canal de TV</string>
     <string name="connected_off">Ningún dispositivo conectado</string>
-    <string name="use_minimalist_interface">Usar la interfaz minimalística</string>
     <string name="keyboard_bulgarian">Búlgaro</string>
-    <string name="navigation_mode">Modo de navegación</string>
-    <string name="touchpad_description">Navegación mediante gestos táctiles</string>
-    <string name="d_pad">Cruceta</string>
-    <string name="touchpad">Panel táctil</string>
     <string name="integrate_advanced_keyboard_into_the_view">Integrar el teclado avanzado en la vista</string>
-    <string name="tv">TV</string>
     <string name="keyboard_ukrainian">Ucraniano</string>
     <string name="keyboard_persian">Persa</string>
     <string name="favorites">Favoritos</string>
     <string name="add_to_favorites">Añadir a favoritos</string>
     <string name="remove_from_favorites">Quitar de favoritos</string>
-    <string name="use_enter_for_selection_title">Utiliza Enter para seleccionar</string>
-    <string name="use_enter_for_selection_summary">Habilita esta opción solo si el botón no funciona</string>
     <string name="advanced_options">Opciones avanzadas</string>
     <string name="hide_bluetooth_activation_button">Ocultar el botón para activar el Bluetooth al iniciar la aplicación</string>
     <string name="help_info_hid_service_not_initialized_message">Servicio HID no inicializado. Consulte la ayuda.</string>
@@ -146,7 +133,6 @@
     <string name="media_controls">Controles multimedia</string>
     <string name="no_device_registered">No hay ningún dispositivo registrado en este dispositivo.</string>
     <string name="code_version">Versión %1$s</string>
-    <string name="more_buttons">Más botones</string>
     <string name="stop">Detener</string>
     <string name="repeat">Repetir</string>
     <string name="previous_track">Pista anterior</string>
@@ -162,7 +148,6 @@
     <string name="green_menu_button">Verde</string>
     <string name="blue_menu_button">Azul</string>
     <string name="yellow_menu_button">Amarillo</string>
-    <string name="use_mouse_navigation_by_default">Navegación con el ratón por defecto</string>
     <string name="keyboard_tab">Tab</string>
     <string name="play_pause">Reproducir / Pausar</string>
     <string name="assign_action_volume_up_button">Asigna una acción al botón de subir volumen</string>
@@ -171,6 +156,5 @@
     <string name="page_up">Subir en la página</string>
     <string name="page_down">Bajar en la página</string>
     <string name="mouse_scroll_speed">Velocidad del desplazamiento</string>
-    <string name="show_remote_buttons_in_notification">Mostrar botones del control remoto en la notificación</string>
     <string name="keyboard_arabic">Árabe</string>
 </resources>

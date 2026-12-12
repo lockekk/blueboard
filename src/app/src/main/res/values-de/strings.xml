@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="direction_arrows">Richtungspfeile</string>
     <string name="next_channel">Nächster Kanal</string>
     <string name="previous_channel">Vorheriger Kanal</string>
     <string name="mouse">Maus</string>
@@ -77,7 +76,6 @@
     <string name="home">Zuhause</string>
     <string name="back">Zurück</string>
     <string name="app_name">Bluetooth Remote</string>
-    <string name="standby">Bereitschaft</string>
     <string name="bluetooth_failed_try_again">Bitte versuche es noch einmal.</string>
     <string name="theme_black_oled_info">Verbraucht weniger Energie auf OLED-Bildschirmen</string>
     <string name="third_party_library">Bibliotheken von Drittanbietern</string>
@@ -116,18 +114,9 @@
     <string name="open_bluetooth_settings">Öffne die Bluetooth-Einstellungen</string>
     <string name="done">Fertig</string>
     <string name="full_screen">Vollbild</string>
-    <string name="user_interface">Schnittstelle</string>
-    <string name="use_minimalist_interface">Benutze die minimalistische Schnittstelle</string>
-    <string name="navigation_mode">Navigationsmodus</string>
-    <string name="d_pad">D-Pad</string>
-    <string name="d_pad_description">Navigation mit Richtungssteuerung</string>
-    <string name="touchpad">Touchpad</string>
-    <string name="touchpad_description">Navigation mit Berührungsgesten</string>
     <string name="unknown">unbekannt</string>
     <string name="enabled_automatic_connection_message">Willst du mit diesem Gerät automatisch eine Verbindung beim App-Start herstellen?</string>
     <string name="unpair_device_successful">Das Gerät wurde erfolgreich getrennt.</string>
-    <string name="minimalist_interface_info">Zeige die TV-Kanal-Knöpfe nicht an</string>
-    <string name="tv">TV</string>
     <string name="keyboard_bulgarian">Bulgarisch</string>
     <string name="open">Öffnen</string>
     <string name="connected_off">Keine Geräte verbunden</string>
@@ -135,8 +124,6 @@
     <string name="keyboard_ukrainian">Ukrainisch</string>
     <string name="help_info_hid_service_not_initialized_message">Dieses Gerät wurde noch nicht initialisiert. Bitte schaue im Hilfebereich nach.</string>
     <string name="keyboard_persian">Persisch</string>
-    <string name="use_enter_for_selection_title">Benutze Enter-Taste zur Auswahl</string>
-    <string name="use_enter_for_selection_summary">Aktiviere diese Option nur, wenn die Select-Taste nicht funktioniert</string>
     <string name="favorites">Favoriten</string>
     <string name="add_to_favorites">Als Favorit hinzufügen</string>
     <string name="advanced_options">Erweiterte Optionen</string>
@@ -166,6 +153,4 @@
     <string name="blue_menu_button">Blau</string>
     <string name="yellow_menu_button">Gelb</string>
     <string name="no_device_registered">Auf diesem Gerät ist kein Gerät registriert.</string>
-    <string name="more_buttons">Weitere Schaltflächen</string>
-    <string name="use_mouse_navigation_by_default">Standardmäßig Mausnavigation verwenden</string>
 </resources>

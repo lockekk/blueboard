@@ -11,7 +11,6 @@ import android.content.Context
 import android.content.Intent
 import android.os.Binder
 import android.os.IBinder
-import android.widget.RemoteViews
 import androidx.core.app.NotificationCompat
 import androidx.glance.appwidget.updateAll
 import com.atharok.btremote.R
@@ -20,17 +19,10 @@ import com.atharok.btremote.common.utils.NOTIFICATION_ID
 import com.atharok.btremote.domain.usecases.BluetoothHidServiceUseCase
 import com.atharok.btremote.presentation.activities.MainActivity
 import com.atharok.btremote.presentation.glance.MediaControlWidget
-import com.atharok.btremote.presentation.services.NotificationBroadcastReceiver.Companion.ACTION_BACK
 import com.atharok.btremote.presentation.services.NotificationBroadcastReceiver.Companion.ACTION_DISCONNECT
-import com.atharok.btremote.presentation.services.NotificationBroadcastReceiver.Companion.ACTION_DOWN
-import com.atharok.btremote.presentation.services.NotificationBroadcastReceiver.Companion.ACTION_HOME
-import com.atharok.btremote.presentation.services.NotificationBroadcastReceiver.Companion.ACTION_LEFT
 import com.atharok.btremote.presentation.services.NotificationBroadcastReceiver.Companion.ACTION_MULTIMEDIA_NEXT
 import com.atharok.btremote.presentation.services.NotificationBroadcastReceiver.Companion.ACTION_MULTIMEDIA_PLAY_PAUSE
 import com.atharok.btremote.presentation.services.NotificationBroadcastReceiver.Companion.ACTION_MULTIMEDIA_PREVIOUS
-import com.atharok.btremote.presentation.services.NotificationBroadcastReceiver.Companion.ACTION_PICK
-import com.atharok.btremote.presentation.services.NotificationBroadcastReceiver.Companion.ACTION_RIGHT
-import com.atharok.btremote.presentation.services.NotificationBroadcastReceiver.Companion.ACTION_UP
 import com.atharok.btremote.presentation.services.NotificationBroadcastReceiver.Companion.ACTION_VOLUME_DOWN
 import com.atharok.btremote.presentation.services.NotificationBroadcastReceiver.Companion.ACTION_VOLUME_UP
 import kotlinx.coroutines.CoroutineScope
@@ -55,10 +47,7 @@ class BluetoothHidService : Service() {
                 when(it.state) {
                     STATE_CONNECTED -> {
                         if(currentConnectionState != STATE_CONNECTED) {
-                            updateNotificationForConnectedState(
-                                deviceName = it.deviceName,
-                                showRemoteButtonsInNotification = useCase.showRemoteButtonsInNotification().first()
-                            )
+                            updateNotificationForConnectedState(deviceName = it.deviceName)
                             currentConnectionState = STATE_CONNECTED
                         }
                         MediaControlWidget().updateAll(this@BluetoothHidService)
@@ -130,18 +119,10 @@ class BluetoothHidService : Service() {
         }.build()
     }
 
-    private fun updateNotificationForConnectedState(
-        deviceName: String,
-        showRemoteButtonsInNotification: Boolean
-    ) {
+    private fun updateNotificationForConnectedState(deviceName: String) {
         val notification = NotificationCompat.Builder(this, NOTIFICATION_CHANNEL_ID).apply {
             setSmallIcon(R.drawable.notification_icon)
-            if(showRemoteButtonsInNotification) {
-                setContentText(getString(R.string.connected_on, deviceName))
-                setCustomBigContentView(configureRemoteViews())
-            } else {
-                setContentTitle(getString(R.string.connected_on, deviceName))
-            }
+            setContentTitle(getString(R.string.connected_on, deviceName))
             setOngoing(true)
             //setContentIntent(createOpenApplicationPendingIntent())
             setStyle(NotificationCompat.DecoratedCustomViewStyle())
@@ -169,23 +150,6 @@ class BluetoothHidService : Service() {
     private fun updateNotificationForDisconnectedState() {
         val notification = createNotification()
         notificationManager.notify(NOTIFICATION_ID, notification)
-    }
-
-    private fun configureRemoteViews(): RemoteViews {
-        return RemoteViews(packageName, R.layout.notification_large_layout).apply {
-            this.setOnClickPendingIntent(R.id.notification_large_layout_volume_inc, createPendingIntent(ACTION_VOLUME_UP))
-            this.setOnClickPendingIntent(R.id.notification_large_layout_volume_dec, createPendingIntent(ACTION_VOLUME_DOWN))
-            this.setOnClickPendingIntent(R.id.notification_large_layout_play_pause, createPendingIntent(ACTION_MULTIMEDIA_PLAY_PAUSE))
-            this.setOnClickPendingIntent(R.id.notification_large_layout_previous, createPendingIntent(ACTION_MULTIMEDIA_PREVIOUS))
-            this.setOnClickPendingIntent(R.id.notification_large_layout_next, createPendingIntent(ACTION_MULTIMEDIA_NEXT))
-            this.setOnClickPendingIntent(R.id.notification_large_layout_left, createPendingIntent(ACTION_LEFT))
-            this.setOnClickPendingIntent(R.id.notification_large_layout_right, createPendingIntent(ACTION_RIGHT))
-            this.setOnClickPendingIntent(R.id.notification_large_layout_up, createPendingIntent(ACTION_UP))
-            this.setOnClickPendingIntent(R.id.notification_large_layout_down, createPendingIntent(ACTION_DOWN))
-            this.setOnClickPendingIntent(R.id.notification_large_layout_pick, createPendingIntent(ACTION_PICK))
-            this.setOnClickPendingIntent(R.id.notification_large_layout_back, createPendingIntent(ACTION_BACK))
-            this.setOnClickPendingIntent(R.id.notification_large_layout_home, createPendingIntent(ACTION_HOME))
-        }
     }
 
     private fun createPendingIntent(action: String): PendingIntent {

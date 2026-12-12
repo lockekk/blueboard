@@ -64,8 +64,6 @@
     <string name="remote">Télécommande</string>
     <string name="more">Plus</string>
     <string name="disconnect">Se déconnecter</string>
-    <string name="direction_arrows">Flèches de direction</string>
-    <string name="more_buttons">Boutons supplémentaires</string>
     <!-- Widgets -->
     <string name="connect">Se connecter</string>
     <string name="media_controls">Contrôles multimédia</string>
@@ -87,20 +85,9 @@
     <string name="keyboard_and_input_field">Clavier et champ de saisie</string>
     <string name="clear_input_field">Effacer le champ de saisie après l\'envoi du texte</string>
     <string name="integrate_advanced_keyboard_into_the_view">Intégrer le clavier avancé à la vue</string>
-    <string name="user_interface">Interface</string>
-    <string name="use_minimalist_interface">Utiliser l\'interface minimaliste</string>
-    <string name="minimalist_interface_info">N\'affiche pas les boutons des chaînes de télévision</string>
-    <string name="navigation_mode">Mode de navigation</string>
-    <string name="d_pad">D-pad</string>
-    <string name="d_pad_description">Navigation avec les flèches directionnelles</string>
-    <string name="touchpad">Pavé tactile</string>
-    <string name="touchpad_description">Navigation par gestes tactiles</string>
-    <string name="use_enter_for_selection_title">Utiliser la touche Entrée pour la sélection</string>
-    <string name="use_enter_for_selection_summary">Activez cette option uniquement si le bouton de sélection ne fonctionne pas</string>
     <string name="assign_action_volume_up_button">Attribuer une action au bouton volume haut</string>
     <string name="assign_action_volume_down_button">Attribuer une action au bouton volume bas</string>
     <string name="advanced_options">Options avancées</string>
-    <string name="show_remote_buttons_in_notification">Afficher les boutons de la télécommande dans la notification</string>
     <string name="hide_bluetooth_activation_button">Masquer le bouton d’activation Bluetooth au démarrage de l’application</string>
     <string name="about">À propos</string>
     <string name="language">Langue</string>
@@ -169,14 +156,12 @@
     <string name="mute">Sourdine</string>
     <string name="home">Accueil</string>
     <string name="back">Retour</string>
-    <string name="standby">Veille</string>
     <string name="next_channel">Chaîne suivante</string>
     <string name="previous_channel">Chaîne précédente</string>
     <string name="power">Power</string>
     <string name="menu">Menu</string>
     <string name="closed_captions">Sous-titres</string>
     <string name="screenshot">Capture d\'écran</string>
-    <string name="tv">TV</string>
     <string name="red_menu_button">Rouge</string>
     <string name="green_menu_button">Vert</string>
     <string name="blue_menu_button">Bleu</string>
@@ -195,5 +180,4 @@
     <string name="connected_off">Aucun appareil connecté</string>
     <!-- Help messages -->
     <string name="help_info_hid_service_not_initialized_message">Le service HID n\'a pas été initialisé. Veuillez consulter la section d\'aide pour plus d\'informations.</string>
-    <string name="use_mouse_navigation_by_default">Utiliser la navigation à la souris par défaut</string>
 </resources>

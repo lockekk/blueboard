@@ -43,30 +43,6 @@ enum class PhysicalVolumeButtonAction(
         pressedBytes = RemoteButtonProperties.BrightnessDownButton.input,
         releasedBytes = REMOTE_INPUT_NONE
     ),
-    DIRECTION_UP(
-        stringRes = R.string.up,
-        hidReportId = REMOTE_REPORT_ID,
-        pressedBytes = RemoteButtonProperties.MenuUpButton.input,
-        releasedBytes = REMOTE_INPUT_NONE
-    ),
-    DIRECTION_DOWN(
-        stringRes = R.string.down,
-        hidReportId = REMOTE_REPORT_ID,
-        pressedBytes = RemoteButtonProperties.MenuDownButton.input,
-        releasedBytes = REMOTE_INPUT_NONE
-    ),
-    DIRECTION_LEFT(
-        stringRes = R.string.left,
-        hidReportId = REMOTE_REPORT_ID,
-        pressedBytes = RemoteButtonProperties.MenuLeftButton.input,
-        releasedBytes = REMOTE_INPUT_NONE
-    ),
-    DIRECTION_RIGHT(
-        stringRes = R.string.right,
-        hidReportId = REMOTE_REPORT_ID,
-        pressedBytes = RemoteButtonProperties.MenuRightButton.input,
-        releasedBytes = REMOTE_INPUT_NONE
-    ),
     PAGE_UP(
         stringRes = R.string.page_up,
         hidReportId = KEYBOARD_REPORT_ID,

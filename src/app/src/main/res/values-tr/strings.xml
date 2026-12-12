@@ -34,7 +34,6 @@
     <string name="remote">Uzak</string>
     <string name="more">Daha fazla</string>
     <string name="disconnect">Bağlantıyı kes</string>
-    <string name="direction_arrows">Yön okları</string>
     <string name="settings">Ayarlar</string>
     <string name="appearance">Görünüm</string>
     <string name="theme">Tema</string>
@@ -87,7 +86,6 @@
     <string name="mute">Sessiz</string>
     <string name="home">Anasayfa</string>
     <string name="back">Geri</string>
-    <string name="standby">Hazırda Bekleme</string>
     <string name="next_channel">Sonraki kanal</string>
     <string name="previous_channel">Önceki kanal</string>
     <string name="power">Güç</string>
@@ -110,16 +108,11 @@
     <string name="automatic_shorten">Otomatik</string>
     <string name="name_of_this_device">Bu aygıtın adı: %1$s.</string>
     <string name="full_screen">Tam ekran</string>
-    <string name="user_interface">Arayüz</string>
-    <string name="use_minimalist_interface">Minimalist arayüzü kullan</string>
-    <string name="minimalist_interface_info">Televizyon kanalı düğmelerini göstermez</string>
     <string name="keyboard_hebrew">İbranice</string>
     <string name="enabled_automatic_connection_message">Uygulama başlatılınca bu aygıta otomatikman bağlanmak istiyor musunuz?</string>
     <string name="keyboard_bulgarian">Bulgarca</string>
     <string name="unpair_device_failure">Başarısız! Cihaz ayrıştırılamadı.</string>
     <string name="open_bluetooth_settings">Bluetooth ayarlarını açın</string>
-    <string name="navigation_mode">Navigasyon Modu</string>
-    <string name="d_pad">D-Pad</string>
     <string name="connected_off">Bağlı cihaz yok</string>
     <string name="enabled_bluetooth_visibility">Etkin Bluetooth görünürlüğü</string>
     <string name="unpair_device_successful">Cihaz başarıyla ayrıştırıldı.</string>
@@ -128,8 +121,4 @@
     <string name="use_the_gyroscope_to_control_the_mouse">Fareyi kontrol etmek için jiroskopu kullanın</string>
     <string name="open">Açık</string>
     <string name="done">Bitti</string>
-    <string name="d_pad_description">Yön kontrolleri ile navigasyon</string>
-    <string name="touchpad">Dokunmatik yüzey</string>
-    <string name="touchpad_description">Dokunmatik hareketlerle navigasyon</string>
-    <string name="tv">TV</string>
 </resources>

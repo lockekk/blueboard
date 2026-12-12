@@ -37,7 +37,6 @@
     <string name="remote">Controle</string>
     <string name="more">Mais</string>
     <string name="disconnect">Desconectar</string>
-    <string name="direction_arrows">Setas de direção</string>
     <string name="settings">Configurações</string>
     <string name="theme">Tema</string>
     <string name="theme_light">Claro</string>
@@ -76,7 +75,6 @@
     <string name="mute">Silenciar</string>
     <string name="home">Início</string>
     <string name="back">Voltar</string>
-    <string name="standby">Repouso</string>
     <string name="next_channel">Próximo canal</string>
     <string name="previous_channel">Canal anterior</string>
     <string name="mouse">Mouse</string>
@@ -118,16 +116,7 @@
     <string name="done">Pronto</string>
     <string name="unknown">desconhecido</string>
     <string name="full_screen">Tela cheia</string>
-    <string name="user_interface">Interface</string>
-    <string name="minimalist_interface_info">Não mostra os botões de canais de TV</string>
-    <string name="navigation_mode">Modo de navegação</string>
-    <string name="d_pad">Botões direcionais</string>
-    <string name="touchpad_description">Navegação por gestos de toque</string>
-    <string name="tv">TV</string>
     <string name="enabled_automatic_connection_message">Você gostaria de se conectar automaticamente neste dispositivo ao abrir o app?</string>
-    <string name="use_minimalist_interface">Usar a interface minimalista</string>
-    <string name="d_pad_description">Navegação via controles direcionais</string>
-    <string name="touchpad">Touchpad</string>
     <string name="keyboard_bulgarian">Búlgaro</string>
     <string name="open">Abrir</string>
     <string name="connected_off">Não há nenhum dispositivo conectado</string>
@@ -135,8 +124,6 @@
     <string name="keyboard_ukrainian">Ucraniano</string>
     <string name="keyboard_persian">Persa</string>
     <string name="help_info_hid_service_not_initialized_message">O serviço de HID não foi inicializado. Por favor consulte a seção de ajuda.</string>
-    <string name="use_enter_for_selection_summary">Ative essa opção apenas se o botão de selecionar não funcionar</string>
-    <string name="use_enter_for_selection_title">Usar a tecla Enter para seleção</string>
     <string name="favorites">Favoritos</string>
     <string name="add_to_favorites">Adicionar aos favoritos</string>
     <string name="advanced_options">Opções avançadas</string>
@@ -145,8 +132,6 @@
     <string name="connect">Conectar</string>
     <string name="media_controls">Controles de mídia</string>
     <string name="no_device_registered">Nenhum dispositivo está cadastrado neste dispositivo.</string>
-    <string name="more_buttons">Mais botões</string>
-    <string name="use_mouse_navigation_by_default">Usar navegação de mouse por padrão</string>
     <string name="code_version">Versão %1$s</string>
     <string name="keyboard_tab">Tab</string>
     <string name="play_pause">Pausar</string>
@@ -171,6 +156,5 @@
     <string name="page_up">Page Up</string>
     <string name="page_down">Page Down</string>
     <string name="mouse_scroll_speed">Velocidade de rolagem</string>
-    <string name="show_remote_buttons_in_notification">Mostrar botões do controle na notificação</string>
     <string name="keyboard_arabic">Árabe</string>
 </resources>
