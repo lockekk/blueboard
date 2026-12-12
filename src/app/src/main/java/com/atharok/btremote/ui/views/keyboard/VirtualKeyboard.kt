@@ -42,12 +42,10 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.isAltPressed
 import androidx.compose.ui.input.key.isCtrlPressed
 import androidx.compose.ui.input.key.isMetaPressed
-import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.key.utf16CodePoint
@@ -71,6 +69,7 @@ import com.atharok.btremote.common.utils.DIRECT_INPUT_IDLE_TIMEOUT_IN_MILLIS
 import com.atharok.btremote.common.utils.REMOTE_INPUT_NONE
 import com.atharok.btremote.domain.entities.remoteInput.RemoteButtonProperties
 import com.atharok.btremote.domain.entities.remoteInput.keyboard.DirectInputCommitTrigger
+import com.atharok.btremote.domain.entities.remoteInput.keyboard.KeyboardKey
 import com.atharok.btremote.domain.entities.remoteInput.keyboard.KeyboardShortcut
 import com.atharok.btremote.domain.entities.remoteInput.keyboard.RemoteOsType
 import com.atharok.btremote.domain.entities.remoteInput.keyboard.virtualKeyboard.VirtualKeyboardLayout
@@ -134,10 +133,38 @@ fun VirtualKeyboardModalBottomSheet(
             if (DirectInputCommitTrigger.ENTER in directInputCommitTriggers) state.commitDirect()
         }
 
+        // Keeps the direct text in step with a key that was just sent to the remote.
+        // Backspace, Space and Enter are mirrored. Any other key (arrows, Home, Tab, Ctrl/Cmd
+        // shortcuts, Paste...) moves the remote cursor or changes its text in ways the box cannot
+        // follow, so the typed text is committed and the box starts empty again.
+        val mirrorDirectKey: (ByteArray) -> Unit = { report ->
+            val modifier = report[0]
+            val key = report[1]
+            when {
+                modifier != 0.toByte() -> state.commitDirect()
+                key == KeyboardKey.KEY_DELETE.byte ->
+                    state.onDirectInput(state.directText.dropLastCodePoint())
+                key == KeyboardKey.KEY_SPACE_BAR.byte -> state.onDirectInput(state.directText + " ")
+                key == KeyboardKey.KEY_ENTER.byte -> endDirectOnEnter()
+                else -> state.commitDirect()
+            }
+        }
+
+        // Toolbar keys: the press is mirrored in direct mode, the release is only forwarded.
+        val toolbarSend: (ByteArray) -> Unit = { report ->
+            sendKeyboardKeyReport(report)
+            if (directInputMode && !report.contentEquals(REMOTE_INPUT_NONE)) mirrorDirectKey(report)
+        }
+
+        val shortcutTap: (ByteArray) -> Unit = { report ->
+            tapKey(report)
+            if (directInputMode) mirrorDirectKey(report)
+        }
+
         StatelessKeyboardView(
             state = state,
             focusRequester = focusRequester,
-            sendKeyboardKeyReport = sendKeyboardKeyReport,
+            sendKeyboardKeyReport = toolbarSend,
             sendTextReport = sendTextReport,
             directInputMode = directInputMode,
             onDirectInputModeChange = {
@@ -149,24 +176,36 @@ fun VirtualKeyboardModalBottomSheet(
             onDirectTextChange = { newText ->
                 // The remote cursor is always at the end, so send the diff against what is already out.
                 val old = state.directText
-                val common = min(old.length, newText.length).let { max ->
+                var common = min(old.length, newText.length).let { max ->
                     var i = 0
                     while (i < max && old[i] == newText[i]) i++
                     i
                 }
-                repeat(old.length - common) { tapKey(RemoteButtonProperties.KeyboardBackspaceButton.input) }
-                for (i in common until newText.length) tapKey(virtualKeyboardLayout.getKeyboardKey(newText[i]))
-                state.onDirectInput(newText)
+                // Do not split a surrogate pair (emoji): the remote deletes it with one Backspace.
+                if (common > 0 && old[common - 1].isHighSurrogate()) common--
+                repeat(old.codePointCount(common, old.length)) {
+                    tapKey(RemoteButtonProperties.KeyboardBackspaceButton.input)
+                }
+                // Only keep what the layout can type, so the box never shows text the remote lacks.
+                val typed = StringBuilder(newText.substring(0, common))
+                for (i in common until newText.length) {
+                    val report = virtualKeyboardLayout.getKeyboardKey(newText[i])
+                    if (report.contentEquals(REMOTE_INPUT_NONE)) continue
+                    tapKey(report)
+                    typed.append(newText[i])
+                }
+                state.onDirectInput(typed.toString())
             },
             onDirectEnter = {
                 tapKey(RemoteButtonProperties.KeyboardEnterButton.input)
                 endDirectOnEnter()
             },
-            onDirectEnterKeySent = endDirectOnEnter,
+            onDirectKeySent = mirrorDirectKey,
             onDirectFocusLost = {
                 if (DirectInputCommitTrigger.FOCUS_LOST in directInputCommitTriggers) state.commitDirect()
             },
             tapKey = tapKey,
+            shortcutTap = shortcutTap,
             remoteOsType = remoteOsType,
             toggleIPadKeyboard = toggleIPadKeyboard,
             modifier = Modifier
@@ -176,6 +215,10 @@ fun VirtualKeyboardModalBottomSheet(
         )
     }
 }
+
+/** Drops the last code point, so an emoji counts as one character like one Backspace does. */
+private fun String.dropLastCodePoint(): String =
+    if (isEmpty()) this else substring(0, offsetByCodePoints(length, -1))
 
 /** Greys out the first [count] characters: they are already sent. */
 private class SentTextTransformation(
@@ -204,9 +247,10 @@ private fun StatelessKeyboardView(
     onShowHistoryChange: (Boolean) -> Unit,
     onDirectTextChange: (String) -> Unit,
     onDirectEnter: () -> Unit,
-    onDirectEnterKeySent: () -> Unit,
+    onDirectKeySent: (ByteArray) -> Unit,
     onDirectFocusLost: () -> Unit,
     tapKey: (ByteArray) -> Unit,
+    shortcutTap: (ByteArray) -> Unit,
     remoteOsType: RemoteOsType,
     toggleIPadKeyboard: () -> Unit,
     modifier: Modifier = Modifier
@@ -261,12 +305,10 @@ private fun StatelessKeyboardView(
                             tapKey(mappedKey)
                             // Mirror the key in the box, so it shows what was sent.
                             val plain = !keyEvent.isCtrlPressed && !keyEvent.isAltPressed && !keyEvent.isMetaPressed
-                            when {
-                                keyEvent.key == Key.Enter -> onDirectEnterKeySent()
-                                keyEvent.key == Key.Backspace ->
-                                    state.onDirectInput(state.directText.dropLast(1))
-                                plain && keyEvent.utf16CodePoint >= 32 ->
-                                    state.onDirectInput(state.directText + keyEvent.utf16CodePoint.toChar())
+                            if (plain && keyEvent.utf16CodePoint >= 32) {
+                                state.onDirectInput(state.directText + keyEvent.utf16CodePoint.toChar())
+                            } else {
+                                onDirectKeySent(mappedKey)
                             }
                             true
                         } else false
@@ -289,7 +331,7 @@ private fun StatelessKeyboardView(
         ShortcutsRow(
             remoteOsType = remoteOsType,
             toggleIPadKeyboard = toggleIPadKeyboard,
-            tapKey = tapKey,
+            tapKey = shortcutTap,
             modifier = Modifier.fillMaxWidth()
         ) {
             IconButton(
