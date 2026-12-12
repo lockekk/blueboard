@@ -163,6 +163,8 @@
     <string name="shortcut_switch_app">Switch app</string>
     <string name="shortcut_escape">Esc</string>
     <string name="shortcut_tab">Tab</string>
+    <string name="shortcut_interrupt">Ctrl+C, stop the running program</string>
+    <string name="control_ctrl_c" translatable="false">Ctrl+C</string>
     <string name="direct_input_commit_title">Direct input: finish typing on</string>
     <string name="direct_input_commit_info">When direct typing counts as done and the text is added to the history. Closing the keyboard or leaving direct input always finishes it.</string>
     <string name="direct_input_commit_idle">No typing for 10 seconds</string>

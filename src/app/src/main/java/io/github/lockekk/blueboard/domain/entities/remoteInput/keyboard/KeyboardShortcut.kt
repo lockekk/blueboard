@@ -25,7 +25,8 @@ enum class KeyboardShortcut(@param:StringRes val label: Int) {
     GO_HOME(R.string.shortcut_go_home),
     SWITCH_APP(R.string.shortcut_switch_app),
     ESCAPE(R.string.shortcut_escape),
-    TAB(R.string.shortcut_tab);
+    TAB(R.string.shortcut_tab),
+    INTERRUPT(R.string.shortcut_interrupt);
 
     fun report(os: RemoteOsType): ByteArray {
         val mac = os.usesCommandKey
@@ -59,6 +60,8 @@ enum class KeyboardShortcut(@param:StringRes val label: Int) {
             SWITCH_APP -> r(if (mac) primary else KeyboardKey.KEY_ALT.byte, KeyboardKey.KEY_TAB)
             ESCAPE -> r(none, KeyboardKey.KEY_ESCAPE)
             TAB -> r(none, KeyboardKey.KEY_TAB)
+            // Real Ctrl+C on every OS, macOS and iPadOS included: it stops the running program in a terminal.
+            INTERRUPT -> r(KeyboardKey.KEY_CTRL_LEFT.byte, KeyboardKey.ROW_4_KEY_03)
         }
     }
 }

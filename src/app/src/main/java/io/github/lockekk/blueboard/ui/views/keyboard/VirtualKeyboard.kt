@@ -9,6 +9,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import io.github.lockekk.blueboard.common.utils.icons.ControlIcons
 import io.github.lockekk.blueboard.ui.components.customButtons.IconSurfaceButton
+import io.github.lockekk.blueboard.ui.components.customButtons.SurfaceButton
 import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -39,6 +40,8 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -461,7 +464,7 @@ private val panelArrows = listOf(
     PanelArrow(RemoteButtonProperties.KeyboardRightButton, ControlIcons.ArrowRight)
 )
 
-/** Arrows, then the edit shortcuts, all icon keys of one size. Shortcuts use the keys of the remote OS. */
+/** Arrows, then the edit shortcuts and Ctrl+C, all keys of one size. Edit shortcuts use the keys of the remote OS. */
 @Composable
 private fun MoreKeysPanel(
     remoteOsType: RemoteOsType,
@@ -502,6 +505,25 @@ private fun MoreKeysPanel(
                     )
                 }
             }
+        }
+
+        // Ctrl+C on every OS, so it stops a program in a terminal. Same size as the keys above.
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap)) {
+            val interruptLabel = stringResource(id = KeyboardShortcut.INTERRUPT.label)
+            SurfaceButton(
+                touchDown = { shortcutTap(KeyboardShortcut.INTERRUPT.report(remoteOsType)) },
+                touchUp = {},
+                modifier = Modifier.weight(1f).height(48.dp).border(1.dp, outline, shape),
+                shape = shape
+            ) {
+                Text(
+                    text = stringResource(id = R.string.control_ctrl_c),
+                    style = MaterialTheme.typography.labelLarge,
+                    maxLines = 1,
+                    modifier = Modifier.clearAndSetSemantics { contentDescription = interruptLabel }
+                )
+            }
+            repeat(3) { Spacer(modifier = Modifier.weight(1f)) }
         }
     }
 }
