@@ -284,9 +284,9 @@ private fun DevicesListView(
         modifier = modifier,
         contentPadding = contentPadding
     ) {
-        item {
+        // The card only appears when something is wrong: the HID service is not running.
+        if (!isBluetoothServiceRunning) item {
             InfoView(
-                isBluetoothServiceRunning = isBluetoothServiceRunning,
                 modifier = Modifier.padding(
                     horizontal = dimensionResource(R.dimen.padding_max),
                     vertical = dimensionResource(R.dimen.padding_large)
@@ -380,7 +380,6 @@ private fun DevicesListView(
 
 @Composable
 private fun InfoView(
-    isBluetoothServiceRunning: Boolean,
     modifier: Modifier = Modifier
 ) {
     DefaultElevatedCard(modifier = modifier) {
@@ -391,30 +390,10 @@ private fun InfoView(
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.Start
         ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(bottom = dimensionResource(id = R.dimen.padding_medium)),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_normal))
-            ) {
-                Icon(
-                    imageVector = AppIcons.Info,
-                    contentDescription = stringResource(R.string.information)
-                )
-                TextMedium(
-                    text = stringResource(R.string.information),
-                    maxLines = 1
-                )
-            }
-            if(!isBluetoothServiceRunning) {
-                TextNormalSecondary(
-                    text = stringResource(R.string.help_info_hid_service_not_initialized_message),
-                    color = MaterialTheme.colorScheme.error
-                )
-            } else {
-                TextNormalSecondary(text = stringResource(R.string.help_info_message))
-            }
+            TextNormalSecondary(
+                text = stringResource(R.string.help_info_hid_service_not_initialized_message),
+                color = MaterialTheme.colorScheme.error
+            )
         }
     }
 }
