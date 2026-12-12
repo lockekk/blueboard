@@ -62,11 +62,22 @@ jobs:
           chmod +x ./gradlew
           ./gradlew assembleDefaultRelease --stacktrace
 
-      - name: Check the signature
+      # The only signing key this app may be released with. It is the same
+      # fingerprint the README tells people to check. A different key would make
+      # an APK that installed copies cannot update to, so stop before the upload.
+      - name: Check the signature and the signing key
+        env:
+          EXPECTED_SIGNER_SHA256: e6ed053c91e94e05622590664b7ef2a802b38b1995f0b978c2e291c589f755ae
         run: |
+          set -euo pipefail
           apk=$(ls src/app/build/outputs/apk/default/release/*.apk)
           apksigner=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
-          "$apksigner" verify --print-certs "$apk"
+          "$apksigner" verify --print-certs "$apk" | tee "$RUNNER_TEMP/certs.txt"
+          actual=$(grep 'certificate SHA-256 digest' "$RUNNER_TEMP/certs.txt" | head -1 | sed 's/.*: //' | tr -d ' ' | tr 'A-F' 'a-f')
+          if [ "$actual" != "$EXPECTED_SIGNER_SHA256" ]; then
+            echo "::error::The APK is signed with an unexpected key (SHA-256 $actual)."
+            exit 1
+          fi
           sha256sum "$apk"
 
       - name: Remove the signing key from the runner
