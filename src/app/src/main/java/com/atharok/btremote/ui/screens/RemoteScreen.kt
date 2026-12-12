@@ -98,7 +98,6 @@ fun RemoteScreen(
                 disconnectDevice = {
                     remoteViewModel.disconnectDevice()
                 },
-                toggleIPadKeyboard = remoteViewModel::toggleIPadKeyboard,
                 useAdvancedKeyboardIntegrated = remoteSettings.useAdvancedKeyboard && remoteSettings.useAdvancedKeyboardIntegrated,
                 isKeyboardVisible = isKeyboardVisible,
                 onKeyboardVisibleChanged = { isKeyboardVisible = it },
@@ -112,7 +111,8 @@ fun RemoteScreen(
                 keyboardLanguage = remoteSettings.keyboardLanguage,
                 remoteOsType = remoteOsType,
                 sendRemoteKeyReport = remoteViewModel.sendRemoteReport,
-                sendKeyboardKeyReport = remoteViewModel.sendKeyboardReport
+                sendKeyboardKeyReport = remoteViewModel.sendKeyboardReport,
+                toggleIPadKeyboard = remoteViewModel::toggleIPadKeyboard
             )
         },
         navigationLayout = {
@@ -189,8 +189,8 @@ private fun StatelessRemoteScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .padding(horizontal = dimensionResource(id = R.dimen.padding_large)),
-            verticalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_medium))
+                .padding(horizontal = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             Box(
                 modifier = Modifier
@@ -221,7 +221,8 @@ private fun RemoteLayout(
     keyboardLanguage: KeyboardLanguage,
     remoteOsType: RemoteOsType,
     sendRemoteKeyReport: (ByteArray) -> Unit,
-    sendKeyboardKeyReport: (ByteArray) -> Unit
+    sendKeyboardKeyReport: (ByteArray) -> Unit,
+    toggleIPadKeyboard: () -> Unit
 ) {
     FadeAnimatedContent(targetState = isAdvancedKeyboardVisible) {
         if (it) {
@@ -236,6 +237,7 @@ private fun RemoteLayout(
                 remoteOsType = remoteOsType,
                 sendRemoteKeyReport = sendRemoteKeyReport,
                 sendKeyboardKeyReport = sendKeyboardKeyReport,
+                toggleIPadKeyboard = toggleIPadKeyboard,
                 modifier = Modifier.fillMaxWidth()
             )
         }
@@ -295,7 +297,6 @@ private fun TopBarActions(
     onRemoteOsTypeChange: (RemoteOsType) -> Unit,
     navigateToSettings: () -> Unit,
     disconnectDevice: () -> Unit,
-    toggleIPadKeyboard: () -> Unit,
     useAdvancedKeyboardIntegrated: Boolean,
     isKeyboardVisible: Boolean,
     onKeyboardVisibleChanged: (Boolean) -> Unit,
@@ -332,13 +333,6 @@ private fun TopBarActions(
             contentDescription = stringResource(id = R.string.keyboard)
         )
     }
-
-    // Show or hide the iPad's own on-screen keyboard
-    BasicIconButton(
-        onClick = toggleIPadKeyboard,
-        icon = AppIcons.IPadKeyboardToggle,
-        contentDescription = stringResource(id = R.string.toggle_ipad_keyboard)
-    )
 
     var showOsPicker by rememberSaveable { mutableStateOf(false) }
     if (showOsPicker) {

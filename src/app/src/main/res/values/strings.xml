@@ -201,6 +201,8 @@
     <string name="shortcut_page_down">Page down</string>
     <string name="shortcut_top">Top</string>
     <string name="shortcut_bottom">Bottom</string>
+    <string name="control_home">Home</string>
+    <string name="control_apps">Apps</string>
     <string name="shortcut_go_home">Home screen</string>
     <string name="shortcut_switch_app">Switch app</string>
     <string name="shortcut_escape">Esc</string>

@@ -23,6 +23,8 @@ import com.atharok.btremote.domain.entities.remoteInput.MouseAction
 import com.atharok.btremote.ui.components.customButtons.EmptySurfaceButton
 import com.atharok.btremote.ui.components.customButtons.IconHoldButton
 
+private val PAD_CORNER_RADIUS = 18.dp
+
 @Composable
 fun MousePadLayout(
     mouseSpeed: Float,
@@ -64,7 +66,7 @@ fun MousePadLayout(
                     sendMouseInput(mouseAction.value, 0f, 0f, mouseWheel)
                 },
                 shape = RoundedCornerShape(
-                    topStart = dimensionResource(id = R.dimen.card_corner_radius),
+                    topStart = PAD_CORNER_RADIUS,
                     topEnd = 0.dp,
                     bottomEnd = 0.dp,
                     bottomStart = 0.dp
@@ -119,7 +121,7 @@ private fun MouseButtonsLayout(
                 topLeft = 0.dp,
                 topRight = 0.dp,
                 bottomRight = 0.dp,
-                bottomLeft = dimensionResource(id = R.dimen.card_corner_radius)
+                bottomLeft = PAD_CORNER_RADIUS
             )
         )
 
@@ -147,7 +149,7 @@ private fun MouseButtonsLayout(
             shape = AbsoluteRoundedCornerShape(
                 topLeft = 0.dp,
                 topRight = 0.dp,
-                bottomRight = dimensionResource(id = R.dimen.card_corner_radius),
+                bottomRight = PAD_CORNER_RADIUS,
                 bottomLeft = 0.dp
             )
         )
@@ -177,7 +179,7 @@ private fun ScrollMouseButtonsLayout(
                 .weight(0.5f)
                 .padding(bottom = dimensionResource(id = R.dimen.padding_min)),
             durationBetweenRepeatsInMillis = getScrollDurationBetweenRepeats(scrollSpeed),
-            shape = RoundedCornerShape(topEnd = dimensionResource(id = R.dimen.card_corner_radius))
+            shape = RoundedCornerShape(topEnd = PAD_CORNER_RADIUS)
         )
 
         IconHoldButton(
