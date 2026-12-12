@@ -17,9 +17,11 @@ Nothing to install on the other device: the phone shows up as an ordinary Blueto
 
 <br><br>
 
-<img src="docs/screenshots/remote.png" width="270" alt="The remote screen: media and volume keys, brightness, Home and app switcher, and a large trackpad">
-&nbsp;&nbsp;
-<img src="docs/screenshots/typing.png" width="270" alt="The typing sheet with the arrow and edit-shortcut panel open">
+<img src="docs/screenshots/remote.png" width="230" alt="The remote screen: media and volume keys, brightness, Home and app switcher, and a large trackpad">
+&nbsp;
+<img src="docs/screenshots/typing.png" width="230" alt="The typing sheet above the phone's own keyboard">
+&nbsp;
+<img src="docs/screenshots/keys.png" width="230" alt="The arrow and edit-shortcut keys opened under the typing box">
 
 </div>
 
