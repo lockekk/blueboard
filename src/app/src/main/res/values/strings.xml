@@ -8,7 +8,7 @@
         If you choose to translate it, ensure that the name is 11 characters or fewer if possible.
         If the text exceeds 11 characters, it's not a problem, but it may not display entirely in all launchers.
     -->
-    <string name="app_name">BT Remote</string>
+    <string name="app_name">Bluetooth Remote</string>
     <string name="open">Open</string>
     <string name="close">Close</string>
     <string name="error">Error</string>
@@ -288,7 +288,7 @@
     <string name="help_missing_device_message">If the remote device does not appear in the list of paired devices, you need to pair it by pressing the icon in the top bar.</string>
     <string name="help_device_failed_connection_title">Connection failure</string>
     <string name="help_device_failed_connection_message_1">If you\'re unable to connect to the remote device, please make sure to follow the instructions below:</string>
-    <string name="help_device_failed_connection_check_1">• Ensure that the remote device operates on Android or Android TV.</string>
+    <string name="help_device_failed_connection_check_1">• Ensure that the remote device operates on Android or macOS/iOS/iPadOS/tvOS/Windows/Linux.</string>
     <string name="help_device_failed_connection_check_2">• Make sure that the Bluetooth function is enabled on the remote device.</string>
     <string name="help_device_failed_connection_check_3">• Make sure that both devices are close enough to each other.</string>
     <string name="help_device_failed_connection_check_4">• Try connecting several times.</string>

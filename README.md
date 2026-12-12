@@ -35,11 +35,9 @@ Unlike network remote-control tools, this does not require a companion applicati
 
 ## Implementation
 
-**Remote** registers with Android's `BluetoothHidDevice` profile and sends HID reports for keyboard, mouse, and remote control actions. This build uses the upstream project as a submodule in [`src`](src) with additional modifications in [`patches`](patches).
+**Remote** registers with Android's `BluetoothHidDevice` profile and sends HID reports for keyboard, mouse, and remote control actions. The app source is in [`src`](src); it began as upstream BtRemote 1.12.1 and is now maintained in this repository.
 
 ```shell
-git submodule update --init --recursive
-./build.sh
 cd src
 ./gradlew assembleDefaultDebug
 ```

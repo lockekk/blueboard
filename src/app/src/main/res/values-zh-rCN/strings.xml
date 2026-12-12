@@ -8,7 +8,7 @@
         If you choose to translate it, ensure that the name is 11 characters or fewer if possible.
         If the text exceeds 11 characters, it's not a problem, but it may not display entirely in all launchers.
     -->
-    <string name="app_name">BT Remote</string>
+    <string name="app_name">Bluetooth Remote</string>
     <string name="bluetooth_permission_denied_message">您已拒绝蓝牙访问。</string>
     <string name="activation">激活</string>
     <string name="bluetooth_disabled_message">必须启用设备上的蓝牙才能连接到远程设备。</string>
@@ -83,7 +83,7 @@
     <string name="help">帮助</string>
     <string name="help_missing_device_title">缺少设备</string>
     <string name="help_device_failed_connection_title">连接失败</string>
-    <string name="help_device_failed_connection_check_1">• 确保远程设备在 Android 或 Android TV 上运行。</string>
+    <string name="help_device_failed_connection_check_1">• 确保远程设备在 Android 或 macOS/iOS/iPadOS/tvOS/Windows/Linux 上运行。</string>
     <string name="help_device_failed_connection_check_2">• 确保已启用远程设备上的蓝牙。</string>
     <string name="help_device_failed_connection_check_3">• 确保设备彼此距离足够近。</string>
     <string name="help_device_failed_connection_check_4">• 尝试多连接几次。</string>

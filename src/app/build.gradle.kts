@@ -16,11 +16,11 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.atharok.btremote"
+        applicationId = "io.github.lockekk.btremote"
         minSdk = 28
         targetSdk = 36
-        versionCode = 26
-        versionName = "1.12.1"
+        versionCode = 7
+        versionName = "0.0.7"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
