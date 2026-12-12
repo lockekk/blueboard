@@ -1,0 +1,311 @@
+package io.github.lockekk.blueboard.data.dataStore
+
+import android.content.Context
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.emptyPreferences
+import androidx.datastore.preferences.core.floatPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
+import io.github.lockekk.blueboard.common.extensions.dataStore
+import io.github.lockekk.blueboard.common.utils.DEFAULT_DIRECT_INPUT_COMMIT_TRIGGERS
+import io.github.lockekk.blueboard.common.utils.DEFAULT_KEYBOARD_LANGUAGE
+import io.github.lockekk.blueboard.common.utils.DEFAULT_REMOTE_OS_TYPE
+import io.github.lockekk.blueboard.common.utils.DEFAULT_MOUSE_SCROLL_SPEED
+import io.github.lockekk.blueboard.common.utils.DEFAULT_MOUSE_SPEED
+import io.github.lockekk.blueboard.common.utils.DEFAULT_MUST_CLEAR_INPUT_FIELD
+import io.github.lockekk.blueboard.common.utils.DEFAULT_SHOULD_INVERT_MOUSE_SCROLLING_DIRECTION
+import io.github.lockekk.blueboard.common.utils.DEFAULT_THEME
+import io.github.lockekk.blueboard.common.utils.DEFAULT_USE_BLACK_COLOR_FOR_DARK_THEME
+import io.github.lockekk.blueboard.common.utils.DEFAULT_USE_FULL_SCREEN
+import io.github.lockekk.blueboard.common.utils.DEFAULT_USE_GYROSCOPE
+import io.github.lockekk.blueboard.common.utils.isDynamicColorsAvailable
+import io.github.lockekk.blueboard.domain.entities.remoteInput.PhysicalVolumeButtonAction
+import io.github.lockekk.blueboard.domain.entities.remoteInput.keyboard.DirectInputCommitTrigger
+import io.github.lockekk.blueboard.domain.entities.remoteInput.keyboard.KeyboardLanguage
+import io.github.lockekk.blueboard.domain.entities.remoteInput.keyboard.RemoteOsType
+import io.github.lockekk.blueboard.domain.entities.settings.AppearanceSettings
+import io.github.lockekk.blueboard.domain.entities.settings.RemoteSettings
+import io.github.lockekk.blueboard.domain.entities.settings.ThemeEntity
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.map
+import kotlinx.serialization.json.Json
+import java.io.IOException
+
+class SettingsDataStore(private val context: Context) {
+
+    companion object {
+        private const val THEME_KEY = "theme_key"
+        private const val DYNAMIC_COLORS_KEY = "material_you_key"
+        private const val BLACK_COLOR_KEY = "black_color_key"
+        private const val FULL_SCREEN_KEY = "full_screen_key"
+
+        private const val MOUSE_SPEED_KEY = "mouse_speed_key"
+        private const val MOUSE_SCROLL_SPEED_KEY = "mouse_scroll_speed_key"
+        private const val INVERT_MOUSE_SCROLLING_DIRECTION_KEY = "invert_mouse_scrolling_direction_key"
+        private const val USE_GYROSCOPE_KEY = "use_gyroscope_key"
+        private const val KEYBOARD_LANGUAGE = "keyboard_language"
+        private const val REMOTE_OS_TYPE_KEY = "remote_os_type_key"
+        private const val REMOTE_OS_TYPE_DEVICE_PREFIX = "remote_os_type_device_"
+        private const val DIRECT_MODE_DEVICES_KEY = "direct_mode_devices"
+        private const val DIRECT_INPUT_COMMIT_TRIGGERS_KEY = "direct_input_commit_triggers_key"
+        private const val MUST_CLEAR_INPUT_FIELD_KEY = "must_clear_input_field_key"
+        private const val PHYSICAL_VOLUME_BUTTON_UP_ACTION_KEY = "physical_volume_button_up_action_key"
+        private const val PHYSICAL_VOLUME_BUTTON_DOWN_ACTION_KEY = "physical_volume_button_down_action_key"
+
+        private const val FAVORITE_DEVICES_KEY = "favorite_devices_key"
+        private const val AUTO_CONNECT_DEVICE_ADDRESS_KEY = "auto_connect_device_address_key"
+        private const val HIDE_BLUETOOTH_ACTIVATION_BUTTON_KEY = "hide_bluetooth_activation_button_key"
+    }
+
+    private val themeKey = stringPreferencesKey(THEME_KEY)
+    private val useDynamicColorsKey = booleanPreferencesKey(DYNAMIC_COLORS_KEY)
+    private val useBlackColorForDarkThemeKey = booleanPreferencesKey(BLACK_COLOR_KEY)
+    private val useFullScreenKey = booleanPreferencesKey(FULL_SCREEN_KEY)
+    private val mouseSpeedKey = floatPreferencesKey(MOUSE_SPEED_KEY)
+    private val mouseScrollSpeedKey = floatPreferencesKey(MOUSE_SCROLL_SPEED_KEY)
+    private val invertMouseScrollingDirectionKey = booleanPreferencesKey(INVERT_MOUSE_SCROLLING_DIRECTION_KEY)
+    private val useGyroscopeKey = booleanPreferencesKey(USE_GYROSCOPE_KEY)
+    private val keyboardLanguageKey = stringPreferencesKey(KEYBOARD_LANGUAGE)
+    private val remoteOsTypeKey = stringPreferencesKey(REMOTE_OS_TYPE_KEY)
+    private val directModeDevicesKey = stringSetPreferencesKey(DIRECT_MODE_DEVICES_KEY)
+    private val directInputCommitTriggersKey = stringSetPreferencesKey(DIRECT_INPUT_COMMIT_TRIGGERS_KEY)
+    private val mustClearInputFieldKey = booleanPreferencesKey(MUST_CLEAR_INPUT_FIELD_KEY)
+    private val physicalVolumeUpButtonActionKey = stringPreferencesKey(PHYSICAL_VOLUME_BUTTON_UP_ACTION_KEY)
+    private val physicalVolumeDownButtonActionKey = stringPreferencesKey(PHYSICAL_VOLUME_BUTTON_DOWN_ACTION_KEY)
+    private val favoriteDevicesKey = stringPreferencesKey(FAVORITE_DEVICES_KEY)
+    private val autoConnectDeviceAddressKey = stringPreferencesKey(AUTO_CONNECT_DEVICE_ADDRESS_KEY)
+    private val hideBluetoothActivationButtonKey = booleanPreferencesKey(HIDE_BLUETOOTH_ACTIVATION_BUTTON_KEY)
+
+    private fun Flow<Preferences>.catchException(): Flow<Preferences> = this.catch {
+        if (it is IOException) {
+            it.printStackTrace()
+            emit(emptyPreferences())
+        } else {
+            throw it
+        }
+    }
+
+    // ---- Appearance Settings ----
+
+    val appearanceSettingsFlow: Flow<AppearanceSettings> = context.dataStore.data
+        .catchException()
+        .map { preferences ->
+            AppearanceSettings(
+                theme = try {
+                    ThemeEntity.valueOf(preferences[themeKey] ?: DEFAULT_THEME.name)
+                } catch (_: IllegalArgumentException) {
+                    DEFAULT_THEME
+                },
+                useDynamicColors = preferences[useDynamicColorsKey] ?: isDynamicColorsAvailable(),
+                useBlackColorForDarkTheme = preferences[useBlackColorForDarkThemeKey] ?: DEFAULT_USE_BLACK_COLOR_FOR_DARK_THEME,
+                useFullScreen = preferences[useFullScreenKey] ?: DEFAULT_USE_FULL_SCREEN
+            )
+        }
+
+    suspend fun saveTheme(themeEntity: ThemeEntity) {
+        context.dataStore.edit {
+            it[themeKey] = themeEntity.name
+        }
+    }
+
+    suspend fun saveUseDynamicColors(useDynamicColors: Boolean) {
+        context.dataStore.edit {
+            it[useDynamicColorsKey] = if(isDynamicColorsAvailable()) useDynamicColors else false
+        }
+    }
+
+    suspend fun saveUseBlackColorForDarkTheme(useBlackColorForDarkTheme: Boolean) {
+        context.dataStore.edit {
+            it[useBlackColorForDarkThemeKey] = useBlackColorForDarkTheme
+        }
+    }
+
+    suspend fun saveUseFullScreen(useFullScreen: Boolean) {
+        context.dataStore.edit {
+            it[useFullScreenKey] = useFullScreen
+        }
+    }
+
+    // ---- Remote Settings ----
+
+    val remoteSettingsFlow: Flow<RemoteSettings> = context.dataStore.data
+        .catchException()
+        .map { preferences ->
+            RemoteSettings(
+                // ---- Mouse ----
+                mouseSpeed = preferences[mouseSpeedKey] ?: DEFAULT_MOUSE_SPEED,
+                mouseScrollSpeed = preferences[mouseScrollSpeedKey] ?: DEFAULT_MOUSE_SCROLL_SPEED,
+                shouldInvertMouseScrollingDirection = preferences[invertMouseScrollingDirectionKey] ?: DEFAULT_SHOULD_INVERT_MOUSE_SCROLLING_DIRECTION,
+                useGyroscope = preferences[useGyroscopeKey] ?: DEFAULT_USE_GYROSCOPE,
+
+                // ---- Keyboard ----
+                keyboardLanguage = try {
+                    KeyboardLanguage.valueOf(preferences[keyboardLanguageKey] ?: DEFAULT_KEYBOARD_LANGUAGE.name)
+                } catch (_: IllegalArgumentException) {
+                    DEFAULT_KEYBOARD_LANGUAGE
+                },
+                mustClearInputField = preferences[mustClearInputFieldKey] ?: DEFAULT_MUST_CLEAR_INPUT_FIELD,
+                remoteOsType = try {
+                    RemoteOsType.valueOf(preferences[remoteOsTypeKey] ?: DEFAULT_REMOTE_OS_TYPE.name)
+                } catch (_: IllegalArgumentException) {
+                    DEFAULT_REMOTE_OS_TYPE
+                },
+                remoteOsTypeByDevice = buildMap {
+                    preferences.asMap().forEach { (key, value) ->
+                        if (key.name.startsWith(REMOTE_OS_TYPE_DEVICE_PREFIX) && value is String) {
+                            RemoteOsType.entries.find { it.name == value }?.let {
+                                put(key.name.removePrefix(REMOTE_OS_TYPE_DEVICE_PREFIX), it)
+                            }
+                        }
+                    }
+                },
+                directModeDevices = preferences[directModeDevicesKey].orEmpty(),
+                directInputCommitTriggers = preferences[directInputCommitTriggersKey]
+                    ?.mapNotNull { name -> DirectInputCommitTrigger.entries.find { it.name == name } }
+                    ?.toSet()
+                    ?: DEFAULT_DIRECT_INPUT_COMMIT_TRIGGERS,
+
+                // ---- Remote ----
+                physicalVolumeUpButtonAction = try {
+                    PhysicalVolumeButtonAction.valueOf(preferences[physicalVolumeUpButtonActionKey] ?: PhysicalVolumeButtonAction.DEFAULT.name)
+                } catch (_: IllegalArgumentException) {
+                    PhysicalVolumeButtonAction.DEFAULT
+                },
+                physicalVolumeDownButtonAction = try {
+                    PhysicalVolumeButtonAction.valueOf(preferences[physicalVolumeDownButtonActionKey] ?: PhysicalVolumeButtonAction.DEFAULT.name)
+                } catch (_: IllegalArgumentException) {
+                    PhysicalVolumeButtonAction.DEFAULT
+                }
+            )
+        }
+
+    // ---- Mouse ----
+
+    suspend fun saveMouseSpeed(mouseSpeed: Float) {
+        context.dataStore.edit {
+            it[mouseSpeedKey] = mouseSpeed
+        }
+    }
+
+    suspend fun saveMouseScrollSpeed(scrollSpeed: Float) {
+        context.dataStore.edit {
+            it[mouseScrollSpeedKey] = scrollSpeed
+        }
+    }
+
+    suspend fun saveInvertMouseScrollingDirection(invertScrollingDirection: Boolean) {
+        context.dataStore.edit {
+            it[invertMouseScrollingDirectionKey] = invertScrollingDirection
+        }
+    }
+
+    suspend fun saveUseGyroscope(useGyroscope: Boolean) {
+        context.dataStore.edit {
+            it[useGyroscopeKey] = useGyroscope
+        }
+    }
+
+    // ---- Keyboard ----
+
+    suspend fun saveKeyboardLanguage(language: KeyboardLanguage) {
+        context.dataStore.edit {
+            it[keyboardLanguageKey] = language.name
+        }
+    }
+
+    suspend fun saveRemoteOsType(remoteOsType: RemoteOsType) {
+        context.dataStore.edit {
+            it[remoteOsTypeKey] = remoteOsType.name
+        }
+    }
+
+    suspend fun saveRemoteOsTypeForDevice(deviceAddress: String, remoteOsType: RemoteOsType) {
+        context.dataStore.edit {
+            it[stringPreferencesKey(REMOTE_OS_TYPE_DEVICE_PREFIX + deviceAddress)] = remoteOsType.name
+        }
+    }
+
+    suspend fun saveDirectMode(deviceAddress: String, enabled: Boolean) {
+        context.dataStore.edit { preferences ->
+            val devices = preferences[directModeDevicesKey].orEmpty()
+            preferences[directModeDevicesKey] = if (enabled) devices + deviceAddress else devices - deviceAddress
+        }
+    }
+
+    suspend fun saveDirectInputCommitTriggers(triggers: Set<DirectInputCommitTrigger>) {
+        context.dataStore.edit {
+            it[directInputCommitTriggersKey] = triggers.map { trigger -> trigger.name }.toSet()
+        }
+    }
+
+    suspend fun saveMustClearInputField(mustClearInputField: Boolean) {
+        context.dataStore.edit {
+            it[mustClearInputFieldKey] = mustClearInputField
+        }
+    }
+
+    // ---- Remote ----
+
+    suspend fun savePhysicalVolumeUpButtonAction(physicalVolumeButtonAction: PhysicalVolumeButtonAction) {
+        context.dataStore.edit {
+            it[physicalVolumeUpButtonActionKey] = physicalVolumeButtonAction.name
+        }
+    }
+
+    suspend fun savePhysicalVolumeDownButtonAction(physicalVolumeButtonAction: PhysicalVolumeButtonAction) {
+        context.dataStore.edit {
+            it[physicalVolumeDownButtonActionKey] = physicalVolumeButtonAction.name
+        }
+    }
+
+    // ---- Favorite Devices ----
+
+    val favoriteDevicesFlow: Flow<List<String>> = context.dataStore.data
+        .catchException()
+        .map {
+            val jsonString: String? = it[favoriteDevicesKey]
+            if(jsonString == null) emptyList() else Json.decodeFromString(jsonString)
+        }
+
+    suspend fun saveFavoriteDevices(macAddresses: List<String>) {
+        val jsonString = Json.encodeToString(macAddresses)
+        context.dataStore.edit {
+            it[favoriteDevicesKey] = jsonString
+        }
+    }
+
+    // ---- Auto Connect ----
+
+    val autoConnectDeviceAddressFlow: Flow<String> by lazy {
+        context.dataStore.data
+            .catchException()
+            .map { preferences ->
+                preferences[autoConnectDeviceAddressKey] ?: ""
+            }
+    }
+
+    suspend fun saveAutoConnectDeviceAddress(macAddress: String) {
+        context.dataStore.edit {
+            it[autoConnectDeviceAddressKey] = macAddress
+        }
+    }
+
+    // ---- Advanced Options ----
+
+    val hideBluetoothActivationButtonFlow: Flow<Boolean> by lazy {
+        context.dataStore.data
+            .catchException()
+            .map { preferences ->
+                preferences[hideBluetoothActivationButtonKey] == true
+            }
+    }
+
+    suspend fun saveHideBluetoothActivationButton(hide: Boolean) {
+        context.dataStore.edit {
+            it[hideBluetoothActivationButtonKey] = hide
+        }
+    }
+}

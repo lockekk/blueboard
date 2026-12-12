@@ -1,0 +1,9 @@
+package io.github.lockekk.blueboard.domain.entities
+
+import android.bluetooth.BluetoothHidDevice
+
+data class DeviceHidConnectionState(
+    val state: Int = BluetoothHidDevice.STATE_DISCONNECTED,
+    val deviceName: String = "",
+    val deviceAddress: String = ""
+)

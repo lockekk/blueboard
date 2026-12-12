@@ -1,0 +1,108 @@
+package io.github.lockekk.blueboard.data.repositories
+
+import io.github.lockekk.blueboard.data.dataStore.SettingsDataStore
+import io.github.lockekk.blueboard.domain.entities.remoteInput.PhysicalVolumeButtonAction
+import io.github.lockekk.blueboard.domain.entities.remoteInput.keyboard.DirectInputCommitTrigger
+import io.github.lockekk.blueboard.domain.entities.remoteInput.keyboard.KeyboardLanguage
+import io.github.lockekk.blueboard.domain.entities.remoteInput.keyboard.RemoteOsType
+import io.github.lockekk.blueboard.domain.entities.settings.AppearanceSettings
+import io.github.lockekk.blueboard.domain.entities.settings.RemoteSettings
+import io.github.lockekk.blueboard.domain.entities.settings.ThemeEntity
+import io.github.lockekk.blueboard.domain.repositories.DataStoreRepository
+import kotlinx.coroutines.flow.Flow
+
+class DataStoreRepositoryImpl(
+    private val settingsDataStore: SettingsDataStore
+): DataStoreRepository {
+
+    // ---- Appearance ----
+
+    override val appearanceSettingsFlow: Flow<AppearanceSettings>
+        get() = settingsDataStore.appearanceSettingsFlow
+
+    override suspend fun saveTheme(themeEntity: ThemeEntity) {
+        settingsDataStore.saveTheme(themeEntity)
+    }
+
+    override suspend fun saveUseDynamicColors(useDynamicColors: Boolean) {
+        settingsDataStore.saveUseDynamicColors(useDynamicColors)
+    }
+
+    override suspend fun saveUseBlackColorForDarkTheme(useBlackColorForDarkTheme: Boolean) {
+        settingsDataStore.saveUseBlackColorForDarkTheme(useBlackColorForDarkTheme)
+    }
+
+    override suspend fun saveUseFullScreen(useFullScreen: Boolean) {
+        settingsDataStore.saveUseFullScreen(useFullScreen)
+    }
+
+    // ---- Remote ----
+
+    override val remoteSettingsFlow: Flow<RemoteSettings>
+        get() = settingsDataStore.remoteSettingsFlow
+
+    override suspend fun saveMouseSpeed(mouseSpeed: Float) {
+        settingsDataStore.saveMouseSpeed(mouseSpeed)
+    }
+
+    override suspend fun saveMouseScrollSpeed(scrollSpeed: Float) {
+        settingsDataStore.saveMouseScrollSpeed(scrollSpeed)
+    }
+
+    override suspend fun saveInvertMouseScrollingDirection(invertScrollingDirection: Boolean) {
+        settingsDataStore.saveInvertMouseScrollingDirection(invertScrollingDirection)
+    }
+
+    override suspend fun saveUseGyroscope(useGyroscope: Boolean) {
+        settingsDataStore.saveUseGyroscope(useGyroscope)
+    }
+
+    override suspend fun saveKeyboardLanguage(language: KeyboardLanguage) {
+        settingsDataStore.saveKeyboardLanguage(language)
+    }
+
+    override suspend fun saveRemoteOsType(remoteOsType: RemoteOsType) {
+        settingsDataStore.saveRemoteOsType(remoteOsType)
+    }
+
+    override suspend fun saveDirectMode(deviceAddress: String, enabled: Boolean) {
+        settingsDataStore.saveDirectMode(deviceAddress, enabled)
+    }
+
+    override suspend fun saveRemoteOsTypeForDevice(deviceAddress: String, remoteOsType: RemoteOsType) {
+        settingsDataStore.saveRemoteOsTypeForDevice(deviceAddress, remoteOsType)
+    }
+
+    override suspend fun saveDirectInputCommitTriggers(triggers: Set<DirectInputCommitTrigger>) {
+        settingsDataStore.saveDirectInputCommitTriggers(triggers)
+    }
+
+    override suspend fun saveMustClearInputField(mustClearInputField: Boolean) {
+        settingsDataStore.saveMustClearInputField(mustClearInputField)
+    }
+
+    override suspend fun savePhysicalVolumeUpButtonAction(physicalVolumeButtonAction: PhysicalVolumeButtonAction) {
+        settingsDataStore.savePhysicalVolumeUpButtonAction(physicalVolumeButtonAction)
+    }
+
+    override suspend fun savePhysicalVolumeDownButtonAction(physicalVolumeButtonAction: PhysicalVolumeButtonAction) {
+        settingsDataStore.savePhysicalVolumeDownButtonAction(physicalVolumeButtonAction)
+    }
+
+    // ---- Others ----
+
+    override fun getFavoriteDevices(): Flow<List<String>> = settingsDataStore.favoriteDevicesFlow
+    override suspend fun saveFavoriteDevices(macAddresses: List<String>) {
+        settingsDataStore.saveFavoriteDevices(macAddresses)
+    }
+
+    override fun getAutoConnectDeviceAddressFlow(): Flow<String> = settingsDataStore.autoConnectDeviceAddressFlow
+    override suspend fun saveAutoConnectDeviceAddress(macAddress: String) {
+        settingsDataStore.saveAutoConnectDeviceAddress(macAddress)
+    }
+
+    override fun hideBluetoothActivationButton(): Flow<Boolean> = settingsDataStore.hideBluetoothActivationButtonFlow
+    override suspend fun saveHideBluetoothActivationButton(hide: Boolean) {
+        settingsDataStore.saveHideBluetoothActivationButton(hide)
+    }
+}

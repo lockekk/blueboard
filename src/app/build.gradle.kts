@@ -10,7 +10,7 @@ val localProps = Properties().apply {
 }
 
 android {
-    namespace = "com.atharok.btremote"
+    namespace = "io.github.lockekk.blueboard"
     compileSdk {
         version = release(36)
     }

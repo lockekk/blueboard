@@ -16,6 +16,7 @@ A fork of the Bluetooth HID remote app for Android (BtRemote). The full app sour
 - Every change is an ordinary commit that edits files in `src/`. Do not create, generate or apply change-set files, do not use `git am` or `format-patch`, and do not add scripts that rewrite `src/` before a build.
 - The fork's application id, app name, links and version are set directly in `src/`. Do not add a build step that rewrites them.
 - Upstream is not tracked. Taking a newer upstream release means merging it by hand into `src/`, and only when the owner asks.
+- This app has its own identity: the name is Blueboard, the app id and Kotlin package are `io.github.lockekk.blueboard`, and the Bluetooth device record names Blueboard. Do not bring the upstream project's name, package, store listing, donation links or branding back into code, identifiers, resources or store text. The only place the upstream is named is the credit in About and in README ("Thanks"), which the GPL and good manners require. This is not legal advice: run a trademark search before publishing under the name.
 - Do not rewrite or re-date commits that are already pushed.
 
 ## Working rules

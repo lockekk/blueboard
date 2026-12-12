@@ -1,0 +1,29 @@
+package io.github.lockekk.blueboard.domain.entities
+
+import android.bluetooth.BluetoothClass.Device
+import androidx.compose.ui.graphics.vector.ImageVector
+import io.github.lockekk.blueboard.common.utils.AppIcons
+
+data class DeviceEntity(
+    val name: String,
+    val macAddress: String,
+    private val category: Int,
+    /** Signal strength in dBm from the last discovery result, or null when unknown. */
+    val rssi: Int? = null,
+    /** False when the device did not report a name (the name is then the placeholder "null"). */
+    val isNameKnown: Boolean = true
+) {
+    val imageVector: ImageVector = when(category) {
+        Device.Major.COMPUTER -> AppIcons.Computer
+        Device.Major.PHONE -> AppIcons.Phone
+        Device.Major.NETWORKING -> AppIcons.Networking
+        Device.Major.AUDIO_VIDEO -> AppIcons.AudioVideo
+        Device.Major.PERIPHERAL -> AppIcons.Peripheral
+        Device.Major.IMAGING -> AppIcons.Imaging
+        Device.Major.WEARABLE -> AppIcons.Wearable
+        Device.Major.TOY -> AppIcons.Toy
+        Device.Major.HEALTH -> AppIcons.Health
+        Device.Major.UNCATEGORIZED -> AppIcons.Uncategorized
+        else -> AppIcons.Bluetooth
+    }
+}
