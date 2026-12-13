@@ -14,9 +14,8 @@ This file is public. Do not add device names, Bluetooth addresses, serial number
 ## Build and install
 
 - Only one Blueboard app may be installed at a time. Android lets a single app hold the Bluetooth HID registration, and a second copy makes the other fail with "Failure to register the application". Check with `adb shell pm list packages | grep blueboard`.
-- Use the same build type as the copy already on the phone, and install over it with `adb install -r`, so settings, favourites and the auto-connect pin are kept.
-  - Release copy on the phone: `cd src && ./gradlew assembleDefaultRelease` (needs the owner's `src/local.properties` and keystore on this machine), then install `src/app/build/outputs/apk/default/release/app-default-release.apk`. Check the signer with `apksigner verify --print-certs`: its SHA-256 must match the fingerprint in the README.
-  - A debug build (`assembleDefaultDebug`) is a separate app id (`…blueboard.debug`). If you install it, stop or uninstall the other copy first, and uninstall the debug build when you finish.
+- Install the release build only, always. Never install the debug build (`assembleDefaultDebug`, app id `…blueboard.debug`) on the phone: it is a second app, which the owner does not want. The only exception is a test that truly needs the debug build, and only after the owner has agreed to it; uninstall it when that test is done. Otherwise use debug builds only to check that the code compiles.
+- Build the release with `cd src && ./gradlew assembleDefaultRelease` (needs the owner's `src/local.properties` and keystore on this machine). Check the signer with `apksigner verify --print-certs`: its SHA-256 must match the fingerprint in the README. Then install it over the copy on the phone with `adb install -r src/app/build/outputs/apk/default/release/app-default-release.apk`, so settings, favourites and the auto-connect pin are kept.
 - After installing, launch with `adb shell monkey -p io.github.lockekk.blueboard -c android.intent.category.LAUNCHER 1`, wait about 5 s, and check `adb logcat -d | grep "FATAL EXCEPTION"` is empty.
 
 ## Set up the iPad
